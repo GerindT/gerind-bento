@@ -25,7 +25,7 @@ const cards = shelves.flatMap((s) => s.items.map((it) => mediaCard(it, s)));
           <ul class="covers">
             {shelf.items.map((item, ii) => (
               <li>
-                <a class:list={["cover", { "cover--comic": item.comic }]} href={`/media?p=${slugify(item.title)}`} data-cc-open={slugify(item.title)}>
+                <a class:list={["cover", { "cover--comic": item.comic }]} href={`/media?p=${slugify(item.title)}`} rel="nofollow" data-cc-open={slugify(item.title)}>
                   <span class="cover__img">
                     <img src={item.img} alt="" loading={si === 0 ? "eager" : "lazy"} fetchpriority={si === 0 && ii < 2 ? "high" : undefined} decoding="async" width={item.comic?.w ?? 320} height={item.comic?.h ?? 384} />
                   </span>

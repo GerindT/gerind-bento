@@ -56,7 +56,8 @@ const website = {
   "@type": "WebSite",
   "@id": `${SITE.url}/#website`,
   name: SITE.name,
-  alternateName: ["Gerind T.", "gerind.dev"],
+  // No "gerind.dev" here: Google would take the domain as the site name.
+  alternateName: ["Gerind T."],
   // Must match the home page's canonical URL exactly for Google's site name.
   url: `${SITE.url}/`,
   inLanguage: "en",
