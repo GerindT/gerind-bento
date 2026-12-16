@@ -121,7 +121,7 @@ export function applyOp(current: Draft, op: Op): Draft {
     case "proposal": {
       const it = need(d, op.id);
       Object.assign(it, op.fields);
-      it.match = op.checked ? "checked" : "unchecked";
+      if (it.match !== "needs-name" || op.fields.title?.trim()) it.match = op.checked ? "checked" : "unchecked";
       break;
     }
     default:

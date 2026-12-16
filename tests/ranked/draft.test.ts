@@ -118,3 +118,9 @@ test("undo brings back a removed item and splits a join", () => {
     assert.deepEqual([back.items, back.tiers], [d.items, d.tiers]);
   }
 });
+
+test("a cover alone does not name an unnamed item", () => {
+  const d = withItems(item("a", { match: "needs-name" }));
+  assert.equal(applyOp(d, { type: "proposal", id: "a", fields: { link: "x" }, checked: true }).items.a.match, "needs-name");
+  assert.equal(applyOp(d, { type: "proposal", id: "a", fields: { title: "Found" }, checked: true }).items.a.match, "checked");
+});
