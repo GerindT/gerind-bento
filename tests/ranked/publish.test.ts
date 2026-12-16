@@ -51,6 +51,11 @@ test("replayed games without a tier are published in their own list", () => {
   assert.equal(games(d).replayed.length, 2);
 });
 
+test("ongoing games without a tier are published in their own list", () => {
+  const g = games(withItems(ok("a", { label: "playing" }), ok("b", { label: "replayed" })));
+  assert.deepEqual([g.playing.map((i) => i.id), g.replayed.map((i) => i.id)], [["games-a"], ["games-b"]]);
+});
+
 test("the local preview uses the private cover files, also when the title was corrected", () => {
   const { view } = previewView(tierOf("S", ok("mh", { title: "Monster Hunter", cover: cover("mh") })));
   assert.deepEqual([view.categories[0].items[0].id, view.categories[0].items[0].cover], ["games-monster-hunter", cover("mh")]);

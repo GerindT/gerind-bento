@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { join } from "node:path";
 import { applyOp, applyUndo, OpError, undoFor, type Op, type Undo } from "../../src/lib/ranked/draft.ts";
-import { publishView } from "../../src/lib/ranked/publish-view.ts";
+import { everyItem, publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item, Kind } from "../../src/lib/ranked/types.ts";
 import { CoverRejected, fetchImage, MAX_BYTES, saveCover } from "./covers.ts";
 import { ImportRefused, mergeNote, type ImportReport } from "./merge.ts";
@@ -15,7 +15,7 @@ import { bestMatch, findCandidates, type Candidate, type Query } from "./sources
 import { DraftDamaged, openStore, StaleRevision } from "./store.ts";
 
 const BASE = "/__ranked/";
-const BOARD_OPS: Op["type"][] = ["place", "label", "replay", "edit", "check", "suggestion", "join", "remove"];
+const BOARD_OPS: Op["type"][] = ["place", "label", "row", "edit", "check", "suggestion", "join", "remove"];
 
 /** The request makes no sense; the message is shown on the board. */
 class BadRequest extends Error {}
@@ -207,7 +207,7 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
     "GET publish": async () => {
       const draft = await store.load();
       const { view, leftOut, pictures } = publishView(draft);
-      return { revision: draft.revision, pictures, shown: view.categories.reduce((n, c) => n + c.items.length + c.replayed.length + c.dropped.length, 0), leftOut };
+      return { revision: draft.revision, pictures, shown: view.categories.reduce((n, c) => n + everyItem(c).length, 0), leftOut };
     },
 
     "POST picture": async (req, url) => {

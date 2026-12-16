@@ -4,7 +4,7 @@ import CallingCard from "../components/CallingCard.astro";
 import { Icon } from "astro-icon/components";
 import { categoryUrl, fullTitle, isWide, LABELS, RANKED_URL, rankedCard } from "../lib/ranked/card";
 import { loadRanked } from "../lib/ranked/load";
-import type { PublishedItem } from "../lib/ranked/publish-view";
+import { everyItem, type PublishedItem } from "../lib/ranked/publish-view";
 import { TIERS, type CategoryId } from "../lib/ranked/types";
 
 interface Props {
@@ -20,7 +20,7 @@ const chosen = categories[at];
 const first = Math.max(at, 0);
 const picture = chosen ? chosen.share?.wide : ranked?.view.share;
 const total = categories.reduce((n, c) => n + c.items.length, 0);
-const cards = categories.flatMap((c) => [...c.items, ...c.replayed, ...c.dropped].map((it) => rankedCard(it, c, base)));
+const cards = categories.flatMap((c) => everyItem(c).map((it) => rankedCard(it, c, base)));
 const byline = (it: PublishedItem) => [it.by, it.year].filter(Boolean).join(" · ");
 const names = categories.map((c) => c.title.toLowerCase().replace(" & ", " and "));
 const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : (names[0] ?? "media");
@@ -52,7 +52,7 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
           {categories.map((c, i) => (
             <a class="tab slam" style={`--i:${i + 2}`} role="tab" id={`tab-${c.id}`} href={`#${c.id}`} aria-controls={c.id} aria-selected={i === first ? "true" : "false"} tabindex={i === first ? 0 : -1}>
               <span class="tab__label">{c.title}</span>
-              <span class="tab__count">{c.items.length + c.replayed.length + c.dropped.length}</span>
+              <span class="tab__count">{everyItem(c).length}</span>
             </a>
           ))}
         </div>
@@ -136,7 +136,7 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
             );
           })}
 
-          {(["replayed", "dropped"] as const).map((label) => c[label].length > 0 && (
+          {(["playing", "replayed", "dropped"] as const).map((label) => c[label].length > 0 && (
             <section class="rdrop reveal" aria-labelledby={`${c.id}-${label}`}>
               <h3 class="ranked__head" id={`${c.id}-${label}`}>{LABELS[label]}</h3>
               <ul class="rdrop__list" role="list">

@@ -1,12 +1,12 @@
-import { CATEGORIES, TIERS, type CategoryId, type Draft, type Item, type Label, type Tier } from "./types.ts";
+import { CATEGORIES, ROWS, TIERS, type CategoryId, type Draft, type Item, type Label, type RowLabel, type Tier } from "./types.ts";
 
 /** Everything the board can do to a draft. Pure: each call returns a new draft. */
 export type Op =
   /** `index` is the position after the item is lifted out; omitted means the end. */
   | { type: "place"; id: string; tier: Tier | null; index?: number }
   | { type: "label"; id: string; label: Label | null }
-  /** Into the Replayed row: labelled, and out of its tier. */
-  | { type: "replay"; id: string }
+  /** Into the Ongoing or Replayed row: labelled, and out of its tier. */
+  | { type: "row"; id: string; label: RowLabel }
   | { type: "edit"; id: string; fields: Partial<Pick<Item, (typeof EDITABLE)[number]>> }
   | { type: "check"; id: string; checked: boolean }
   | { type: "suggestion"; id: string; accept: boolean }
@@ -81,10 +81,11 @@ export function applyOp(current: Draft, op: Op): Draft {
     case "label":
       setLabel(d, need(d, op.id), op.label);
       break;
-    case "replay": {
+    case "row": {
       const it = need(d, op.id);
-      if (it.category !== "games") throw new OpError("Only games can be replayed");
-      setLabel(d, it, "replayed");
+      if (it.category !== "games") throw new OpError("Only games can be ongoing or replayed");
+      if (!ROWS.includes(op.label)) throw new OpError(`There is no row "${op.label}"`);
+      setLabel(d, it, op.label);
       lift(d, it);
       break;
     }
@@ -189,14 +190,14 @@ const unplaced = (d: Draft, c: CategoryId) => {
   return inCategory(d, c).filter((i) => !placed.has(i.id));
 };
 
-/** Still waiting for a tier. Dropped and replayed games have their own rows. */
+/** Still waiting for a tier. Dropped, ongoing and replayed games have their own rows. */
 export function unranked(d: Draft, c: CategoryId): Item[] {
-  return unplaced(d, c).filter((i) => i.label !== "dropped" && i.label !== "replayed");
+  return unplaced(d, c).filter((i) => i.label !== "dropped" && !ROWS.includes(i.label as RowLabel));
 }
 
-/** Replayed games without a tier. One that was given a tier stays there and keeps its label. */
-export function replayed(d: Draft, c: CategoryId): Item[] {
-  return unplaced(d, c).filter((i) => i.label === "replayed");
+/** Ongoing or replayed games without a tier. One that was given a tier stays there and keeps its label. */
+export function inRow(d: Draft, c: CategoryId, label: RowLabel): Item[] {
+  return unplaced(d, c).filter((i) => i.label === label);
 }
 
 export function dropped(d: Draft, c: CategoryId): Item[] {
@@ -206,5 +207,5 @@ export function dropped(d: Draft, c: CategoryId): Item[] {
 /** Lines a missing item can continue as. Ranked ones are left out: joining would throw their place away. */
 export const joinable = (d: Draft, id: string): Item[] => {
   const { category } = need(d, id);
-  return [...unranked(d, category), ...replayed(d, category), ...dropped(d, category)].filter((i) => i.id !== id && !i.missing);
+  return [...unranked(d, category), ...ROWS.flatMap((l) => inRow(d, category, l)), ...dropped(d, category)].filter((i) => i.id !== id && !i.missing);
 };

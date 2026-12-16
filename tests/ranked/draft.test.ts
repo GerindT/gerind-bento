@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyOp, applyUndo, dropped, OpError, ranked, undoFor, unranked, type Op, joinable, replayed } from "../../src/lib/ranked/draft.ts";
+import { applyOp, applyUndo, dropped, OpError, ranked, undoFor, unranked, type Op, joinable, inRow } from "../../src/lib/ranked/draft.ts";
 import { ids, item, tierOf, withItems } from "./helpers.ts";
 
 test("top 10 reads S left to right, then A", () => {
@@ -60,28 +60,39 @@ test("replayed games keep their rank", () => {
 
 test("replayed games without a tier have their own row instead of waiting in the pile", () => {
   const d = withItems(item("a", { label: "replayed" }), "b");
-  assert.deepEqual(replayed(d, "games").map((i) => i.id), ["a"]);
+  assert.deepEqual(inRow(d, "games", "replayed").map((i) => i.id), ["a"]);
   assert.deepEqual(unranked(d, "games").map((i) => i.id), ["b"]);
   const placed = applyOp(d, { type: "place", id: "a", tier: "S" });
-  assert.deepEqual([replayed(placed, "games"), ids(placed, "S"), placed.items.a.label], [[], ["a"], "replayed"]);
+  assert.deepEqual([inRow(placed, "games", "replayed"), ids(placed, "S"), placed.items.a.label], [[], ["a"], "replayed"]);
 });
 
 test("moving a game to the replayed row takes it out of its tier, and one undo brings it back", () => {
   const before = tierOf("B", "a", "b");
-  const op: Op = { type: "replay", id: "a" };
+  const op: Op = { type: "row", id: "a", label: "replayed" };
   const d = applyOp(before, op);
-  assert.deepEqual([ids(d, "B"), replayed(d, "games").map((i) => i.id)], [["b"], ["a"]]);
+  assert.deepEqual([ids(d, "B"), inRow(d, "games", "replayed").map((i) => i.id)], [["b"], ["a"]]);
   const back = applyUndo(d, undoFor(before, op));
   assert.deepEqual([ids(back, "B"), back.items.a.label], [["a", "b"], undefined]);
 });
 
 test("a dropped game moved to the replayed row does not go back to its old tier", () => {
-  const d = applyOp(applyOp(tierOf("B", "a"), { type: "label", id: "a", label: "dropped" }), { type: "replay", id: "a" });
+  const d = applyOp(applyOp(tierOf("B", "a"), { type: "label", id: "a", label: "dropped" }), { type: "row", id: "a", label: "replayed" });
   assert.deepEqual([ids(d, "B"), d.remembered, d.items.a.label], [[], {}, "replayed"]);
 });
 
-test("only games can be replayed", () => {
-  assert.throws(() => applyOp(withItems(item("a", { category: "books" })), { type: "replay", id: "a" }), /Only games/);
+test("ongoing games have their own row too, and can move on to replayed", () => {
+  const d = applyOp(tierOf("B", "a", "b"), { type: "row", id: "a", label: "playing" });
+  assert.deepEqual([ids(d, "B"), inRow(d, "games", "playing").map((i) => i.id), unranked(d, "games")], [["b"], ["a"], []]);
+  const later = applyOp(d, { type: "row", id: "a", label: "replayed" });
+  assert.deepEqual([inRow(later, "games", "playing"), inRow(later, "games", "replayed").map((i) => i.id)], [[], ["a"]]);
+});
+
+test("a row is only for its two labels", () => {
+  assert.throws(() => applyOp(withItems("a"), { type: "row", id: "a", label: "dropped" } as unknown as Op), /There is no row/);
+});
+
+test("only games can be in a row", () => {
+  assert.throws(() => applyOp(withItems(item("a", { category: "books" })), { type: "row", id: "a", label: "replayed" }), /Only games/);
 });
 
 test("an item needs a real title before it can be checked", () => {
@@ -151,7 +162,7 @@ test("a cover alone does not name an unnamed item", () => {
   assert.equal(applyOp(d, { type: "proposal", id: "a", fields: { title: "Found" }, checked: true }).items.a.match, "checked");
 });
 
-test("a missing item can be joined to an unranked, replayed or dropped line, not a ranked one", () => {
-  const d = withItems(item("old", { missing: true }), item("new"), item("bad", { label: "dropped" }), item("twice", { label: "replayed" }), item("top"), item("gone", { missing: true }), item("book", { category: "books" }));
-  assert.deepEqual(joinable(applyOp(d, { type: "place", id: "top", tier: "S" }), "old").map((i) => i.id), ["new", "twice", "bad"]);
+test("a missing item can be joined to an unranked, ongoing, replayed or dropped line, not a ranked one", () => {
+  const d = withItems(item("old", { missing: true }), item("new"), item("bad", { label: "dropped" }), item("twice", { label: "replayed" }), item("now", { label: "playing" }), item("top"), item("gone", { missing: true }), item("book", { category: "books" }));
+  assert.deepEqual(joinable(applyOp(d, { type: "place", id: "top", tier: "S" }), "old").map((i) => i.id), ["new", "now", "twice", "bad"]);
 });

@@ -1,5 +1,5 @@
 import { slugify } from "../slug.ts";
-import { dropped, ranked, replayed, unranked } from "./draft.ts";
+import { dropped, inRow, ranked, unranked } from "./draft.ts";
 import { CATEGORIES, type CategoryId, type Cover, type Draft, type Item, type Kind, type Label, type SeriesStatus, type Tier } from "./types.ts";
 
 export type PublishedItem = {
@@ -24,7 +24,7 @@ export type Published = {
   usesTmdb: boolean;
   /** Picture for links to the whole page. */
   share?: string;
-  categories: { id: CategoryId; title: string; items: PublishedItem[]; replayed: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
+  categories: { id: CategoryId; title: string; items: PublishedItem[]; playing: PublishedItem[]; replayed: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
 };
 
 /** What the share pictures of one category show, best first. `cover` is the private file. */
@@ -39,6 +39,9 @@ export type LeftOut = {
 };
 
 const TOP = 10;
+
+/** Everything a category shows: ranked first, then its rows. */
+export const everyItem = (c: Pick<Published["categories"][number], "items" | "playing" | "replayed" | "dropped">) => [...c.items, ...c.playing, ...c.replayed, ...c.dropped];
 
 /** Ids come from the note, typos and all. The page gets addresses made from the corrected titles. */
 const addresses = (d: Draft) => {
@@ -110,8 +113,8 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
         leave(it, "cover not checked");
         return [];
       });
-    return { id: c.id, title: c.title, items, replayed: row(replayed(d, c.id)), dropped: row(dropped(d, c.id)) };
-  }).filter((c) => c.items.length || c.replayed.length || c.dropped.length);
+    return { id: c.id, title: c.title, items, playing: row(inRow(d, c.id, "playing")), replayed: row(inRow(d, c.id, "replayed")), dropped: row(dropped(d, c.id)) };
+  }).filter((c) => everyItem(c).length);
 
   const pictures = categories
     .filter((c) => c.items.length)
@@ -129,7 +132,7 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
 export function previewView(d: Draft): { view: Published; leftOut: LeftOut[] } {
   const { view, leftOut, files } = publishView(d);
   for (const c of view.categories)
-    for (const it of [...c.items, ...c.replayed, ...c.dropped])
+    for (const it of everyItem(c))
       if (it.cover) it.cover = { ...it.cover, large: files.get(it.cover.large)!.from, small: files.get(it.cover.small)!.from };
   return { view, leftOut };
 }

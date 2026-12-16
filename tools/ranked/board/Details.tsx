@@ -6,7 +6,7 @@ import { Modal } from "./Board.tsx";
 import { keepTyped, type Client } from "./client.ts";
 
 const SOURCES: Record<Candidate["source"], string> = { steam: "Steam", tmdb: "TMDB", tvmaze: "TVmaze", openlibrary: "Open Library", anilist: "AniList", mangadex: "MangaDex", wikipedia: "Wikipedia" };
-const NOTE_LABELS: Record<Label, string> = { dropped: "Dropped", playing: "Still playing", replayed: "Replayed" };
+const NOTE_LABELS: Record<Label, string> = { dropped: "Dropped", playing: "Ongoing", replayed: "Replayed" };
 
 /** Follows the saved text, but never replaces words he is typing. */
 const follow = (el: HTMLInputElement | HTMLTextAreaElement, saved: () => string) => {

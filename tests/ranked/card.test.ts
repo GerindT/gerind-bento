@@ -14,7 +14,7 @@ test("tier and place are chips, and only S is highlighted", () => {
 
 test("labels and series status in plain words", () => {
   assert.deepEqual(chips({ label: "dropped" }), [["Dropped", false]]);
-  assert.deepEqual(chips({ label: "playing", tier: "A" }), [["A tier", false], ["Still playing", false]]);
+  assert.deepEqual(chips({ label: "playing", tier: "A" }), [["A tier", false], ["Ongoing", false]]);
   assert.deepEqual(chips({ label: "replayed" }), [["Replayed", false]]);
   assert.deepEqual(chips({ seriesStatus: "ongoing" }), [["Ongoing", false]]);
   assert.deepEqual(chips({ seriesStatus: "finished" }), [["Finished", false]]);

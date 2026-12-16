@@ -1,4 +1,4 @@
-/** Shared by the local ranking board, its API and the public page. Type-only apart from the two lists. */
+/** Shared by the local ranking board, its API and the public page. Type-only apart from the lists. */
 export type CategoryId = "games" | "screen" | "books" | "manga";
 /** `slug` is the category's own address, /media/2026/movies. */
 export const CATEGORIES: { id: CategoryId; title: string; slug: string }[] = [
@@ -12,6 +12,9 @@ export type Tier = "S" | "A" | "B" | "C" | "D";
 export const TIERS: Tier[] = ["S", "A", "B", "C", "D"];
 
 export type Label = "dropped" | "playing" | "replayed";
+/** Labels with a row of their own under the tiers. Unlike dropped ones, these games can still be given a tier. */
+export type RowLabel = Exclude<Label, "dropped">;
+export const ROWS: RowLabel[] = ["playing", "replayed"];
 export type Kind = "game" | "film" | "show" | "book" | "manga";
 export type SeriesStatus = "ongoing" | "finished";
 /** File names; `w` and `h` are the size of `large`. */
