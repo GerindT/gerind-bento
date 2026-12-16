@@ -1,0 +1,83 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { applyOp } from "../../src/lib/ranked/draft.ts";
+import { publishView } from "../../src/lib/ranked/publish-view.ts";
+import type { Draft, Item } from "../../src/lib/ranked/types.ts";
+import { publish } from "../../tools/ranked/publish.ts";
+import { item, tierOf, withItems } from "./helpers.ts";
+
+const ok = (id: string, over: Partial<Item> = {}) => item(id, { match: "checked", ...over });
+const games = (d: Draft) => publishView(d).view.categories.find((c) => c.id === "games")!;
+const cover = (id: string) => ({ large: `${id}-600.webp`, small: `${id}-240.webp`, w: 600, h: 900 });
+
+test("an unchecked number one is left out, and the next one moves up", () => {
+  const d = tierOf("S", item("a", { title: "Secret" }), ok("b"));
+  const { leftOut } = publishView(d);
+  assert.deepEqual(leftOut, [{ id: "a", title: "Secret", reason: "cover not checked", shiftsPlaces: true }]);
+  assert.deepEqual(games(d).items.map((i) => [i.id, i.tier, i.place]), [["b", "S", 1]]);
+});
+
+test("the eleventh item has a tier but no number", () => {
+  const { items } = games(tierOf("A", ...Array.from({ length: 11 }, (_, i) => ok(`g${i}`))));
+  assert.deepEqual([items[9].place, items[10].place, items[10].tier], [10, undefined, "A"]);
+});
+
+test("leaving out something below the top 10 shifts nothing", () => {
+  const d = tierOf("A", ...Array.from({ length: 10 }, (_, i) => ok(`g${i}`)), item("late"));
+  assert.deepEqual(publishView(d).leftOut.map((l) => [l.id, l.shiftsPlaces]), [["late", false]]);
+});
+
+test("unranked and unnamed items say why they are left out", () => {
+  const d = withItems(ok("a"), item("b", { match: "needs-name" }));
+  assert.deepEqual(publishView(d).leftOut.map((l) => [l.id, l.reason, l.shiftsPlaces]), [["a", "unranked", false], ["b", "needs a name", false]]);
+  assert.deepEqual(publishView(d).view.categories, []);
+});
+
+test("dropped items carry their comment and no tier", () => {
+  const [a] = games(withItems(ok("a", { label: "dropped", comment: "too slow" }))).dropped;
+  assert.deepEqual([a.comment, a.tier, a.place], ["too slow", undefined, undefined]);
+});
+
+test("the TMDB notice is needed only when a shown item came from there", () => {
+  assert.equal(publishView(tierOf("S", ok("a", { source: "tmdb" }))).view.usesTmdb, true);
+  assert.equal(publishView(tierOf("S", item("a", { source: "tmdb" }), ok("b"))).view.usesTmdb, false);
+});
+
+const root = async (covers: string[]) => {
+  const at = await mkdtemp(join(tmpdir(), "ranked-publish-"));
+  await mkdir(join(at, ".ranked/2026/covers"), { recursive: true });
+  for (const c of covers) await writeFile(join(at, ".ranked/2026/covers", c), c);
+  return at;
+};
+const out = (at: string) => readdir(join(at, "public/illustrations/ranked/2026")).then((l) => l.sort());
+const json = (at: string) => readFile(join(at, "src/data/ranked-2026.json"), "utf8");
+
+test("nothing private is published", async () => {
+  const at = await root(["a-600.webp", "a-240.webp", "b-600.webp", "b-240.webp"]);
+  await publish(at, tierOf("S", ok("a", { cover: cover("a"), raw: "my own line", hint: "x", suggestion: { label: "dropped" }, noted: { comment: "note words" } }), item("b", { title: "Secret", cover: cover("b") })));
+  const text = await json(at);
+  for (const word of ['"raw"', '"key"', '"hint"', '"suggestion"', '"noted"', '"match"', "Secret", "my own line", "note words"]) assert.ok(!text.includes(word), word);
+  assert.deepEqual(await out(at), ["a-240.webp", "a-600.webp"]);
+});
+
+test("publishing again removes covers no longer used", async () => {
+  const at = await root(["a-600.webp", "a-240.webp", "b-600.webp", "b-240.webp"]);
+  const d = tierOf("S", ok("a", { cover: cover("a") }), ok("b", { cover: cover("b") }));
+  await publish(at, d);
+  assert.equal((await out(at)).length, 4);
+  await publish(at, applyOp(d, { type: "place", id: "a", tier: null }));
+  assert.deepEqual(await out(at), ["b-240.webp", "b-600.webp"]);
+});
+
+test("a missing cover file stops publishing before anything changes", async () => {
+  const at = await root(["a-600.webp", "a-240.webp"]);
+  const good = tierOf("S", ok("a", { cover: cover("a") }));
+  await publish(at, good);
+  const before = [await json(at), await out(at)];
+  const bad = applyOp({ ...good, items: { ...good.items, b: ok("b", { title: "Bee", cover: cover("b") }) } }, { type: "place", id: "b", tier: "S" });
+  await assert.rejects(publish(at, bad), /Bee/);
+  assert.deepEqual([await json(at), await out(at)], before);
+});
