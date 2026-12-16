@@ -1,7 +1,8 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseEnv } from "node:util";
 
 /**
  * 2026 Ranked. In dev: the ranking board, its local API and the draft page.
@@ -29,8 +30,9 @@ export default function ranked() {
       },
       "astro:server:setup": async ({ server }) => {
         if (!dev) return;
-        const [{ createApi }, { loadEnv }] = await Promise.all([import("./api.ts"), import("vite")]);
-        const env = loadEnv("development", root, "");
+        const { createApi } = await import("./api.ts");
+        const read = (p) => (has(p) ? parseEnv(readFileSync(join(root, p), "utf8")) : {});
+        const env = { ...read(".env"), ...read(".env.local"), ...process.env };
         server.middlewares.use(
           createApi({
             root,
