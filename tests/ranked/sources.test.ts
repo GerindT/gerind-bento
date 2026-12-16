@@ -135,3 +135,9 @@ test("trademark signs are left out of titles", async () => {
   const f = web({ storesearch: steamSearch, GetItems: { response: { store_items: [item] } }, wikipedia: wiki() });
   assert.equal((await findCandidates({ text: "x", category: "games" }, {}, f)).candidates[0].title, "Apex Legends II");
 });
+
+test("a game made by many studios names the first two", async () => {
+  const item = { ...steamItem({}).response.store_items[0], basic_info: { developers: ["A", "B", "C"].map((name) => ({ name })) } };
+  const f = web({ storesearch: steamSearch, GetItems: { response: { store_items: [item] } }, wikipedia: wiki() });
+  assert.equal((await findCandidates({ text: "x", category: "games" }, {}, f)).candidates[0].by, "A, B");
+});

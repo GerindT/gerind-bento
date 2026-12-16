@@ -53,7 +53,7 @@ const steam: Source = {
       return {
         source: "steam",
         title: String(d?.name ?? i.name).replace(/[™®©]/g, "").trim(),
-        by: list(d?.basic_info?.developers).map((x) => x.name).join(", "),
+        by: list(d?.basic_info?.developers).slice(0, 2).map((x) => x.name).join(", "),
         year: sold ? String(new Date(sold * 1000).getUTCFullYear()) : "",
         link: `https://store.steampowered.com/app/${i.id}`,
         kind: "game",

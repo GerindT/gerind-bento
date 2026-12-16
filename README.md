@@ -13,6 +13,7 @@ Live at https://gerind.dev
 - **Projects:** pause-menu tabs for Personal & freelance, Innovation4Albania, Detag, Friends' sites and Early days (switch with ←/→ or Q/E). Pictured work gets a poster, the rest a compact row.
 - **About:** profile, tools, career plates, education and a spinning globe of visited countries.
 - **Media:** books, movies and manga I keep coming back to.
+- **2026 Ranked:** the games, films, shows, books and manga of 2026, in tiers from S to D. It appears once I publish it.
 - **Photos:** a photography gallery. It only appears once there are photos in `src/assets/photos/`.
 - **Extras:** accent colour picker, dark and light mode, optional menu sound, keyboard shortcuts (press `?`, can be switched off in Style), a mascot swap on the hero, scroll reveals and cross-document view transitions. Everything respects reduced motion.
 
@@ -34,6 +35,7 @@ pnpm install
 pnpm dev        # http://localhost:4321
 pnpm build      # static site in dist/
 pnpm preview    # serve the build
+pnpm test       # tests for the ranking tools
 ```
 
 ## Where to change things
@@ -43,12 +45,24 @@ pnpm preview    # serve the build
 | Projects | `src/lib/projects.ts` (each one has a `group`, a one-line `blurb`, an optional `role` and the live `site`; screenshots go in `public/illustrations/projects/` as 1280×800 WebP, with a `.webp.json` note of where each came from) |
 | Career, education, languages | `src/lib/career.ts` |
 | Books, movies, manga | `src/lib/media.ts` |
+| 2026 Ranked | the ranking board, see below |
 | Countries on the globe | `src/lib/places.ts` |
 | Links, name and site URL | `src/lib/constants.ts` |
 | Photos | drop images in `src/assets/photos/` and describe them in `src/lib/photos.ts` |
 | CV PDFs | replace `public/Gerind_Tershana_EN.pdf` and `public/Gerind_Tershana_AL.pdf` |
 | Share image | regenerate `public/og.png` (1200×630) after big hero changes |
 | Colours and theme | CSS variables at the top of `src/style.css` |
+
+## Ranking a year of media
+
+Run `pnpm dev` and open http://localhost:4321/ranked-board. The board only exists on my machine.
+
+1. **Import from Obsidian** reads my media note. It never writes to it, and importing again keeps every ranking.
+2. **Find covers** looks titles up on Steam, TMDB, Open Library, AniList and a few others.
+3. Drag covers into tiers, or select one and press `S`, `A`, `B`, `C` or `D`. `U` puts it back, `Y` confirms the match and cover are right, `Enter` opens it. The first ten are the top 10.
+4. **Publish** writes `src/data/ranked-2026.json` and `public/illustrations/ranked/2026/`. Only ranked or dropped titles with a confirmed match go in. Then commit and deploy as usual.
+
+The draft, its daily backups and all covers live in `.ranked/`, which git ignores. Two optional settings go in `.env`: `TMDB_TOKEN` (TMDB's API Read Access Token, for film posters) and `RANKED_NOTE_PATH` (where the note is). `http://localhost:4321/media/2026` previews the page.
 
 ## Project layout
 
@@ -58,7 +72,10 @@ src/
   components/        header, footer, poster card, project row, theme picker, globe
   layouts/           BasicLayout (head, SEO, structured data) and Layout
   lib/               data and helpers
+  views/             2026 Ranked, only routed once published
   pages/             index, projects, about, media, photos, 404
+tools/ranked/        the local ranking board and its import, cover search and publishing
+tests/               node --test
 public/              fonts, CVs, gifs, illustrations, icons, _headers, _redirects
 ```
 

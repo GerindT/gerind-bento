@@ -28,7 +28,7 @@ Visitors arrive from LinkedIn, GitHub, a CV or a shared link, on desktop and pho
 
 ## Capabilities and Constraints
 
-- Pages: home (calling card, menu, selected work, contact), /projects (grouped tabs: Personal & freelance, Innovation4Albania, Detag, Friends' sites, Early days), /about (profile, career, globe), /media (books, movies, manga), /photos (only when photos exist). The blog was removed in Nov 2026; /blog/* redirects to /projects.
+- Pages: home (calling card, menu, selected work, contact), /projects (grouped tabs: Personal & freelance, Innovation4Albania, Detag, Friends' sites, Early days), /about (profile, career, globe), /media (books, movies, manga), /media/2026 (the year's media in tiers, only once published), /photos (only when photos exist). The blog was removed in Nov 2026; /blog/* redirects to /projects.
 - Keep: visitor-selectable accent theme picker, GIF easter-egg switcher on the intro, globe of visited countries, media page.
 - Contacts: gerindt@gmail.com, GitHub GerindT, LinkedIn gerindtershana, Instagram gerindtershana, Telegram GerindT.
 - CVs: English and Albanian PDFs in /public (last updated November 2024 per current copy; confirm before reuse).
