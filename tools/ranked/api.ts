@@ -10,7 +10,7 @@ import { CoverRejected, fetchImage, MAX_BYTES, saveCover } from "./covers.ts";
 import { ImportRefused, mergeNote, type ImportReport } from "./merge.ts";
 import { PicturesMissing, publish } from "./publish.ts";
 import sharp from "sharp";
-import { SIZES, type Shape } from "./board/pictures.ts";
+import { SIZES, type Shape } from "../../src/lib/ranked/pictures.ts";
 import { bestMatch, findCandidates, type Candidate, type Query } from "./sources.ts";
 import { DraftDamaged, openStore, StaleRevision } from "./store.ts";
 

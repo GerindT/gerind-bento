@@ -1,0 +1,107 @@
+---
+// Pictures to save or share, drawn in the visitor's browser the moment they ask for them.
+// A [data-pictures] button opens it: a category id, or "wrap" for the wrap-up.
+import type { PicturePlan } from "../lib/ranked/publish-view";
+import type { Wrap } from "../lib/ranked/wrap";
+
+interface Props {
+  plans: PicturePlan[];
+  wrap: Wrap;
+  /** The folder with the covers. */
+  base: string;
+}
+const { plans, wrap, base } = Astro.props;
+// "<" is escaped, so no title can end the script element
+const data = JSON.stringify({ plans, wrap, base }).replace(/</g, "\\u003c");
+---
+
+<dialog class="pix" id="pictures" aria-labelledby="pictures-title">
+  <div class="pix__in">
+    <header class="pix__head">
+      <h2 id="pictures-title"></h2>
+      <form method="dialog"><button class="btn btn--primary" autofocus>Close</button></form>
+    </header>
+    <p class="pix__say" role="status"></p>
+    <ul class="pix__list" role="list" tabindex="-1"></ul>
+  </div>
+</dialog>
+<template id="pictures-one">
+  <li class="pix__one">
+    <img alt="" />
+    <p class="pix__name"></p>
+    <div class="share" data-share role="group">
+      <button type="button" class="textlink textlink--plate share__send">Share</button>
+      <a class="textlink" data-save>Save</a>
+      <span class="share__say" role="status"></span>
+    </div>
+  </li>
+</template>
+<script type="application/json" id="pictures-data" set:html={data} />
+
+<script>
+  import type { Picture } from "../lib/ranked/pictures";
+
+  const dlg = document.getElementById("pictures") as HTMLDialogElement;
+  const list = dlg.querySelector(".pix__list")!;
+  const say = dlg.querySelector(".pix__say")!;
+  const one = document.getElementById("pictures-one") as HTMLTemplateElement;
+  let urls: string[] = [];
+  // counts openings, so a drawing that finishes late cannot end up in a newer one
+  let opening = 0;
+
+  const clear = () => {
+    opening++;
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    urls = [];
+    list.replaceChildren();
+    say.textContent = "";
+  };
+  const show = (p: Picture) => {
+    const url = URL.createObjectURL(p.blob);
+    urls.push(url);
+    const li = (one.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+    const img = li.querySelector("img")!;
+    img.src = url;
+    img.alt = p.title;
+    li.querySelector(".pix__name")!.textContent = p.title;
+    li.querySelector("[data-share]")!.setAttribute("aria-label", p.title);
+    const send = li.querySelector<HTMLElement>(".share__send")!;
+    send.dataset.sharePicture = url;
+    send.dataset.name = p.name;
+    const save = li.querySelector<HTMLAnchorElement>("[data-save]")!;
+    save.href = url;
+    save.download = p.name;
+    list.append(li);
+  };
+
+  document.addEventListener("click", async (e) => {
+    const b = (e.target as Element).closest<HTMLElement>("[data-pictures]");
+    if (!b) return;
+    clear();
+    const mine = opening;
+    document.getElementById("pictures-title")!.textContent = b.dataset.title ?? "Pictures";
+    say.textContent = "Drawing the pictures…";
+    dlg.showModal();
+    try {
+      const { plans, wrap, base } = JSON.parse(document.getElementById("pictures-data")!.textContent!);
+      if (b.dataset.pictures === "wrap") {
+        const { drawWrap } = await import("../lib/ranked/wrap-pictures");
+        for await (const p of drawWrap(wrap, base)) {
+          if (mine !== opening) return;
+          show(p);
+        }
+      } else {
+        const { makePosts } = await import("../lib/ranked/pictures");
+        const made = await makePosts(plans.find((p: { id: string }) => p.id === b.dataset.pictures), base);
+        if (mine !== opening) return;
+        made.forEach(show);
+      }
+      if (mine === opening) say.textContent = "";
+    } catch (err) {
+      console.error(err);
+      if (mine === opening) say.textContent = "The pictures could not be drawn. Check your connection and try again.";
+    }
+  });
+  dlg.addEventListener("close", clear);
+  dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());
+</script>

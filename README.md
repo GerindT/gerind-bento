@@ -62,7 +62,7 @@ Run `pnpm dev` and open http://localhost:4321/ranked-board. The board only exist
 3. Drag covers into tiers, or select one and press `S`, `A`, `B`, `C` or `D`. `O` and `R` put a game in the Ongoing or Replayed row (shows only have Ongoing), `U` puts it back, `Y` confirms the match and cover are right, `Enter` opens it. The first ten are the top 10.
 4. **Publish** writes `src/data/ranked-2026.json` and `public/illustrations/ranked/2026/`. Only ranked, ongoing, replayed or dropped titles with a confirmed match go in. The dialog first shows the share pictures it drew: a tall one for Stories and a wide one for link previews, per category. Then commit and deploy as usual.
 
-**Pictures…** draws PNGs of the open tab to save: an Instagram post (2160×2700) with the top 10, one with the whole tier list, and the Story. It does not publish anything.
+**Pictures…** draws PNGs of the open tab to save: an Instagram post (2160×2700) with the top 10, one with the whole tier list, and the Story. It does not publish anything. The page has the same button for visitors, and a **wrap-up**: up to eight Story pictures with the numbers, number ones, S tier, makers and dropped games of the year, drawn in their browser from what is published.
 
 The draft, its daily backups and all covers live in `.ranked/`, which git ignores. Two optional settings go in `.env`: `TMDB_TOKEN` (TMDB's API Read Access Token, for film posters) and `RANKED_NOTE_PATH` (where the note is). `http://localhost:4321/media/2026` previews the page; its Share buttons appear once it is published. Each category also has its own address, such as `/media/2026/games`, so a shared link shows that category's picture.
 

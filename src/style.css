@@ -4042,3 +4042,59 @@ html.can-share-files .share__save {
     margin-left: 0;
   }
 }
+
+/* pictures to save or share, and the wrap-up */
+.ranked__wrap {
+  margin-top: 1.5rem;
+}
+.pix {
+  border: 0;
+  padding: 0;
+  width: min(76rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  background: var(--ink-2);
+  color: var(--paper);
+}
+.pix::backdrop {
+  background: color-mix(in srgb, #000 78%, transparent);
+}
+.pix__in {
+  padding: 1.25rem clamp(1rem, 3vw, 1.75rem) 1.5rem;
+}
+.pix__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.pix__head h2 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  text-transform: uppercase;
+}
+.pix__say:not(:empty) {
+  margin: 1rem 0 0;
+}
+.pix__list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0 0 0.75rem;
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.pix__one {
+  flex: none;
+  scroll-snap-align: start;
+}
+.pix__one img {
+  display: block;
+  width: auto;
+  height: min(34rem, calc(100dvh - 17rem));
+  min-height: 12rem;
+}
+.pix__name {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}

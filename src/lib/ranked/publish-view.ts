@@ -27,8 +27,8 @@ export type Published = {
   categories: { id: CategoryId; title: string; items: PublishedItem[]; playing: PublishedItem[]; replayed: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
 };
 
-type Drawn = { title: string; cover?: string };
-/** What the pictures of one category show: the top 10, and every tier that has something. `cover` is the private file. */
+export type Drawn = { title: string; cover?: string };
+/** What the pictures of one category show: the top 10, and every tier that has something. `cover` is a file name. */
 export type PicturePlan = { id: CategoryId; title: string; slug: string; items: Drawn[]; tiers: { tier: Tier; items: Drawn[] }[] };
 
 export type LeftOut = {
@@ -75,6 +75,20 @@ const pick = (it: Item, id: string): PublishedItem => ({
   ...(it.cover && { cover: { large: rename(it, id, it.cover.large), small: rename(it, id, it.cover.small), w: it.cover.w, h: it.cover.h } }),
 });
 
+export const drawnOf = (it: PublishedItem, file = (f: string) => f): Drawn => ({ title: it.part ? `${it.title} · ${it.part}` : it.title, ...(it.cover && { cover: file(it.cover.large) }) });
+
+/** `file` turns a public cover name into the one to draw from. */
+export const picturePlans = (categories: Published["categories"], file?: (f: string) => string): PicturePlan[] =>
+  categories
+    .filter((c) => c.items.length)
+    .map((c) => ({
+      id: c.id,
+      title: c.title,
+      slug: CATEGORIES.find((k) => k.id === c.id)!.slug,
+      items: c.items.slice(0, TOP).map((it) => drawnOf(it, file)),
+      tiers: TIERS.map((tier) => ({ tier, items: c.items.filter((it) => it.tier === tier).map((it) => drawnOf(it, file)) })).filter((t) => t.items.length),
+    }));
+
 /** What the public page shows, what stays behind, and which cover file becomes which public one. */
 export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; files: Map<string, { from: string; title: string }>; pictures: PicturePlan[] } {
   const leftOut: LeftOut[] = [];
@@ -117,16 +131,7 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
     return { id: c.id, title: c.title, items, playing: row(inRow(d, c.id, "playing")), replayed: row(inRow(d, c.id, "replayed")), dropped: row(dropped(d, c.id)) };
   }).filter((c) => everyItem(c).length);
 
-  const drawn = (it: PublishedItem): Drawn => ({ title: it.part ? `${it.title} · ${it.part}` : it.title, ...(it.cover && { cover: files.get(it.cover.large)!.from }) });
-  const pictures = categories
-    .filter((c) => c.items.length)
-    .map((c) => ({
-      id: c.id,
-      title: c.title,
-      slug: CATEGORIES.find((k) => k.id === c.id)!.slug,
-      items: c.items.slice(0, TOP).map(drawn),
-      tiers: TIERS.map((tier) => ({ tier, items: c.items.filter((it) => it.tier === tier).map(drawn) })).filter((t) => t.items.length),
-    }));
+  const pictures = picturePlans(categories, (f) => files.get(f)!.from);
 
   return { view: { year: d.year, usesTmdb, categories }, leftOut, files, pictures };
 }

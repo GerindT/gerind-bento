@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitBlock, fitText, layout, SIZES, tierLayout, type Box } from "../../tools/ranked/board/pictures.ts";
+import { fitBlock, fitText, layout, SIZES, tierLayout, type Box } from "../../src/lib/ranked/pictures.ts";
 
 const inside = (b: Box, o: Box) => b.x >= o.x && b.y >= o.y && b.x + b.w <= o.x + o.w && b.y + b.h <= o.y + o.h;
 const apart = (a: Box, b: Box) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;

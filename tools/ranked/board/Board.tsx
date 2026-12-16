@@ -5,7 +5,7 @@ import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type Row
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
-import { makePictures, makePosts, type Picture } from "./pictures.ts";
+import { makePictures, makePosts, type Picture } from "../../../src/lib/ranked/pictures.ts";
 
 type Filter = "all" | "unchecked" | "needs-name" | "missing";
 const FILTERS: { id: Filter; label: string }[] = [
@@ -15,6 +15,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "missing", label: "Not in the note" },
 ];
 const LABELS = { dropped: "Dropped", playing: "Ongoing", replayed: "Replayed" } as const;
+const COVERS = "/__ranked/covers/";
 const tierKey = (k: string) => TIERS.find((t) => t === k.toUpperCase());
 
 /** Where a cover can be dropped; null is the pile. */
@@ -215,7 +216,7 @@ export function Board() {
       pictures()?.forEach((p) => URL.revokeObjectURL(p.url));
       setPictures(undefined);
       setLeaving(plan);
-      const made = await makePictures(plan.pictures);
+      const made = await makePictures(plan.pictures, COVERS);
       if (mine === opening) setPictures(made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })));
     } catch (e) {
       if (mine !== opening) return;
@@ -237,7 +238,7 @@ export function Board() {
       await client.idle();
       const plan = (await client.ask<{ pictures: PicturePlan[] }>("publish")).pictures.find((p) => p.id === c.id);
       if (!plan) throw new Error(`Nothing in ${c.title} is both ranked and confirmed yet, so there is nothing to draw.`);
-      const made = await makePosts(plan);
+      const made = await makePosts(plan, COVERS);
       if (mine === drawing) setPosts({ title: c.title, list: made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })) });
     } catch (e) {
       if (mine !== drawing) return;

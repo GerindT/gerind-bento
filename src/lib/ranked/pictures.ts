@@ -1,15 +1,15 @@
-import type { PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
+import type { Drawn, PicturePlan } from "./publish-view.ts";
 
 export type Box = { x: number; y: number; w: number; h: number };
 export type Shape = "story" | "wide" | "post";
 /** A Story fills a phone; wide is the size chat apps show for a link; post is an Instagram post. */
 export const SIZES: Record<Shape, { w: number; h: number }> = { story: { w: 1080, h: 1920 }, wide: { w: 1200, h: 630 }, post: { w: 1080, h: 1350 } };
 
-const INK = "#0a0a0d";
-const INK3 = "#1f1f27";
-const PAPER = "#f4f4f7";
-const RED = "#e4112a";
-const SITE = "gerind.dev/media/2026";
+export const INK = "#0a0a0d";
+export const INK3 = "#1f1f27";
+export const PAPER = "#f4f4f7";
+export const RED = "#e4112a";
+export const SITE = "gerind.dev/media/2026";
 const SLANT = Math.tan((7 * Math.PI) / 180);
 
 /** A row of equal boxes, `cols` wide. */
@@ -89,6 +89,25 @@ export function tierLayout(counts: number[]) {
   return { strip: { x: 60, y: 60, w: 400, h: 72 }, title: { x: 490, y: 56, w: 530, h: 80 }, address: { x: 60, y: 1268, w: 960, h: 50 }, tiers };
 }
 
+/** Covers in rows, as large as fits the box and centred in it. */
+export function mosaic(n: number, box: Box, gap: number): Box[] {
+  let best = { cols: 1, w: 0 };
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const w = Math.min((box.w - gap * (cols - 1)) / cols, (box.h - gap * (rows - 1)) / rows / 1.5);
+    if (w > best.w) best = { cols, w };
+  }
+  const { cols, w } = best;
+  const rows = Math.ceil(n / cols);
+  const top = box.y + (box.h - rows * w * 1.5 - gap * (rows - 1)) / 2;
+  return Array.from({ length: n }, (_, i) => {
+    const row = Math.floor(i / cols);
+    const inRow = Math.min(cols, n - row * cols);
+    const left = box.x + (box.w - inRow * w - gap * (inRow - 1)) / 2;
+    return { x: left + (i % cols) * (w + gap), y: top + row * (w * 1.5 + gap), w, h: w * 1.5 };
+  });
+}
+
 /** Breaks text into at most `max` lines; what does not fit ends in an ellipsis. */
 export function fitText(text: string, width: number, max: number, measure: (t: string) => number): string[] {
   const cut = (t: string) => {
@@ -122,8 +141,8 @@ export function fitBlock(text: string, b: Box, measureAt: (px: number) => (t: st
   }
 }
 
-type Ctx = CanvasRenderingContext2D;
-const heavy = (px: number) => `900 ${px}px "Cabinet Grotesk"`;
+export type Ctx = CanvasRenderingContext2D;
+export const heavy = (px: number) => `900 ${px}px "Cabinet Grotesk"`;
 
 const shape = (c: Ctx, points: [number, number][], fill: string) => {
   c.beginPath();
@@ -133,10 +152,10 @@ const shape = (c: Ctx, points: [number, number][], fill: string) => {
   c.fill();
 };
 /** A plate with its right end cut, like the strips on the site. */
-const plate = (c: Ctx, b: Box, fill: string, cut = b.h * 0.3) => shape(c, [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w - cut, b.y + b.h], [b.x, b.y + b.h]], fill);
+export const plate = (c: Ctx, b: Box, fill: string, cut = b.h * 0.3) => shape(c, [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w - cut, b.y + b.h], [b.x, b.y + b.h]], fill);
 
 /** One line of heavy text, as large as the box allows. */
-const line = (c: Ctx, text: string, b: Box, color: string, o: { align?: "left" | "center" | "right"; slant?: boolean } = {}) => {
+export const line = (c: Ctx, text: string, b: Box, color: string, o: { align?: "left" | "center" | "right"; slant?: boolean } = {}) => {
   let px = b.h;
   c.font = heavy(px);
   px = Math.min(px, (px * b.w) / c.measureText(text).width);
@@ -153,10 +172,10 @@ const line = (c: Ctx, text: string, b: Box, color: string, o: { align?: "left" |
   c.restore();
 };
 
-const dots = (c: Ctx, w: number, h: number) => {
+export const dots = (c: Ctx, w: number, h: number, color = RED) => {
   const step = w / 45;
   const reach = w * 0.62;
-  c.fillStyle = RED;
+  c.fillStyle = color;
   for (let y = 0; y < h; y += step)
     for (let x = w - reach; x < w + step; x += step) {
       const near = 1 - Math.hypot(w - x, y) / reach;
@@ -167,7 +186,7 @@ const dots = (c: Ctx, w: number, h: number) => {
     }
 };
 
-const art = (c: Ctx, b: Box, item: { title: string }, img: HTMLImageElement | null, blank = RED) => {
+export const art = (c: Ctx, b: Box, item: { title: string }, img: HTMLImageElement | null, blank = RED) => {
   c.save();
   c.beginPath();
   c.moveTo(b.x, b.y);
@@ -209,12 +228,13 @@ const load = (src: string) =>
     img.onerror = () => fail(new Error("A cover could not be opened"));
     img.src = src;
   });
-const open = (items: PicturePlan["items"]) => Promise.all(items.map((i) => (i.cover ? load(`/__ranked/covers/${i.cover}`) : null)));
+/** The covers, from the folder `base`. */
+export const open = (items: Drawn[], base: string) => Promise.all(items.map((i) => (i.cover ? load(base + i.cover) : null)));
 
 /** Pictures to save are drawn at twice the size; the ones for links stay small, so they load fast. */
-const SHARP = 2;
+export const SHARP = 2;
 
-const canvas = (s: Shape, scale = 1) => {
+export const canvas = (s: Shape, scale = 1) => {
   const { w, h } = SIZES[s];
   const el = document.createElement("canvas");
   el.width = w * scale;
@@ -225,7 +245,7 @@ const canvas = (s: Shape, scale = 1) => {
   c.fillStyle = INK;
   c.fillRect(0, 0, w, h);
   dots(c, w, h);
-  const done = () => new Promise<Blob>((ok, no) => el.toBlob((b) => (b ? ok(b) : no(new Error("The browser could not save a picture"))), "image/png"));
+  const done = () => new Promise<Blob>((ok, no) => el.toBlob((b) => (b ? ok(b) : no(new Error("The browser could not save a picture"))), "image/png")).finally(() => (el.width = el.height = 0)); // phones have little room for canvases
   return { c, done };
 };
 
@@ -245,10 +265,10 @@ const header = (c: Ctx, l: { strip: Box; title: Box; address: Box }, title: stri
   line(c, address, a, PAPER, { align: right ? "right" : "left" });
 };
 
-async function drawCategory(s: Shape, p: PicturePlan, scale = 1) {
+async function drawCategory(s: Shape, p: PicturePlan, base: string, scale = 1) {
   const { c, done } = canvas(s, scale);
   const l = layout(s, p.items.length);
-  const images = await open(p.items);
+  const images = await open(p.items, base);
   header(c, l, p.title, s === "wide" ? "gerind.dev" : `${SITE}/${p.slug}`, s === "wide");
   plate(c, l.first, RED, 26);
   art(c, l.cover, p.items[0], images[0], INK);
@@ -269,10 +289,10 @@ async function drawCategory(s: Shape, p: PicturePlan, scale = 1) {
 }
 
 /** Every ranked title of a category, in its tiers. */
-async function drawTiers(p: PicturePlan) {
+async function drawTiers(p: PicturePlan, base: string) {
   const { c, done } = canvas("post", SHARP);
   const l = tierLayout(p.tiers.map((t) => t.items.length));
-  const images = await Promise.all(p.tiers.map((t) => open(t.items)));
+  const images = await Promise.all(p.tiers.map((t) => open(t.items, base)));
   // a dark plate, or the dots would run through the letters
   const t = l.title;
   c.font = heavy(t.h);
@@ -294,9 +314,9 @@ async function drawTiers(p: PicturePlan) {
 }
 
 /** The whole page: the number one of each category. */
-async function drawAll(plans: PicturePlan[]) {
+async function drawAll(plans: PicturePlan[], base: string) {
   const { c, done } = canvas("wide");
-  const images = await open(plans.map((p) => p.items[0]));
+  const images = await open(plans.map((p) => p.items[0]), base);
   header(c, { strip: { x: 48, y: 36, w: 470, h: 86 }, title: { x: 0, y: 0, w: 0, h: 0 }, address: { x: 752, y: 50, w: 400, h: 58 } }, "", SITE, true);
   row(plans.length, 4, { x: 48, y: 150, w: 1104, h: 380 }, 24).forEach((b, i) => {
     art(c, b, plans[i].items[0], images[i]);
@@ -308,28 +328,28 @@ async function drawAll(plans: PicturePlan[]) {
 
 export type Picture = { name: string; title: string; blob: Blob };
 
-const fontReady = async () => {
+export const fontReady = async () => {
   await document.fonts.load(heavy(60), "2026 RANKED ō");
   if (!document.fonts.check(heavy(60))) throw new Error("The site's font did not load, so the pictures would look wrong");
 };
 
-/** The pictures of one category to save and post. Publishing does not use these. */
-export async function makePosts(p: PicturePlan): Promise<Picture[]> {
+/** The pictures of one category to save and post. `base` is the folder with the covers. */
+export async function makePosts(p: PicturePlan, base: string): Promise<Picture[]> {
   await fontReady();
   const name = (what: string) => `2026-${p.slug}-${what}.png`;
   return [
-    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p, SHARP) },
-    { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p) },
-    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p, SHARP) },
+    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p, base, SHARP) },
+    { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p, base) },
+    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p, base, SHARP) },
   ];
 }
 
 /** Draws every picture that publishing needs. */
-export async function makePictures(plans: PicturePlan[]): Promise<Picture[]> {
+export async function makePictures(plans: PicturePlan[], base: string): Promise<Picture[]> {
   if (!plans.length) return [];
   await fontReady();
   const out: Picture[] = [];
-  for (const p of plans) for (const s of ["story", "wide"] as const) out.push({ name: `${p.id}-${s}`, title: `${p.title}, ${s === "story" ? "for Stories" : "for links"}`, blob: await drawCategory(s, p) });
-  out.push({ name: "all-wide", title: "The whole page, for links", blob: await drawAll(plans) });
+  for (const p of plans) for (const s of ["story", "wide"] as const) out.push({ name: `${p.id}-${s}`, title: `${p.title}, ${s === "story" ? "for Stories" : "for links"}`, blob: await drawCategory(s, p, base) });
+  out.push({ name: "all-wide", title: "The whole page, for links", blob: await drawAll(plans, base) });
   return out;
 }

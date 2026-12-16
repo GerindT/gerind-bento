@@ -69,10 +69,12 @@ export function initShare() {
     if (!f) {
       f = fetch(src).then(async (r) => {
         if (!r.ok) throw new Error(String(r.status));
-        return new File([await r.blob()], name, { type: "image/jpeg" });
+        const b = await r.blob();
+        return new File([b], name, { type: b.type || "image/jpeg" });
       });
       f.catch(() => files.delete(src));
-      files.set(src, f);
+      // one drawn on the page is already here, and would never be let go
+      if (!src.startsWith("blob:")) files.set(src, f);
     }
     return f;
   };

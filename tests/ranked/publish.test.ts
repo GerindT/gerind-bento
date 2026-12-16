@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { applyOp } from "../../src/lib/ranked/draft.ts";
-import { previewView, publishView } from "../../src/lib/ranked/publish-view.ts";
+import { picturePlans, previewView, publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item } from "../../src/lib/ranked/types.ts";
 import { picturesNeeded, publish as write } from "../../tools/ranked/publish.ts";
 import { item, tierOf, withItems } from "./helpers.ts";
@@ -155,4 +155,11 @@ test("a missing picture stops publishing before anything changes", async () => {
 
 test("movies and shows get a readable address", () => {
   assert.equal(publishView({ ...tierOf("S", ok("a", { category: "screen" })) }).pictures[0].slug, "movies");
+});
+
+test("the page can draw its own pictures from what is published", () => {
+  const d = tierOf("S", ok("a", { title: "Aa", cover: cover("a") }));
+  const { view, pictures } = publishView(d);
+  assert.deepEqual(picturePlans(view.categories)[0].items, [{ title: "Aa", cover: "games-aa-600.webp" }]);
+  assert.deepEqual(pictures[0].items, [{ title: "Aa", cover: "a-600.webp" }]);
 });

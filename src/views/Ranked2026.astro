@@ -1,10 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import CallingCard from "../components/CallingCard.astro";
+import Pictures from "../components/Pictures.astro";
 import { Icon } from "astro-icon/components";
 import { categoryUrl, fullTitle, isWide, LABELS, RANKED_URL, rankedCard } from "../lib/ranked/card";
 import { loadRanked } from "../lib/ranked/load";
-import { everyItem, type PublishedItem } from "../lib/ranked/publish-view";
+import { everyItem, picturePlans, type PublishedItem } from "../lib/ranked/publish-view";
+import { wrapOf } from "../lib/ranked/wrap";
 import { TIERS, type CategoryId } from "../lib/ranked/types";
 
 interface Props {
@@ -44,6 +46,13 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
         {total > 0 ? `${total} things I played, watched and read in 2026, sorted into tiers. Best first. Pick one for its card.` : "Nothing is ranked yet."}
       </p>
       <a class="textlink" href="/media"><Icon name="ri:arrow-left-line" aria-hidden="true" /> All-time favourites</a>
+      {categories.length > 0 && (
+        <div class="share ranked__wrap">
+          <button type="button" class="btn btn--primary" data-pictures="wrap" data-title="2026 wrap-up">
+            <Icon name="ri:gallery-line" aria-hidden="true" /> See the 2026 wrap-up
+          </button>
+        </div>
+      )}
     </header>
 
     {categories.length > 0 && (
@@ -71,6 +80,11 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
                   <Icon name="ri:share-forward-line" aria-hidden="true" />
                   <span class="share__send">Share</span>
                   <span class="share__save">Save picture</span>
+                </button>
+              )}
+              {c.items.length > 0 && (
+                <button type="button" class="textlink" data-pictures={c.id} data-title={`${c.title}: pictures`}>
+                  <Icon name="ri:gallery-line" aria-hidden="true" /> Pictures
                 </button>
               )}
               <button type="button" class="textlink" data-copy={categoryUrl(c.id)}>
@@ -168,6 +182,7 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
     )}
   </main>
   <CallingCard items={cards} />
+  {ranked && categories.length > 0 && <Pictures plans={picturePlans(categories)} wrap={wrapOf(ranked.view)} base={base} />}
 </Layout>
 
 <script>
