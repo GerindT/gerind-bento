@@ -1,0 +1,3068 @@
+{
+ "year": 2026,
+ "usesTmdb": true,
+ "categories": [
+  {
+   "id": "games",
+   "title": "Games",
+   "items": [
+    {
+     "id": "games-persona-5-royal",
+     "title": "Persona 5 Royal",
+     "by": "ATLUS",
+     "year": "2022",
+     "link": "https://store.steampowered.com/app/1687950",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-persona-5-royal-0f5fb229-600.webp",
+      "small": "games-persona-5-royal-0f5fb229-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 1
+    },
+    {
+     "id": "games-assassin-s-creed-black-flag-resynced",
+     "title": "Assassin's Creed Black Flag Resynced",
+     "by": "Ubisoft Singapore",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3751950",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-assassin-s-creed-black-flag-resynced-f2f616ca-600.webp",
+      "small": "games-assassin-s-creed-black-flag-resynced-f2f616ca-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 2
+    },
+    {
+     "id": "games-hitman-world-of-assassination",
+     "title": "HITMAN World of Assassination",
+     "by": "IO Interactive A/S",
+     "year": "2022",
+     "link": "https://store.steampowered.com/app/1659040",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-hitman-world-of-assassination-6a2a63d7-600.webp",
+      "small": "games-hitman-world-of-assassination-6a2a63d7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 3
+    },
+    {
+     "id": "games-factorio",
+     "title": "Factorio",
+     "by": "Wube Software LTD.",
+     "year": "2020",
+     "link": "https://store.steampowered.com/app/427520",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-factorio-ff96d9b8-600.webp",
+      "small": "games-factorio-ff96d9b8-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 4
+    },
+    {
+     "id": "games-bioshock-2",
+     "title": "BioShock 2",
+     "by": "2K Marin, 2K China, Digital Extremes, 2K Australia",
+     "year": "2010",
+     "link": "https://store.steampowered.com/app/8850",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-bioshock-2-5c059cb8-600.webp",
+      "small": "games-bioshock-2-5c059cb8-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 5
+    },
+    {
+     "id": "games-pragmata",
+     "title": "PRAGMATA",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3357650",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-pragmata-874ca4e6-600.webp",
+      "small": "games-pragmata-874ca4e6-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 6
+    },
+    {
+     "id": "games-bioshock-infinite",
+     "title": "BioShock Infinite",
+     "by": "Irrational Games",
+     "year": "2013",
+     "link": "https://store.steampowered.com/app/8870",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-bioshock-infinite-4b8d8505-600.webp",
+      "small": "games-bioshock-infinite-4b8d8505-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 7
+    },
+    {
+     "id": "games-stranger-of-paradise-final-fantasy-origin",
+     "title": "STRANGER OF PARADISE FINAL FANTASY ORIGIN",
+     "by": "Square Enix, KOEI TECMO GAMES CO., LTD.",
+     "year": "2023",
+     "link": "https://store.steampowered.com/app/1358700",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-stranger-of-paradise-final-fantasy-origin-9cde2492-600.webp",
+      "small": "games-stranger-of-paradise-final-fantasy-origin-9cde2492-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 8
+    },
+    {
+     "id": "games-warhammer-40-000-space-marine-2",
+     "title": "Warhammer 40,000: Space Marine 2",
+     "by": "Saber Interactive",
+     "year": "2024",
+     "link": "https://store.steampowered.com/app/2183900",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-warhammer-40-000-space-marine-2-0660053f-600.webp",
+      "small": "games-warhammer-40-000-space-marine-2-0660053f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 9
+    },
+    {
+     "id": "games-metaphor-refantazio",
+     "title": "Metaphor: ReFantazio",
+     "by": "ATLUS",
+     "year": "2024",
+     "link": "https://store.steampowered.com/app/2679460",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-metaphor-refantazio-93c98189-600.webp",
+      "small": "games-metaphor-refantazio-93c98189-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 10
+    },
+    {
+     "id": "games-onimusha-way-of-the-sword",
+     "title": "Onimusha: Way of the Sword",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/2638890",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-onimusha-way-of-the-sword-07689707-600.webp",
+      "small": "games-onimusha-way-of-the-sword-07689707-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-dead-space",
+     "title": "Dead Space",
+     "by": "Motive",
+     "year": "2023",
+     "link": "https://store.steampowered.com/app/1693980",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-dead-space-fa4bd0e4-600.webp",
+      "small": "games-dead-space-fa4bd0e4-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-astro-bot",
+     "title": "Astro Bot",
+     "by": "",
+     "year": "2024",
+     "link": "https://en.wikipedia.org/wiki/Astro_Bot",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-astro-bot-028b70dd-600.webp",
+      "small": "games-astro-bot-028b70dd-240.webp",
+      "w": 273,
+      "h": 365
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-007-first-light",
+     "title": "007 First Light",
+     "by": "IO Interactive A/S",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3768760",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-007-first-light-73bca498-600.webp",
+      "small": "games-007-first-light-73bca498-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-castlevania-belmont-s-curse",
+     "title": "Castlevania: Belmont's Curse",
+     "by": "KONAMI, Evil Empire",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/4231820",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-castlevania-belmont-s-curse-2e4bd23c-600.webp",
+      "small": "games-castlevania-belmont-s-curse-2e4bd23c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-the-binding-of-isaac-rebirth",
+     "title": "The Binding of Isaac: Rebirth",
+     "by": "Nicalis, Inc., Edmund McMillen",
+     "year": "2014",
+     "link": "https://store.steampowered.com/app/250900",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-the-binding-of-isaac-rebirth-e2d3697c-600.webp",
+      "small": "games-the-binding-of-isaac-rebirth-e2d3697c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-control-resonant",
+     "title": "CONTROL Resonant",
+     "by": "Remedy Entertainment",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3669870",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-control-resonant-edab77c6-600.webp",
+      "small": "games-control-resonant-edab77c6-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-alan-wake-2",
+     "title": "Alan Wake 2",
+     "by": "",
+     "year": "2023",
+     "link": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-alan-wake-2-014b3df6-600.webp",
+      "small": "games-alan-wake-2-014b3df6-240.webp",
+      "w": 273,
+      "h": 365
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-resident-evil-requiem",
+     "title": "Resident Evil Requiem",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3764200",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-resident-evil-requiem-016b4b1b-600.webp",
+      "small": "games-resident-evil-requiem-016b4b1b-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-subnautica-2",
+     "title": "Subnautica 2",
+     "by": "Unknown Worlds",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/1962700",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-subnautica-2-7e0e30a6-600.webp",
+      "small": "games-subnautica-2-7e0e30a6-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-hollow-knight-silksong-dlc",
+     "title": "Hollow Knight: Silksong",
+     "part": "DLC",
+     "by": "Team Cherry",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/1030300",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-hollow-knight-silksong-dlc-d9b61b4f-600.webp",
+      "small": "games-hollow-knight-silksong-dlc-d9b61b4f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-kirby-planet-robobot",
+     "title": "Kirby: Planet Robobot",
+     "by": "",
+     "year": "2016",
+     "link": "https://en.wikipedia.org/wiki/Kirby:_Planet_Robobot",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-kirby-planet-robobot-65392c08-600.webp",
+      "small": "games-kirby-planet-robobot-65392c08-240.webp",
+      "w": 315,
+      "h": 315
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-runescape-dragonwilds",
+     "title": "RuneScape: Dragonwilds",
+     "by": "Jagex Ltd",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/1374490",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-runescape-dragonwilds-75399312-600.webp",
+      "small": "games-runescape-dragonwilds-75399312-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "games-metal-gear-rising-revengeance",
+     "title": "METAL GEAR RISING: REVENGEANCE",
+     "by": "PlatinumGames",
+     "year": "2014",
+     "link": "https://store.steampowered.com/app/235460",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-metal-gear-rising-revengeance-85df6a81-600.webp",
+      "small": "games-metal-gear-rising-revengeance-85df6a81-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-warhammer-40-000-inquisitor-martyr",
+     "title": "Warhammer 40,000: Inquisitor - Martyr",
+     "by": "NeocoreGames",
+     "year": "2018",
+     "link": "https://store.steampowered.com/app/527430",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-warhammer-40-000-inquisitor-martyr-4ae9f172-600.webp",
+      "small": "games-warhammer-40-000-inquisitor-martyr-4ae9f172-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-the-blood-of-dawnwalker",
+     "title": "The Blood of Dawnwalker",
+     "by": "Rebel Wolves",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3751260",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-the-blood-of-dawnwalker-cef0bd15-600.webp",
+      "small": "games-the-blood-of-dawnwalker-cef0bd15-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-kirby-triple-deluxe",
+     "title": "Kirby: Triple Deluxe",
+     "by": "",
+     "year": "2014",
+     "link": "https://en.wikipedia.org/wiki/Kirby:_Triple_Deluxe",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-kirby-triple-deluxe-1229e8f9-600.webp",
+      "small": "games-kirby-triple-deluxe-1229e8f9-240.webp",
+      "w": 250,
+      "h": 250
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-infamous-second-son",
+     "title": "Infamous Second Son",
+     "by": "",
+     "year": "2014",
+     "link": "https://en.wikipedia.org/wiki/Infamous_Second_Son",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-infamous-second-son-1db46b9a-600.webp",
+      "small": "games-infamous-second-son-1db46b9a-240.webp",
+      "w": 304,
+      "h": 328
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-burnout-paradise-remastered",
+     "title": "Burnout Paradise Remastered",
+     "by": "Stellar Entertainment, Criterion Games",
+     "year": "2020",
+     "link": "https://store.steampowered.com/app/1238080",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-burnout-paradise-remastered-3b6e7a7f-600.webp",
+      "small": "games-burnout-paradise-remastered-3b6e7a7f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-metro-2033",
+     "title": "Metro 2033",
+     "by": "",
+     "year": "2010",
+     "link": "https://en.wikipedia.org/wiki/Metro_2033_(video_game)",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-metro-2033-d2615cde-600.webp",
+      "small": "games-metro-2033-d2615cde-240.webp",
+      "w": 273,
+      "h": 365
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-routine",
+     "title": "ROUTINE",
+     "by": "Lunar Software",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/606160",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-routine-b8553da2-600.webp",
+      "small": "games-routine-b8553da2-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-wild-hearts",
+     "title": "WILD HEARTS",
+     "by": "KOEI TECMO GAMES CO., LTD.",
+     "year": "2023",
+     "link": "https://store.steampowered.com/app/1938010",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-wild-hearts-617fc152-600.webp",
+      "small": "games-wild-hearts-617fc152-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-nier-replicant",
+     "title": "NieR Replicant",
+     "by": "Square Enix, Toylogic Inc.",
+     "year": "2021",
+     "link": "https://store.steampowered.com/app/1113560",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-nier-replicant-e9c39a7e-600.webp",
+      "small": "games-nier-replicant-e9c39a7e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-neon-white",
+     "title": "Neon White",
+     "by": "Angel Matrix",
+     "year": "2022",
+     "link": "https://store.steampowered.com/app/1533420",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-neon-white-c2b38025-600.webp",
+      "small": "games-neon-white-c2b38025-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-reanimal",
+     "title": "REANIMAL",
+     "by": "Tarsier Studios",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/2129530",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-reanimal-0d93ea5d-600.webp",
+      "small": "games-reanimal-0d93ea5d-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-palworld",
+     "title": "Palworld",
+     "by": "Pocketpair",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/1623730",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-palworld-7522b1eb-600.webp",
+      "small": "games-palworld-7522b1eb-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "games-katamari-damacy-reroll",
+     "title": "Katamari Damacy REROLL",
+     "by": "MONKEYCRAFT Co. Ltd.",
+     "year": "2018",
+     "link": "https://store.steampowered.com/app/848350",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-katamari-damacy-reroll-c9a34cad-600.webp",
+      "small": "games-katamari-damacy-reroll-c9a34cad-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "games-subnautica-below-zero",
+     "title": "Subnautica: Below Zero",
+     "by": "Unknown Worlds",
+     "year": "2021",
+     "link": "https://store.steampowered.com/app/848450",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-subnautica-below-zero-78208aac-600.webp",
+      "small": "games-subnautica-below-zero-78208aac-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "games-sons-of-the-forest",
+     "title": "Sons Of The Forest",
+     "by": "Endnight Games Ltd",
+     "year": "2024",
+     "link": "https://store.steampowered.com/app/1326470",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-sons-of-the-forest-f61636af-600.webp",
+      "small": "games-sons-of-the-forest-f61636af-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "games-grounded-2",
+     "title": "Grounded 2",
+     "by": "Obsidian Entertainment, Eidos-Montréal",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/2661300",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-grounded-2-90fe766c-600.webp",
+      "small": "games-grounded-2-90fe766c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "games-over-the-hill",
+     "title": "over the hill",
+     "by": "Funselektor",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/2929250",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-over-the-hill-2afc156d-600.webp",
+      "small": "games-over-the-hill-2afc156d-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "games-machine-party",
+     "title": "Machine Party",
+     "by": "Mike Klubnika, GDeavid",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/4108000",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-machine-party-d01cb491-600.webp",
+      "small": "games-machine-party-d01cb491-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "games-lucky-tower-ultimate",
+     "title": "Lucky Tower Ultimate",
+     "by": "Studio Seufz",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/1700270",
+     "kind": "game",
+     "comment": "",
+     "cover": {
+      "large": "games-lucky-tower-ultimate-8bdf2289-600.webp",
+      "small": "games-lucky-tower-ultimate-8bdf2289-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    }
+   ],
+   "playing": [
+    {
+     "id": "games-esoteric-ebb",
+     "title": "Esoteric Ebb",
+     "by": "Christoffer Bodegård",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/2057760",
+     "kind": "game",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "games-esoteric-ebb-295304e3-600.webp",
+      "small": "games-esoteric-ebb-295304e3-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-tom-clancy-s-ghost-recon-wildlands",
+     "title": "Tom Clancy's Ghost Recon Wildlands",
+     "by": "Ubisoft Paris, Ubisoft Annecy",
+     "year": "2017",
+     "link": "https://store.steampowered.com/app/460930",
+     "kind": "game",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "games-tom-clancy-s-ghost-recon-wildlands-77cf337d-600.webp",
+      "small": "games-tom-clancy-s-ghost-recon-wildlands-77cf337d-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-the-outlast-trials",
+     "title": "The Outlast Trials",
+     "by": "Red Barrels",
+     "year": "2024",
+     "link": "https://store.steampowered.com/app/1304930",
+     "kind": "game",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "games-the-outlast-trials-2241f2a7-600.webp",
+      "small": "games-the-outlast-trials-2241f2a7-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    }
+   ],
+   "replayed": [
+    {
+     "id": "games-terraria-calamity-mod",
+     "title": "Terraria (Calamity mod)",
+     "by": "Re-Logic",
+     "year": "2011",
+     "link": "https://store.steampowered.com/app/105600",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-terraria-calamity-mod-901fc067-600.webp",
+      "small": "games-terraria-calamity-mod-901fc067-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-monster-hunter-world",
+     "title": "Monster Hunter: World",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2018",
+     "link": "https://store.steampowered.com/app/582010",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-monster-hunter-world-19d17365-600.webp",
+      "small": "games-monster-hunter-world-19d17365-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-monster-hunter-rise",
+     "title": "MONSTER HUNTER RISE",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2022",
+     "link": "https://store.steampowered.com/app/1446780",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-monster-hunter-rise-33bfa543-600.webp",
+      "small": "games-monster-hunter-rise-33bfa543-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-monster-hunter-wilds",
+     "title": "Monster Hunter Wilds",
+     "by": "CAPCOM Co., Ltd.",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/2246340",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-monster-hunter-wilds-7ade44aa-600.webp",
+      "small": "games-monster-hunter-wilds-7ade44aa-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-apex-legends",
+     "title": "Apex Legends",
+     "by": "Respawn",
+     "year": "2020",
+     "link": "https://store.steampowered.com/app/1172470",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-apex-legends-10ed51d7-600.webp",
+      "small": "games-apex-legends-10ed51d7-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-warframe",
+     "title": "Warframe",
+     "by": "Digital Extremes",
+     "year": "2013",
+     "link": "https://store.steampowered.com/app/230410",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-warframe-7fd7c095-600.webp",
+      "small": "games-warframe-7fd7c095-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-warhammer-40-000-darktide",
+     "title": "Warhammer 40,000: Darktide",
+     "by": "Fatshark",
+     "year": "2022",
+     "link": "https://store.steampowered.com/app/1361210",
+     "kind": "game",
+     "label": "replayed",
+     "comment": "",
+     "cover": {
+      "large": "games-warhammer-40-000-darktide-6f05c797-600.webp",
+      "small": "games-warhammer-40-000-darktide-6f05c797-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    }
+   ],
+   "dropped": [
+    {
+     "id": "games-vampire-the-masquerade-bloodlines-2",
+     "title": "Vampire: The Masquerade - Bloodlines 2",
+     "by": "The Chinese Room",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/532790",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "glitchy/basic/unfun",
+     "cover": {
+      "large": "games-vampire-the-masquerade-bloodlines-2-8c2c827d-600.webp",
+      "small": "games-vampire-the-masquerade-bloodlines-2-8c2c827d-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-replaced",
+     "title": "REPLACED",
+     "by": "Sad Cat Studios",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/1663850",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "nice vibe but boring after 4 hours",
+     "cover": {
+      "large": "games-replaced-60177194-600.webp",
+      "small": "games-replaced-60177194-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-monster-hunter-generations-ultimate",
+     "title": "Monster Hunter Generations Ultimate",
+     "by": "",
+     "year": "2017",
+     "link": "https://en.wikipedia.org/wiki/Monster_Hunter_Generations",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "",
+     "cover": {
+      "large": "games-monster-hunter-generations-ultimate-f4e4a6ff-600.webp",
+      "small": "games-monster-hunter-generations-ultimate-f4e4a6ff-240.webp",
+      "w": 315,
+      "h": 315
+     }
+    },
+    {
+     "id": "games-assassin-s-creed-shadows",
+     "title": "Assassin’s Creed Shadows",
+     "by": "Ubisoft Quebec",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/3159330",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "too long too bloated nice concept but kinda like bloodlines",
+     "cover": {
+      "large": "games-assassin-s-creed-shadows-27c144ec-600.webp",
+      "small": "games-assassin-s-creed-shadows-27c144ec-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-ninja-gaiden-2-black",
+     "title": "NINJA GAIDEN 2 Black",
+     "by": "KOEI TECMO GAMES CO., LTD.",
+     "year": "2025",
+     "link": "https://store.steampowered.com/app/3287520",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "clunky",
+     "cover": {
+      "large": "games-ninja-gaiden-2-black-a6e38c3f-600.webp",
+      "small": "games-ninja-gaiden-2-black-a6e38c3f-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-valor-mortis",
+     "title": "Valor Mortis",
+     "by": "One More Level",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/2828710",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "weak soulslike",
+     "cover": {
+      "large": "games-valor-mortis-c1743736-600.webp",
+      "small": "games-valor-mortis-c1743736-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-stupid-never-dies",
+     "title": "Stupid Never Dies",
+     "by": "GPTRACK50 Inc.",
+     "year": "2026",
+     "link": "https://store.steampowered.com/app/3486530",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "good roguelike too grindy for my taste",
+     "cover": {
+      "large": "games-stupid-never-dies-f055beaa-600.webp",
+      "small": "games-stupid-never-dies-f055beaa-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "games-quantum-break",
+     "title": "Quantum Break",
+     "by": "Remedy Entertainment",
+     "year": "2016",
+     "link": "https://store.steampowered.com/app/474960",
+     "kind": "game",
+     "label": "dropped",
+     "comment": "should have been a tv show better when i watched it that's why didn't finish it",
+     "cover": {
+      "large": "games-quantum-break-828867cc-600.webp",
+      "small": "games-quantum-break-828867cc-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    }
+   ],
+   "share": {
+    "story": "share-games-story-12587085.jpg",
+    "wide": "share-games-wide-bf5573c7.jpg"
+   }
+  },
+  {
+   "id": "screen",
+   "title": "Movies & Shows",
+   "items": [
+    {
+     "id": "screen-anastasia",
+     "title": "Anastasia",
+     "by": "Gary Goldman, Don Bluth",
+     "year": "1997",
+     "link": "https://www.themoviedb.org/movie/9444",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-anastasia-f22fd6f3-600.webp",
+      "small": "screen-anastasia-f22fd6f3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 1
+    },
+    {
+     "id": "screen-smiling-friends",
+     "title": "Smiling Friends",
+     "by": "Michael Cusack, Zach Hadel",
+     "year": "2020",
+     "link": "https://www.themoviedb.org/tv/126506",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-smiling-friends-94ea6005-600.webp",
+      "small": "screen-smiling-friends-94ea6005-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 2
+    },
+    {
+     "id": "screen-fight-club",
+     "title": "Fight Club",
+     "by": "David Fincher",
+     "year": "1999",
+     "link": "https://www.themoviedb.org/movie/550",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-fight-club-c7e7ece1-600.webp",
+      "small": "screen-fight-club-c7e7ece1-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 3
+    },
+    {
+     "id": "screen-fantastic-mr-fox",
+     "title": "Fantastic Mr. Fox",
+     "by": "Wes Anderson",
+     "year": "2009",
+     "link": "https://www.themoviedb.org/movie/10315",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-fantastic-mr-fox-5dcd96db-600.webp",
+      "small": "screen-fantastic-mr-fox-5dcd96db-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 4
+    },
+    {
+     "id": "screen-the-pitt-season-1",
+     "title": "The Pitt",
+     "part": "Season 1",
+     "by": "R. Scott Gemmill",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/tv/250307/season/1",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-pitt-season-1-fc2daa1e-600.webp",
+      "small": "screen-the-pitt-season-1-fc2daa1e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 5
+    },
+    {
+     "id": "screen-the-boondocks-season-1",
+     "title": "The Boondocks",
+     "part": "Season 1",
+     "by": "Aaron McGruder",
+     "year": "2005",
+     "link": "https://www.themoviedb.org/tv/2604/season/1",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-boondocks-season-1-aa46899e-600.webp",
+      "small": "screen-the-boondocks-season-1-aa46899e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 6
+    },
+    {
+     "id": "screen-the-bear-season-5",
+     "title": "The Bear",
+     "part": "Season 5",
+     "by": "Christopher Storer",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/136315/season/5",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-bear-season-5-22c6fdbe-600.webp",
+      "small": "screen-the-bear-season-5-22c6fdbe-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 7
+    },
+    {
+     "id": "screen-tony",
+     "title": "Tony",
+     "by": "Matt Johnson",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1329016",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-tony-0f073f79-600.webp",
+      "small": "screen-tony-0f073f79-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 8
+    },
+    {
+     "id": "screen-not-another-teen-movie",
+     "title": "Not Another Teen Movie",
+     "by": "Joel Gallen",
+     "year": "2001",
+     "link": "https://www.themoviedb.org/movie/11397",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-not-another-teen-movie-3c285ec1-600.webp",
+      "small": "screen-not-another-teen-movie-3c285ec1-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "S",
+     "place": 9
+    },
+    {
+     "id": "screen-project-hail-mary",
+     "title": "Project Hail Mary",
+     "by": "Phil Lord, Christopher Miller",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/687163",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-project-hail-mary-ca389df2-600.webp",
+      "small": "screen-project-hail-mary-ca389df2-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A",
+     "place": 10
+    },
+    {
+     "id": "screen-obsession",
+     "title": "Obsession",
+     "by": "Curry Barker",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1339713",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-obsession-859d1c99-600.webp",
+      "small": "screen-obsession-859d1c99-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-clayface",
+     "title": "Clayface",
+     "by": "James Watkins",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1400940",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-clayface-f77e0d5c-600.webp",
+      "small": "screen-clayface-f77e0d5c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-the-odyssey",
+     "title": "The Odyssey",
+     "by": "Christopher Nolan",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1368337",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-odyssey-5af5058c-600.webp",
+      "small": "screen-the-odyssey-5af5058c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-true-detective-season-1",
+     "title": "True Detective",
+     "part": "Season 1",
+     "by": "Nic Pizzolatto, Issa López",
+     "year": "2014",
+     "link": "https://www.themoviedb.org/tv/46648/season/1",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-true-detective-season-1-6d513812-600.webp",
+      "small": "screen-true-detective-season-1-6d513812-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-isle-of-dogs",
+     "title": "Isle of Dogs",
+     "by": "Wes Anderson",
+     "year": "2018",
+     "link": "https://www.themoviedb.org/movie/399174",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-isle-of-dogs-198d1be9-600.webp",
+      "small": "screen-isle-of-dogs-198d1be9-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-resident-evil",
+     "title": "Resident Evil",
+     "by": "Zach Cregger",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1423191",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-resident-evil-90b40d0b-600.webp",
+      "small": "screen-resident-evil-90b40d0b-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-dead-silence",
+     "title": "Dead Silence",
+     "by": "James Wan",
+     "year": "2007",
+     "link": "https://www.themoviedb.org/movie/14001",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-dead-silence-fd4ced0e-600.webp",
+      "small": "screen-dead-silence-fd4ced0e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-28-days-later",
+     "title": "28 Days Later",
+     "by": "Danny Boyle",
+     "year": "2002",
+     "link": "https://www.themoviedb.org/movie/170",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-28-days-later-c47e29ee-600.webp",
+      "small": "screen-28-days-later-c47e29ee-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-mars-express",
+     "title": "Mars Express",
+     "by": "Jérémie Périn",
+     "year": "2023",
+     "link": "https://www.themoviedb.org/movie/586810",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-mars-express-bbe7aaf9-600.webp",
+      "small": "screen-mars-express-bbe7aaf9-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-coyote-vs-acme",
+     "title": "Coyote vs. Acme",
+     "by": "Dave Green",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1204680",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-coyote-vs-acme-3f06be7a-600.webp",
+      "small": "screen-coyote-vs-acme-3f06be7a-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-28-years-later",
+     "title": "28 Years Later",
+     "by": "Danny Boyle",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/movie/1100988",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-28-years-later-2f97d282-600.webp",
+      "small": "screen-28-years-later-2f97d282-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-x-men-97-season-2",
+     "title": "X-Men '97",
+     "part": "Season 2",
+     "by": "",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/138502/season/2",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-x-men-97-season-2-eb93e362-600.webp",
+      "small": "screen-x-men-97-season-2-eb93e362-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-forgotten",
+     "title": "Forgotten",
+     "by": "Chang Hang-jun",
+     "year": "2017",
+     "link": "https://www.themoviedb.org/movie/488623",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-forgotten-d5787be7-600.webp",
+      "small": "screen-forgotten-d5787be7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-28-years-later-the-bone-temple",
+     "title": "28 Years Later: The Bone Temple",
+     "by": "Nia DaCosta",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1272837",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-28-years-later-the-bone-temple-3a9f9538-600.webp",
+      "small": "screen-28-years-later-the-bone-temple-3a9f9538-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-the-naked-gun",
+     "title": "The Naked Gun",
+     "by": "Akiva Schaffer",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/movie/1035259",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-naked-gun-e360fd43-600.webp",
+      "small": "screen-the-naked-gun-e360fd43-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-talk-to-me",
+     "title": "Talk to Me",
+     "by": "Danny Philippou, Michael Philippou",
+     "year": "2023",
+     "link": "https://www.themoviedb.org/movie/1008042",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-talk-to-me-d6968e2f-600.webp",
+      "small": "screen-talk-to-me-d6968e2f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-hamnet",
+     "title": "Hamnet",
+     "by": "Chloé Zhao",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/movie/858024",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-hamnet-c36299e3-600.webp",
+      "small": "screen-hamnet-c36299e3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-spider-man-brand-new-day",
+     "title": "Spider-Man: Brand New Day",
+     "by": "Destin Daniel Cretton",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/969681",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-spider-man-brand-new-day-cbf1c539-600.webp",
+      "small": "screen-spider-man-brand-new-day-cbf1c539-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-daredevil-born-again-season-2",
+     "title": "Daredevil: Born Again",
+     "part": "Season 2",
+     "by": "Dario Scardapane, Chris Ord, Matt Corman",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/202555/season/2",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-daredevil-born-again-season-2-bc951b8b-600.webp",
+      "small": "screen-daredevil-born-again-season-2-bc951b8b-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-the-boondocks-season-2",
+     "title": "The Boondocks",
+     "part": "Season 2",
+     "by": "Aaron McGruder",
+     "year": "2007",
+     "link": "https://www.themoviedb.org/tv/2604/season/2",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-boondocks-season-2-d65c80b3-600.webp",
+      "small": "screen-the-boondocks-season-2-d65c80b3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-batman-knightfall-part-1-knightfall",
+     "title": "Batman: Knightfall Part 1: Knightfall",
+     "by": "Jeff Wamester",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1560520",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-batman-knightfall-part-1-knightfall-197194f7-600.webp",
+      "small": "screen-batman-knightfall-part-1-knightfall-197194f7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "A"
+    },
+    {
+     "id": "screen-mortal-kombat-ii",
+     "title": "Mortal Kombat II",
+     "by": "Simon McQuoid",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/931285",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-mortal-kombat-ii-6ae2f4c7-600.webp",
+      "small": "screen-mortal-kombat-ii-6ae2f4c7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-avatar-aang-the-last-airbender",
+     "title": "Avatar Aang: The Last Airbender",
+     "by": "Lauren Montgomery",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/980431",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-avatar-aang-the-last-airbender-c1c8ffc9-600.webp",
+      "small": "screen-avatar-aang-the-last-airbender-c1c8ffc9-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-pluribus-season-1",
+     "title": "Pluribus",
+     "part": "Season 1",
+     "by": "Vince Gilligan",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/tv/225171/season/1",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-pluribus-season-1-73f2a4c7-600.webp",
+      "small": "screen-pluribus-season-1-73f2a4c7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-carrie",
+     "title": "Carrie",
+     "by": "Mike Flanagan",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/288673",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-carrie-62938a69-600.webp",
+      "small": "screen-carrie-62938a69-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-buddy",
+     "title": "Buddy",
+     "by": "Casper Kelly",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1514026",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-buddy-882511f0-600.webp",
+      "small": "screen-buddy-882511f0-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-we-live-in-time",
+     "title": "We Live in Time",
+     "by": "John Crowley",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/movie/1100099",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-we-live-in-time-530dd833-600.webp",
+      "small": "screen-we-live-in-time-530dd833-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-hell-s-kitchen-season-19",
+     "title": "Hell's Kitchen",
+     "part": "Season 19",
+     "by": "",
+     "year": "2021",
+     "link": "https://www.themoviedb.org/tv/2370/season/19",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-hell-s-kitchen-season-19-d0aa3985-600.webp",
+      "small": "screen-hell-s-kitchen-season-19-d0aa3985-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-chernobyl",
+     "title": "Chernobyl",
+     "by": "Craig Mazin",
+     "year": "2019",
+     "link": "https://www.themoviedb.org/tv/87108",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-chernobyl-1f370f85-600.webp",
+      "small": "screen-chernobyl-1f370f85-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-all-you-need-is-kill",
+     "title": "ALL YOU NEED IS KILL",
+     "by": "Kenichiro Akimoto",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1432547",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-all-you-need-is-kill-75ef8ecb-600.webp",
+      "small": "screen-all-you-need-is-kill-75ef8ecb-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-hell-s-kitchen-season-6",
+     "title": "Hell's Kitchen",
+     "part": "Season 6",
+     "by": "",
+     "year": "2009",
+     "link": "https://www.themoviedb.org/tv/2370/season/6",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-hell-s-kitchen-season-6-d23a0b36-600.webp",
+      "small": "screen-hell-s-kitchen-season-6-d23a0b36-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-the-ugly-stepsister",
+     "title": "The Ugly Stepsister",
+     "by": "Emilie Blichfeldt",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/movie/1284120",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-ugly-stepsister-9aaa78ef-600.webp",
+      "small": "screen-the-ugly-stepsister-9aaa78ef-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-agatha-all-along",
+     "title": "Agatha All Along",
+     "by": "Jac Schaeffer",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/tv/138501",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-agatha-all-along-9f4ada87-600.webp",
+      "small": "screen-agatha-all-along-9f4ada87-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-monty-python-and-the-holy-grail",
+     "title": "Monty Python and the Holy Grail",
+     "by": "Terry Jones, Terry Gilliam",
+     "year": "1975",
+     "link": "https://www.themoviedb.org/movie/762",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-monty-python-and-the-holy-grail-ccf92bba-600.webp",
+      "small": "screen-monty-python-and-the-holy-grail-ccf92bba-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-the-rise-and-fall-of-the-maya",
+     "title": "The Rise and Fall of the Maya",
+     "by": "",
+     "year": "2023",
+     "link": "https://www.themoviedb.org/tv/220371",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-rise-and-fall-of-the-maya-892572fa-600.webp",
+      "small": "screen-the-rise-and-fall-of-the-maya-892572fa-240.webp",
+      "w": 600,
+      "h": 899
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-the-dinosaurs",
+     "title": "The Dinosaurs",
+     "by": "",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/313298",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-dinosaurs-ea093bb8-600.webp",
+      "small": "screen-the-dinosaurs-ea093bb8-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-alexander-the-making-of-a-god",
+     "title": "Alexander: The Making of a God",
+     "by": "Tony Mitchell",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/tv/242392",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-alexander-the-making-of-a-god-3d960492-600.webp",
+      "small": "screen-alexander-the-making-of-a-god-3d960492-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-the-wailing",
+     "title": "The Wailing",
+     "by": "Na Hong-jin",
+     "year": "2016",
+     "link": "https://www.themoviedb.org/movie/293670",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-wailing-eab2131f-600.webp",
+      "small": "screen-the-wailing-eab2131f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-smile",
+     "title": "Smile",
+     "by": "Parker Finn",
+     "year": "2022",
+     "link": "https://www.themoviedb.org/movie/882598",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-smile-1fb14be7-600.webp",
+      "small": "screen-smile-1fb14be7-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-smile-2",
+     "title": "Smile 2",
+     "by": "Parker Finn",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/movie/1100782",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-smile-2-910a0fed-600.webp",
+      "small": "screen-smile-2-910a0fed-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-ted-season-2",
+     "title": "ted",
+     "part": "Season 2",
+     "by": "Seth MacFarlane",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/201834/season/2",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-ted-season-2-5c751d3d-600.webp",
+      "small": "screen-ted-season-2-5c751d3d-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-28-weeks-later",
+     "title": "28 Weeks Later",
+     "by": "Juan Carlos Fresnadillo",
+     "year": "2007",
+     "link": "https://www.themoviedb.org/movie/1562",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-28-weeks-later-75b08cd3-600.webp",
+      "small": "screen-28-weeks-later-75b08cd3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-primetime",
+     "title": "Primetime",
+     "by": "Lance Oppenheim",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1375441",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-primetime-953865f1-600.webp",
+      "small": "screen-primetime-953865f1-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-secret-level",
+     "title": "Secret Level",
+     "by": "Tim Miller",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/tv/261579",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-secret-level-2c78c56e-600.webp",
+      "small": "screen-secret-level-2c78c56e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-warhammer-40-000-the-tithes",
+     "title": "Warhammer 40,000: The Tithes",
+     "by": "",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/tv/261069",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-warhammer-40-000-the-tithes-85277a9e-600.webp",
+      "small": "screen-warhammer-40-000-the-tithes-85277a9e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
+     "id": "screen-backrooms",
+     "title": "Backrooms",
+     "by": "Kane Parsons",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1083381",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-backrooms-5fe58d22-600.webp",
+      "small": "screen-backrooms-5fe58d22-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-nuremberg-trials",
+     "title": "Nuremberg Trials",
+     "by": "Roman Karmen, Elizaveta Svilova",
+     "year": "1946",
+     "link": "https://www.themoviedb.org/movie/275169",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-nuremberg-trials-048fd75f-600.webp",
+      "small": "screen-nuremberg-trials-048fd75f-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-eat-drink-man-woman",
+     "title": "Eat Drink Man Woman",
+     "by": "Ang Lee",
+     "year": "1994",
+     "link": "https://www.themoviedb.org/movie/10451",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-eat-drink-man-woman-4dbd15d8-600.webp",
+      "small": "screen-eat-drink-man-woman-4dbd15d8-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-euphoria-season-3",
+     "title": "Euphoria",
+     "part": "Season 3",
+     "by": "Sam Levinson",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/85552/season/3",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-euphoria-season-3-5bbdb509-600.webp",
+      "small": "screen-euphoria-season-3-5bbdb509-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-east-of-eden",
+     "title": "East of Eden",
+     "by": "Zoe Kazan",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/258165",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-east-of-eden-97f2391d-600.webp",
+      "small": "screen-east-of-eden-97f2391d-240.webp",
+      "w": 600,
+      "h": 899
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-coherence",
+     "title": "Coherence",
+     "by": "James Ward Byrkit",
+     "year": "2014",
+     "link": "https://www.themoviedb.org/movie/220289",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-coherence-0b3421ab-600.webp",
+      "small": "screen-coherence-0b3421ab-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-verity",
+     "title": "Verity",
+     "by": "Michael Showalter",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1283515",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-verity-fdd91319-600.webp",
+      "small": "screen-verity-fdd91319-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-the-drama",
+     "title": "The Drama",
+     "by": "Kristoffer Borgli",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1325734",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-drama-23e98aa6-600.webp",
+      "small": "screen-the-drama-23e98aa6-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-mortal-kombat",
+     "title": "Mortal Kombat",
+     "by": "Simon McQuoid",
+     "year": "2021",
+     "link": "https://www.themoviedb.org/movie/460465",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-mortal-kombat-01fe37e9-600.webp",
+      "small": "screen-mortal-kombat-01fe37e9-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-scary-movie",
+     "title": "Scary Movie",
+     "by": "Michael Tiddes",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1273221",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-scary-movie-68d935d3-600.webp",
+      "small": "screen-scary-movie-68d935d3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-the-ministry-of-ungentlemanly-warfare",
+     "title": "The Ministry of Ungentlemanly Warfare",
+     "by": "Guy Ritchie",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/movie/799583",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-ministry-of-ungentlemanly-warfare-1a9df990-600.webp",
+      "small": "screen-the-ministry-of-ungentlemanly-warfare-1a9df990-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-gen-v-season-2",
+     "title": "Gen V",
+     "part": "Season 2",
+     "by": "Craig Rosenberg, Evan Goldberg, Eric Kripke",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/tv/205715/season/2",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-gen-v-season-2-d3892a2b-600.webp",
+      "small": "screen-gen-v-season-2-d3892a2b-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-the-boys-season-5",
+     "title": "The Boys",
+     "part": "Season 5",
+     "by": "Eric Kripke",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/76479/season/5",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-boys-season-5-9a6db4e6-600.webp",
+      "small": "screen-the-boys-season-5-9a6db4e6-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-fukushima-a-nuclear-nightmare",
+     "title": "Fukushima: A Nuclear Nightmare",
+     "by": "James Jones, Megumi Inman",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1439660",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-fukushima-a-nuclear-nightmare-863ccfca-600.webp",
+      "small": "screen-fukushima-a-nuclear-nightmare-863ccfca-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-sentimental-value",
+     "title": "Sentimental Value",
+     "by": "Joachim Trier",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/movie/1124566",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-sentimental-value-26759d91-600.webp",
+      "small": "screen-sentimental-value-26759d91-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-shortcomings",
+     "title": "Shortcomings",
+     "by": "Randall Park",
+     "year": "2023",
+     "link": "https://www.themoviedb.org/movie/1018754",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-shortcomings-40961087-600.webp",
+      "small": "screen-shortcomings-40961087-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-all-my-friends-hate-me",
+     "title": "All My Friends Hate Me",
+     "by": "Andrew Gaynord",
+     "year": "2022",
+     "link": "https://www.themoviedb.org/movie/821489",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-all-my-friends-hate-me-fa88c276-600.webp",
+      "small": "screen-all-my-friends-hate-me-fa88c276-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-cure",
+     "title": "Cure",
+     "by": "Kiyoshi Kurosawa",
+     "year": "1997",
+     "link": "https://www.themoviedb.org/movie/36095",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-cure-7d927cf5-600.webp",
+      "small": "screen-cure-7d927cf5-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-iron-lung",
+     "title": "Iron Lung",
+     "by": "Mark Fischbach",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1116201",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-iron-lung-dcb9af2e-600.webp",
+      "small": "screen-iron-lung-dcb9af2e-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-you-can-see-everything",
+     "title": "You Can See Everything",
+     "by": "Nathan Fielder, Lance Oppenheim",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1765072",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-you-can-see-everything-1ed3a6d3-600.webp",
+      "small": "screen-you-can-see-everything-1ed3a6d3-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "C"
+    },
+    {
+     "id": "screen-a-trip-to-infinity",
+     "title": "A Trip to Infinity",
+     "by": "Jonathan Halperin, Drew Takahashi",
+     "year": "2022",
+     "link": "https://www.themoviedb.org/movie/1005031",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-a-trip-to-infinity-ee7dacd0-600.webp",
+      "small": "screen-a-trip-to-infinity-ee7dacd0-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-what-jennifer-did",
+     "title": "What Jennifer Did",
+     "by": "Jenny Popplewell",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/movie/1261924",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-what-jennifer-did-130d873a-600.webp",
+      "small": "screen-what-jennifer-did-130d873a-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-prospect",
+     "title": "Prospect",
+     "by": "Zeek Earl, Christopher Caldwell",
+     "year": "2018",
+     "link": "https://www.themoviedb.org/movie/506072",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-prospect-a250bc7c-600.webp",
+      "small": "screen-prospect-a250bc7c-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-other-mommy",
+     "title": "Other Mommy",
+     "by": "Rob Savage",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1400837",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-other-mommy-25753793-600.webp",
+      "small": "screen-other-mommy-25753793-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-insidious-out-of-the-further",
+     "title": "Insidious: Out of the Further",
+     "by": "Jacob Chase",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1291595",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-insidious-out-of-the-further-02694ec9-600.webp",
+      "small": "screen-insidious-out-of-the-further-02694ec9-240.webp",
+      "w": 600,
+      "h": 889
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-evil-genius",
+     "title": "Evil Genius",
+     "by": "Trey Borzillieri, Barbara Schroeder",
+     "year": "2018",
+     "link": "https://www.themoviedb.org/tv/79126",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-evil-genius-429d01b2-600.webp",
+      "small": "screen-evil-genius-429d01b2-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-abducted-in-plain-sight",
+     "title": "Abducted in Plain Sight",
+     "by": "Skye Borgman",
+     "year": "2017",
+     "link": "https://www.themoviedb.org/movie/470401",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-abducted-in-plain-sight-10c5dc22-600.webp",
+      "small": "screen-abducted-in-plain-sight-10c5dc22-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-american-murder-the-family-next-door",
+     "title": "American Murder: The Family Next Door",
+     "by": "Jenny Popplewell",
+     "year": "2020",
+     "link": "https://www.themoviedb.org/movie/743601",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-american-murder-the-family-next-door-3a3ee5eb-600.webp",
+      "small": "screen-american-murder-the-family-next-door-3a3ee5eb-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "D"
+    },
+    {
+     "id": "screen-street-fighter",
+     "title": "Street Fighter",
+     "by": "Kitao Sakurai",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/movie/1153576",
+     "kind": "film",
+     "comment": "",
+     "cover": {
+      "large": "screen-street-fighter-c0b8046c-600.webp",
+      "small": "screen-street-fighter-c0b8046c-240.webp",
+      "w": 600,
+      "h": 899
+     },
+     "tier": "F"
+    }
+   ],
+   "playing": [
+    {
+     "id": "screen-the-pitt-season-2",
+     "title": "The Pitt",
+     "part": "Season 2",
+     "by": "R. Scott Gemmill",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/250307/season/2",
+     "kind": "show",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "screen-the-pitt-season-2-d1f15e1b-600.webp",
+      "small": "screen-the-pitt-season-2-d1f15e1b-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "screen-fallout-season-2",
+     "title": "Fallout",
+     "part": "Season 2",
+     "by": "Graham Wagner, Geneva Robertson-Dworet",
+     "year": "2025",
+     "link": "https://www.themoviedb.org/tv/106379/season/2",
+     "kind": "show",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "screen-fallout-season-2-9267a22d-600.webp",
+      "small": "screen-fallout-season-2-9267a22d-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    },
+    {
+     "id": "screen-spider-noir-season-1",
+     "title": "Spider-Noir",
+     "part": "Season 1",
+     "by": "Oren Uziel",
+     "year": "2026",
+     "link": "https://www.themoviedb.org/tv/220102/season/1",
+     "kind": "show",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "screen-spider-noir-season-1-be6eb1ee-600.webp",
+      "small": "screen-spider-noir-season-1-be6eb1ee-240.webp",
+      "w": 600,
+      "h": 900
+     }
+    }
+   ],
+   "replayed": [],
+   "dropped": [],
+   "share": {
+    "story": "share-screen-story-3de1b8fd.jpg",
+    "wide": "share-screen-wide-4a67841a.jpg"
+   }
+  },
+  {
+   "id": "books",
+   "title": "Books",
+   "items": [
+    {
+     "id": "books-east-of-eden",
+     "title": "East of Eden",
+     "by": "John Steinbeck",
+     "year": "1952",
+     "link": "https://openlibrary.org/works/OL23166W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-east-of-eden-67e094d6-600.webp",
+      "small": "books-east-of-eden-67e094d6-240.webp",
+      "w": 315,
+      "h": 475
+     },
+     "tier": "S",
+     "place": 1
+    },
+    {
+     "id": "books-gertrude",
+     "title": "Gertrude",
+     "by": "Hermann Hesse",
+     "year": "1910",
+     "link": "https://openlibrary.org/works/OL873092W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-gertrude-7e2358e5-600.webp",
+      "small": "books-gertrude-7e2358e5-240.webp",
+      "w": 317,
+      "h": 475
+     },
+     "tier": "A",
+     "place": 2
+    },
+    {
+     "id": "books-intermezzo",
+     "title": "Intermezzo",
+     "by": "Sally Rooney",
+     "year": "2024",
+     "link": "https://openlibrary.org/works/OL37949460W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-intermezzo-a7010389-600.webp",
+      "small": "books-intermezzo-a7010389-240.webp",
+      "w": 600,
+      "h": 921
+     },
+     "tier": "A",
+     "place": 3
+    },
+    {
+     "id": "books-1984",
+     "title": "1984",
+     "by": "George Orwell",
+     "year": "1949",
+     "link": "https://openlibrary.org/works/OL1168083W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-1984-2a578954-600.webp",
+      "small": "books-1984-2a578954-240.webp",
+      "w": 340,
+      "h": 499
+     },
+     "tier": "A",
+     "place": 4
+    },
+    {
+     "id": "books-things-we-lost-in-the-fire",
+     "title": "Things We Lost in the Fire",
+     "by": "Mariana Enríquez",
+     "year": "2016",
+     "link": "https://openlibrary.org/works/OL17319533W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-things-we-lost-in-the-fire-5551b27c-600.webp",
+      "small": "books-things-we-lost-in-the-fire-5551b27c-240.webp",
+      "w": 600,
+      "h": 907
+     },
+     "tier": "A",
+     "place": 5
+    },
+    {
+     "id": "books-fahrenheit-451",
+     "title": "Fahrenheit 451",
+     "by": "Ray Bradbury",
+     "year": "1953",
+     "link": "https://openlibrary.org/works/OL103123W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-fahrenheit-451-27dc33fb-600.webp",
+      "small": "books-fahrenheit-451-27dc33fb-240.webp",
+      "w": 309,
+      "h": 475
+     },
+     "tier": "A",
+     "place": 6
+    },
+    {
+     "id": "books-the-unbearable-lightness-of-being",
+     "title": "The Unbearable Lightness of Being",
+     "by": "Milan Kundera",
+     "year": "1984",
+     "link": "https://openlibrary.org/works/OL8972751W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-the-unbearable-lightness-of-being-7a63c3c9-600.webp",
+      "small": "books-the-unbearable-lightness-of-being-7a63c3c9-240.webp",
+      "w": 316,
+      "h": 475
+     },
+     "tier": "B",
+     "place": 7
+    },
+    {
+     "id": "books-the-things-we-never-say",
+     "title": "The Things We Never Say",
+     "by": "Elizabeth Strout",
+     "year": "2026",
+     "link": "https://openlibrary.org/works/OL44679187W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-the-things-we-never-say-26002168-600.webp",
+      "small": "books-the-things-we-never-say-26002168-240.webp",
+      "w": 600,
+      "h": 925
+     },
+     "tier": "B",
+     "place": 8
+    },
+    {
+     "id": "books-the-song-of-achilles",
+     "title": "The Song of Achilles",
+     "by": "Madeline Miller",
+     "year": "2011",
+     "link": "https://openlibrary.org/works/OL16509148W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-the-song-of-achilles-b0e76dea-600.webp",
+      "small": "books-the-song-of-achilles-b0e76dea-240.webp",
+      "w": 260,
+      "h": 391
+     },
+     "tier": "B",
+     "place": 9
+    },
+    {
+     "id": "books-piranesi",
+     "title": "Piranesi",
+     "by": "Susanna Clarke",
+     "year": "2020",
+     "link": "https://openlibrary.org/works/OL20893680W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-piranesi-bb5a8522-600.webp",
+      "small": "books-piranesi-bb5a8522-240.webp",
+      "w": 318,
+      "h": 480
+     },
+     "tier": "C",
+     "place": 10
+    },
+    {
+     "id": "books-chronicle-of-a-blood-merchant",
+     "title": "Chronicle of a Blood Merchant",
+     "by": "Yu Hua",
+     "year": "1995",
+     "link": "https://openlibrary.org/works/OL8036241W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-chronicle-of-a-blood-merchant-24a1803b-600.webp",
+      "small": "books-chronicle-of-a-blood-merchant-24a1803b-240.webp",
+      "w": 323,
+      "h": 500
+     },
+     "tier": "C"
+    },
+    {
+     "id": "books-sanshiro",
+     "title": "Sanshiro",
+     "by": "Natsume Sōseki",
+     "year": "1908",
+     "link": "https://openlibrary.org/works/OL1174963W",
+     "kind": "book",
+     "comment": "",
+     "cover": {
+      "large": "books-sanshiro-e17af9d5-600.webp",
+      "small": "books-sanshiro-e17af9d5-240.webp",
+      "w": 441,
+      "h": 675
+     },
+     "tier": "C"
+    }
+   ],
+   "playing": [],
+   "replayed": [],
+   "dropped": [],
+   "share": {
+    "story": "share-books-story-55efd7dd.jpg",
+    "wide": "share-books-wide-481eb6ae.jpg"
+   }
+  },
+  {
+   "id": "manga",
+   "title": "Manga",
+   "items": [
+    {
+     "id": "manga-the-spark-in-your-eyes",
+     "title": "The Spark in Your Eyes",
+     "by": "MURO",
+     "year": "2020",
+     "link": "https://anilist.co/manga/119701",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-the-spark-in-your-eyes-ebd958c7-600.webp",
+      "small": "manga-the-spark-in-your-eyes-ebd958c7-240.webp",
+      "w": 460,
+      "h": 653
+     },
+     "tier": "S",
+     "place": 1
+    },
+    {
+     "id": "manga-love-advice-from-the-great-duke-of-hell",
+     "title": "Love Advice from the Great Duke of Hell",
+     "by": "Unfins",
+     "year": "2018",
+     "link": "https://mangadex.org/title/b13f783d-a112-436f-a291-792421dd117d",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-love-advice-from-the-great-duke-of-hell-f7c17efb-600.webp",
+      "small": "manga-love-advice-from-the-great-duke-of-hell-f7c17efb-240.webp",
+      "w": 512,
+      "h": 743
+     },
+     "tier": "S",
+     "place": 2
+    },
+    {
+     "id": "manga-vampire-family",
+     "title": "Vampire Family",
+     "by": "Unfins",
+     "year": "2024",
+     "link": "https://mangadex.org/title/fcede724-7592-47a2-942d-de632db78e77",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-vampire-family-a5943029-600.webp",
+      "small": "manga-vampire-family-a5943029-240.webp",
+      "w": 480,
+      "h": 623
+     },
+     "tier": "S",
+     "place": 3
+    },
+    {
+     "id": "manga-shark",
+     "title": "Shark",
+     "by": "Un",
+     "year": "2016",
+     "link": "https://anilist.co/manga/131468",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-shark-f01b357c-600.webp",
+      "small": "manga-shark-f01b357c-240.webp",
+      "w": 460,
+      "h": 649
+     },
+     "tier": "S",
+     "place": 4
+    },
+    {
+     "id": "manga-absolute-batman",
+     "title": "Absolute Batman",
+     "by": "Scott Snyder, Nick Dragotta",
+     "year": "2024",
+     "link": "https://en.wikipedia.org/wiki/Absolute_Batman",
+     "kind": "manga",
+     "comment": "",
+     "cover": {
+      "large": "manga-absolute-batman-816c0e6d-600.webp",
+      "small": "manga-absolute-batman-816c0e6d-240.webp",
+      "w": 600,
+      "h": 902
+     },
+     "tier": "S",
+     "place": 5
+    },
+    {
+     "id": "manga-100-ghost-stories-that-will-lead-to-my-own-death",
+     "title": "100 Ghost Stories That Will Lead to My Own Death",
+     "by": "Anji Matono",
+     "year": "2020",
+     "link": "https://anilist.co/manga/138347",
+     "kind": "manga",
+     "comment": "",
+     "cover": {
+      "large": "manga-100-ghost-stories-that-will-lead-to-my-own-death-1fe9a42a-600.webp",
+      "small": "manga-100-ghost-stories-that-will-lead-to-my-own-death-1fe9a42a-240.webp",
+      "w": 460,
+      "h": 652
+     },
+     "tier": "S",
+     "place": 6
+    },
+    {
+     "id": "manga-hand-jumper",
+     "title": "Hand Jumper",
+     "by": "SLEEPACROSS",
+     "year": "2022",
+     "link": "https://mangadex.org/title/0c3d2ca2-0857-4a6c-be97-59ffa3e29873",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-hand-jumper-dc1d6b2a-600.webp",
+      "small": "manga-hand-jumper-dc1d6b2a-240.webp",
+      "w": 480,
+      "h": 623
+     },
+     "tier": "A",
+     "place": 7
+    },
+    {
+     "id": "manga-surviving-the-game-as-a-barbarian",
+     "title": "Surviving the Game as a Barbarian",
+     "by": "Yungang Jeong",
+     "year": "2023",
+     "link": "https://anilist.co/manga/164857",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-surviving-the-game-as-a-barbarian-ba3ea29d-600.webp",
+      "small": "manga-surviving-the-game-as-a-barbarian-ba3ea29d-240.webp",
+      "w": 460,
+      "h": 667
+     },
+     "tier": "A",
+     "place": 8
+    },
+    {
+     "id": "manga-lovesickness",
+     "title": "Lovesickness",
+     "by": "Junji Ito",
+     "year": "1996",
+     "link": "https://anilist.co/manga/145265",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-lovesickness-8f513dff-600.webp",
+      "small": "manga-lovesickness-8f513dff-240.webp",
+      "w": 460,
+      "h": 690
+     },
+     "tier": "A",
+     "place": 9
+    },
+    {
+     "id": "manga-absolute-regression",
+     "title": "Absolute Regression",
+     "by": "JP",
+     "year": "2024",
+     "link": "https://anilist.co/manga/180891",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-absolute-regression-18847cb5-600.webp",
+      "small": "manga-absolute-regression-18847cb5-240.webp",
+      "w": 460,
+      "h": 667
+     },
+     "tier": "A",
+     "place": 10
+    },
+    {
+     "id": "manga-the-stellar-swordmaster",
+     "title": "The Stellar Swordmaster",
+     "by": "Dae-Ui Hong",
+     "year": "2023",
+     "link": "https://anilist.co/manga/170400",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-the-stellar-swordmaster-8daaf79f-600.webp",
+      "small": "manga-the-stellar-swordmaster-8daaf79f-240.webp",
+      "w": 460,
+      "h": 667
+     },
+     "tier": "A"
+    },
+    {
+     "id": "manga-infinite-leveling-murim",
+     "title": "Infinite Leveling: Murim",
+     "by": "Gonbung",
+     "year": "2020",
+     "link": "https://mangadex.org/title/298cb7b7-4a1a-407f-b479-d157a9b33d9a",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-infinite-leveling-murim-580f41eb-600.webp",
+      "small": "manga-infinite-leveling-murim-580f41eb-240.webp",
+      "w": 480,
+      "h": 623
+     },
+     "tier": "A"
+    },
+    {
+     "id": "manga-the-lazy-lord-masters-the-sword",
+     "title": "The Lazy Lord Masters the Sword",
+     "by": "doip",
+     "year": "2021",
+     "link": "https://anilist.co/manga/135325",
+     "kind": "manga",
+     "comment": "",
+     "cover": {
+      "large": "manga-the-lazy-lord-masters-the-sword-d76c78ba-600.webp",
+      "small": "manga-the-lazy-lord-masters-the-sword-d76c78ba-240.webp",
+      "w": 460,
+      "h": 666
+     },
+     "tier": "A"
+    },
+    {
+     "id": "manga-the-knight-only-lives-today",
+     "title": "The Knight Only Lives Today",
+     "by": "Hyeon-Min Lee",
+     "year": "2024",
+     "link": "https://anilist.co/manga/177706",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-the-knight-only-lives-today-b0e2599d-600.webp",
+      "small": "manga-the-knight-only-lives-today-b0e2599d-240.webp",
+      "w": 460,
+      "h": 667
+     },
+     "tier": "A"
+    },
+    {
+     "id": "manga-world-war-hulk",
+     "title": "World War Hulk",
+     "by": "Greg Pak, John Romita Jr.",
+     "year": "2007",
+     "link": "https://en.wikipedia.org/wiki/World_War_Hulk",
+     "kind": "manga",
+     "comment": "",
+     "cover": {
+      "large": "manga-world-war-hulk-80731463-600.webp",
+      "small": "manga-world-war-hulk-80731463-240.webp",
+      "w": 325,
+      "h": 500
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-yakuza-fiance-raise-wa-tanin-ga-ii",
+     "title": "Yakuza Fiancé: Raise wa Tanin ga Ii",
+     "by": "Asuka Konishi",
+     "year": "2017",
+     "link": "https://anilist.co/manga/99897",
+     "kind": "manga",
+     "seriesStatus": "ongoing",
+     "comment": "",
+     "cover": {
+      "large": "manga-yakuza-fiance-raise-wa-tanin-ga-ii-ee02273c-600.webp",
+      "small": "manga-yakuza-fiance-raise-wa-tanin-ga-ii-ee02273c-240.webp",
+      "w": 600,
+      "h": 843
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-venus-in-the-blind-spot",
+     "title": "Venus in the Blind Spot",
+     "by": "Junji Ito",
+     "year": "2019",
+     "link": "https://anilist.co/manga/122949",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-venus-in-the-blind-spot-f4985398-600.webp",
+      "small": "manga-venus-in-the-blind-spot-f4985398-240.webp",
+      "w": 460,
+      "h": 649
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-abyss-rage",
+     "title": "Abyss Rage",
+     "by": "Nariaki Narita",
+     "year": "2018",
+     "link": "https://anilist.co/manga/107469",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-abyss-rage-6fde6424-600.webp",
+      "small": "manga-abyss-rage-6fde6424-240.webp",
+      "w": 460,
+      "h": 654
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-smashed",
+     "title": "Smashed",
+     "by": "Junji Ito",
+     "year": "2019",
+     "link": "https://openlibrary.org/search?q=Smashed+Junji+Ito",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-smashed-46eb2732-600.webp",
+      "small": "manga-smashed-46eb2732-240.webp",
+      "w": 338,
+      "h": 500
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-frankenstein",
+     "title": "Frankenstein",
+     "by": "Junji Ito",
+     "year": "1994",
+     "link": "https://anilist.co/manga/152198",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-frankenstein-fc5ce133-600.webp",
+      "small": "manga-frankenstein-fc5ce133-240.webp",
+      "w": 460,
+      "h": 690
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-deserter",
+     "title": "Deserter",
+     "by": "Junji Ito",
+     "year": "2021",
+     "link": "https://openlibrary.org/search?q=Deserter+Junji+Ito",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-deserter-8704ec3a-600.webp",
+      "small": "manga-deserter-8704ec3a-240.webp",
+      "w": 350,
+      "h": 500
+     },
+     "tier": "B"
+    },
+    {
+     "id": "manga-smash",
+     "title": "Smash!",
+     "by": "Kaori Saki",
+     "year": "2006",
+     "link": "https://anilist.co/manga/33350",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-smash-1eb11f53-600.webp",
+      "small": "manga-smash-1eb11f53-240.webp",
+      "w": 460,
+      "h": 685
+     },
+     "tier": "C"
+    },
+    {
+     "id": "manga-super-ball-girls",
+     "title": "Super Ball Girls",
+     "by": "Muneyuki Kaneshiro",
+     "year": "2022",
+     "link": "https://anilist.co/manga/151443",
+     "kind": "manga",
+     "seriesStatus": "finished",
+     "comment": "",
+     "cover": {
+      "large": "manga-super-ball-girls-74234b5f-600.webp",
+      "small": "manga-super-ball-girls-74234b5f-240.webp",
+      "w": 460,
+      "h": 647
+     },
+     "tier": "C"
+    }
+   ],
+   "playing": [],
+   "replayed": [],
+   "dropped": [],
+   "share": {
+    "story": "share-manga-story-a50b51b7.jpg",
+    "wide": "share-manga-wide-37454b23.jpg"
+   }
+  }
+ ],
+ "share": "share-all-wide-c63b1d38.jpg"
+}
