@@ -1,11 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitBlock, fitText, layout, SIZES, type Box } from "../../tools/ranked/board/pictures.ts";
+import { fitBlock, fitText, layout, SIZES, tierLayout, type Box } from "../../tools/ranked/board/pictures.ts";
 
 const inside = (b: Box, o: Box) => b.x >= o.x && b.y >= o.y && b.x + b.w <= o.x + o.w && b.y + b.h <= o.y + o.h;
 const apart = (a: Box, b: Box) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 
-for (const shape of ["story", "wide"] as const)
+for (const shape of ["story", "wide", "post"] as const)
   for (let n = 1; n <= 10; n++)
     test(`${shape} with ${n}: everything fits and nothing overlaps`, () => {
       const l = layout(shape, n);
@@ -42,4 +42,24 @@ test("a long title gets smaller before it is cut", () => {
 
 test("a short Story keeps its address close", () => {
   assert.ok(layout("story", 4).address.y < layout("story", 10).address.y - 200);
+});
+
+const { w: W, h: H } = SIZES.post;
+for (const counts of [[1], [6, 17, 15, 4], [0, 3, 0, 1], [17, 17, 17, 17, 17], [85], [2, 0, 60, 1, 22], [1, 1, 1, 1, 1], [40, 40, 40, 40, 40]])
+  test(`a tier list of ${counts.join(", ")} fits the picture`, () => {
+    const l = tierLayout(counts);
+    const free = { x: 30, y: 30, w: W - 60, h: H - 60 };
+    assert.deepEqual(l.tiers.map((t) => t.covers.length), counts.filter((n) => n));
+    assert.deepEqual(l.tiers.map((t) => t.at), counts.flatMap((n, i) => (n ? [i] : [])));
+    const boxes = [l.strip, l.title, l.address, ...l.tiers.flatMap((t) => [t.letter, ...t.covers])];
+    for (const [i, b] of boxes.entries()) {
+      assert.ok(b.w > 0 && b.h > 0 && inside(b, free), `box ${i} is outside`);
+      for (const c of boxes.slice(i + 1)) assert.ok(apart(b, c), `box ${i} overlaps`);
+    }
+    for (const t of l.tiers) for (const c of t.covers) assert.ok(c.y >= t.letter.y && c.y + c.h <= t.letter.y + t.letter.h && Math.abs(c.h / c.w - 1.5) < 0.01);
+  });
+
+test("covers in a tier list are as large as the space allows", () => {
+  const w = (counts: number[]) => tierLayout(counts).tiers[0].covers[0].w;
+  assert.ok(w([6, 4]) > w([6, 17, 15, 4]) && w([6, 17, 15, 4]) > w([17, 17, 17, 17, 17]));
 });

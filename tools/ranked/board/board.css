@@ -82,3 +82,5 @@ astro-dev-toolbar { display: none; }
 .pics { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-end; margin-bottom: 1rem; }
 .pics a { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.85rem; }
 .pics img { height: 15rem; width: auto; display: block; }
+.pics--save img { height: 24rem; }
+.pics--save span { color: var(--paper); text-decoration: underline; }

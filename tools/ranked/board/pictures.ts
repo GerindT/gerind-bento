@@ -1,9 +1,9 @@
 import type { PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
 
 export type Box = { x: number; y: number; w: number; h: number };
-export type Shape = "story" | "wide";
-/** A Story fills a phone; wide is the size chat apps show for a link. */
-export const SIZES: Record<Shape, { w: number; h: number }> = { story: { w: 1080, h: 1920 }, wide: { w: 1200, h: 630 } };
+export type Shape = "story" | "wide" | "post";
+/** A Story fills a phone; wide is the size chat apps show for a link; post is an Instagram post. */
+export const SIZES: Record<Shape, { w: number; h: number }> = { story: { w: 1080, h: 1920 }, wide: { w: 1200, h: 630 }, post: { w: 1080, h: 1350 } };
 
 const INK = "#0a0a0d";
 const INK3 = "#1f1f27";
@@ -21,23 +21,24 @@ const row = (n: number, cols: number, at: Box, gap: number): Box[] => {
 /** Where everything goes for the best `count` titles, 1 to 10. */
 export function layout(shape: Shape, count: number) {
   const rest = count - 1;
-  if (shape === "story") {
-    // only 250 to 1580 is free of Instagram's own buttons
-    const first = { x: 60, y: 520, w: rest ? 500 : 960, h: 652 };
+  if (shape !== "wide") {
+    // in a Story only 250 to 1580 is free of Instagram's own buttons; a short post sits in the middle
+    const top = shape === "story" ? 256 : rest > 4 ? 46 : 176;
+    const first = { x: 60, y: top + 264, w: rest ? 500 : 960, h: 652 };
     const right = { x: 580, w: 440, h: 318 };
     return {
-      strip: { x: 60, y: 256, w: 440, h: 76 },
-      title: { x: 60, y: 352, w: 960, h: 140 },
+      strip: { x: 60, y: top, w: 440, h: 76 },
+      title: { x: 60, y: top + 96, w: 960, h: 140 },
       first,
-      cover: { x: 84, y: 544, w: 300, h: 450 },
-      number: { x: 404, y: 544, w: 130, h: 170 },
-      name: { x: 84, y: 1014, w: first.w - 70, h: 134 },
+      cover: { x: 84, y: top + 288, w: 300, h: 450 },
+      number: { x: 404, y: top + 288, w: 130, h: 170 },
+      name: { x: 84, y: top + 758, w: first.w - 70, h: 134 },
       rest: [
-        ...row(Math.min(rest, 2), 2, { ...right, y: 520 }, 16),
-        ...row(Math.min(Math.max(rest - 2, 0), 2), 2, { ...right, y: 854 }, 16),
-        ...row(Math.max(rest - 4, 0), 5, { x: 60, y: 1188, w: 960, h: 268 }, 16),
+        ...row(Math.min(rest, 2), 2, { ...right, y: top + 264 }, 16),
+        ...row(Math.min(Math.max(rest - 2, 0), 2), 2, { ...right, y: top + 598 }, 16),
+        ...row(Math.max(rest - 4, 0), 5, { x: 60, y: top + 932, w: 960, h: 268 }, 16),
       ],
-      address: { x: 60, y: rest > 4 ? 1490 : 1210, w: 960, h: 64 },
+      address: { x: 60, y: top + (rest > 4 ? (shape === "story" ? 1234 : 1212) : 954), w: 960, h: shape === "story" ? 64 : 56 },
     };
   }
   return {
@@ -53,6 +54,39 @@ export function layout(shape: Shape, count: number) {
       ...row(Math.max(rest - 4, 0), 5, { x: 466, y: 393, w: 686, h: 197 }, 12),
     ],
   };
+}
+
+/** A whole tier list as a post. Empty tiers are left out, and the covers are as large as fits. */
+export function tierLayout(counts: number[]) {
+  const all = { x: 60, y: 178, w: 960, h: 1072 };
+  const letter = 112;
+  const gap = 8;
+  const pad = 10;
+  const used = counts.flatMap((n, at) => (n ? [{ n, at }] : []));
+  const room = all.w - letter - pad * 2;
+  const size = (cols: number) => {
+    const w = (room - gap * (cols - 1)) / cols;
+    const heights = used.map(({ n }) => Math.ceil(n / cols) * (w * 1.5 + gap) - gap + pad * 2);
+    return { cols, w, heights, total: heights.reduce((a, b) => a + b, gap * (used.length - 1)) };
+  };
+  let s = size(4);
+  while (s.total > all.h) s = size(s.cols + 1);
+  // what is left over is shared, so the list always fills the picture
+  const spare = (all.h - s.total) / used.length;
+  let y = all.y;
+  const tiers = used.map(({ n, at }, i) => {
+    const h = s.heights[i] + spare;
+    const covers = Array.from({ length: n }, (_, k) => ({
+      x: all.x + letter + pad + (k % s.cols) * (s.w + gap),
+      y: y + pad + spare / 2 + Math.floor(k / s.cols) * (s.w * 1.5 + gap),
+      w: s.w,
+      h: s.w * 1.5,
+    }));
+    const t = { at, letter: { x: all.x, y, w: letter, h }, covers };
+    y += h + gap;
+    return t;
+  });
+  return { strip: { x: 60, y: 60, w: 400, h: 72 }, title: { x: 490, y: 56, w: 530, h: 80 }, address: { x: 60, y: 1268, w: 960, h: 50 }, tiers };
 }
 
 /** Breaks text into at most `max` lines; what does not fit ends in an ellipsis. */
@@ -210,7 +244,7 @@ async function drawCategory(s: Shape, p: PicturePlan) {
   const { c, done } = canvas(s);
   const l = layout(s, p.items.length);
   const images = await open(p.items);
-  header(c, l, p.title, s === "story" ? `${SITE}/${p.slug}` : "gerind.dev", s === "wide");
+  header(c, l, p.title, s === "wide" ? "gerind.dev" : `${SITE}/${p.slug}`, s === "wide");
   plate(c, l.first, RED, 26);
   art(c, l.cover, p.items[0], images[0], INK);
   plate(c, l.number, INK, l.number.w * 0.2);
@@ -225,6 +259,31 @@ async function drawCategory(s: Shape, p: PicturePlan) {
   l.rest.forEach((b, i) => {
     art(c, b, p.items[i + 1], images[i + 1]);
     place(c, b, i + 2);
+  });
+  return done();
+}
+
+/** Every ranked title of a category, in its tiers. */
+async function drawTiers(p: PicturePlan) {
+  const { c, done } = canvas("post");
+  const l = tierLayout(p.tiers.map((t) => t.items.length));
+  const images = await Promise.all(p.tiers.map((t) => open(t.items)));
+  // a dark plate, or the dots would run through the letters
+  const t = l.title;
+  c.font = heavy(t.h);
+  const end = t.x + Math.min(c.measureText(p.title.toUpperCase()).width, t.w) + 30;
+  shape(c, [[t.x - 20, t.y - 6], [end, t.y - 6], [end - 24, t.y + t.h + 6], [t.x - 20, t.y + t.h + 6]], INK);
+  header(c, l, p.title, `${SITE}/${p.slug}`, false);
+  l.tiers.forEach((t, i) => {
+    const { tier, items } = p.tiers[i];
+    const b = t.letter;
+    c.fillStyle = "#131318";
+    c.fillRect(b.x, b.y, 960, b.h);
+    c.fillStyle = tier === "S" ? RED : tier === "A" ? PAPER : INK3;
+    c.fillRect(b.x, b.y, b.w, b.h);
+    const h = Math.min(80, b.h * 0.6);
+    line(c, tier, { x: b.x + 16, y: b.y + (b.h - h) / 2, w: b.w - 32, h }, tier === "A" ? INK : PAPER, { align: "center" });
+    t.covers.forEach((box, k) => art(c, box, items[k], images[i][k], INK3));
   });
   return done();
 }
@@ -244,11 +303,26 @@ async function drawAll(plans: PicturePlan[]) {
 
 export type Picture = { name: string; title: string; blob: Blob };
 
+const fontReady = async () => {
+  await document.fonts.load(heavy(60), "2026 RANKED ō");
+  if (!document.fonts.check(heavy(60))) throw new Error("The site's font did not load, so the pictures would look wrong");
+};
+
+/** The pictures of one category to save and post. Publishing does not use these. */
+export async function makePosts(p: PicturePlan): Promise<Picture[]> {
+  await fontReady();
+  const name = (what: string) => `2026-${p.slug}-${what}.png`;
+  return [
+    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p) },
+    { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p) },
+    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p) },
+  ];
+}
+
 /** Draws every picture that publishing needs. */
 export async function makePictures(plans: PicturePlan[]): Promise<Picture[]> {
   if (!plans.length) return [];
-  await document.fonts.load(heavy(60), "2026 RANKED ō");
-  if (!document.fonts.check(heavy(60))) throw new Error("The site's font did not load, so the pictures would look wrong");
+  await fontReady();
   const out: Picture[] = [];
   for (const p of plans) for (const s of ["story", "wide"] as const) out.push({ name: `${p.id}-${s}`, title: `${p.title}, ${s === "story" ? "for Stories" : "for links"}`, blob: await drawCategory(s, p) });
   out.push({ name: "all-wide", title: "The whole page, for links", blob: await drawAll(plans) });

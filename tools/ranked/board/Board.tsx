@@ -5,7 +5,7 @@ import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type Row
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
-import { makePictures, type Picture } from "./pictures.ts";
+import { makePictures, makePosts, type Picture } from "./pictures.ts";
 
 type Filter = "all" | "unchecked" | "needs-name" | "missing";
 const FILTERS: { id: Filter; label: string }[] = [
@@ -36,6 +36,7 @@ export function Board() {
   const [report, setReport] = createSignal<ImportReport | null>(null);
   const [leaving, setLeaving] = createSignal<{ shown: number; leftOut: LeftOut[]; revision: number; pictures: PicturePlan[] } | null>(null);
   const [pictures, setPictures] = createSignal<(Picture & { url: string })[]>();
+  const [posts, setPosts] = createSignal<{ title: string; list?: (Picture & { url: string })[] } | null>(null);
   const [publishing, setPublishing] = createSignal(false);
   const [hunt, setHunt] = createSignal<{ done: number; total: number; failed: string[]; running: boolean } | null>(null);
 
@@ -222,6 +223,28 @@ export function Board() {
       say(e);
     }
   };
+  let drawing = 0;
+  const closePosts = () => {
+    drawing++;
+    posts()?.list?.forEach((p) => URL.revokeObjectURL(p.url));
+    setPosts(null);
+  };
+  const askPosts = async () => {
+    const mine = ++drawing;
+    const c = CATEGORIES.find((x) => x.id === tab())!;
+    setPosts({ title: c.title });
+    try {
+      await client.idle();
+      const plan = (await client.ask<{ pictures: PicturePlan[] }>("publish")).pictures.find((p) => p.id === c.id);
+      if (!plan) throw new Error(`Nothing in ${c.title} is both ranked and confirmed yet, so there is nothing to draw.`);
+      const made = await makePosts(plan);
+      if (mine === drawing) setPosts({ title: c.title, list: made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })) });
+    } catch (e) {
+      if (mine !== drawing) return;
+      closePosts();
+      say(e);
+    }
+  };
   const doPublish = async () => {
     // kept here: the dialog may be closed while this runs
     const { revision } = leaving()!;
@@ -319,6 +342,7 @@ export function Board() {
               </button>
             </Show>
             <button type="button" onClick={undo}>Undo</button>
+            <button type="button" onClick={askPosts}>Pictures…</button>
             <button type="button" onClick={askPublish}>Publish…</button>
           </div>
           <p class="board__state" classList={{ "board__state--bad": trouble() }} role="status">{stateText()}</p>
@@ -415,6 +439,13 @@ export function Board() {
           <Show when={report()?.skipped.length}>
             <h3>Lines I could not place</h3>
             <ul><For each={report()!.skipped}>{(s) => <li>{s.raw} ({s.reason})</li>}</For></ul>
+          </Show>
+        </Modal>
+
+        <Modal open={Boolean(posts())} title={`Pictures of ${posts()?.title ?? ""}`} onClose={closePosts}>
+          <p>Only ranked titles with a confirmed match are in them. Press a picture to save it.</p>
+          <Show when={posts()?.list} fallback={<p role="status">Drawing the pictures…</p>}>
+            {(list) => <div class="pics pics--save"><For each={list()}>{(p) => <a href={p.url} download={p.name}><img src={p.url} alt="" /><span>Save “{p.title}”</span></a>}</For></div>}
           </Show>
         </Modal>
 

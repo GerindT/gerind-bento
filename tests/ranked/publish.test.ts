@@ -125,6 +125,7 @@ test("pictures list the confirmed top 10 only, best first", () => {
   const [p] = publishView(d).pictures;
   assert.deepEqual([p.id, p.title, p.items.length], ["games", "Games", 10]);
   assert.deepEqual(p.items[0], { title: "Aa · DLC", cover: "a-600.webp" });
+  assert.deepEqual(p.tiers.map((t) => [t.tier, t.items.length]), [["S", 12]]);
   assert.ok(!JSON.stringify(p).includes("Secret"));
 });
 

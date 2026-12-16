@@ -1,6 +1,6 @@
 import { slugify } from "../slug.ts";
 import { dropped, inRow, ranked, unranked } from "./draft.ts";
-import { CATEGORIES, type CategoryId, type Cover, type Draft, type Item, type Kind, type Label, type SeriesStatus, type Tier } from "./types.ts";
+import { CATEGORIES, TIERS, type CategoryId, type Cover, type Draft, type Item, type Kind, type Label, type SeriesStatus, type Tier } from "./types.ts";
 
 export type PublishedItem = {
   id: string;
@@ -27,8 +27,9 @@ export type Published = {
   categories: { id: CategoryId; title: string; items: PublishedItem[]; playing: PublishedItem[]; replayed: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
 };
 
-/** What the share pictures of one category show, best first. `cover` is the private file. */
-export type PicturePlan = { id: CategoryId; title: string; slug: string; items: { title: string; cover?: string }[] };
+type Drawn = { title: string; cover?: string };
+/** What the pictures of one category show: the top 10, and every tier that has something. `cover` is the private file. */
+export type PicturePlan = { id: CategoryId; title: string; slug: string; items: Drawn[]; tiers: { tier: Tier; items: Drawn[] }[] };
 
 export type LeftOut = {
   id: string;
@@ -116,13 +117,15 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
     return { id: c.id, title: c.title, items, playing: row(inRow(d, c.id, "playing")), replayed: row(inRow(d, c.id, "replayed")), dropped: row(dropped(d, c.id)) };
   }).filter((c) => everyItem(c).length);
 
+  const drawn = (it: PublishedItem): Drawn => ({ title: it.part ? `${it.title} · ${it.part}` : it.title, ...(it.cover && { cover: files.get(it.cover.large)!.from }) });
   const pictures = categories
     .filter((c) => c.items.length)
     .map((c) => ({
       id: c.id,
       title: c.title,
       slug: CATEGORIES.find((k) => k.id === c.id)!.slug,
-      items: c.items.slice(0, TOP).map((it) => ({ title: it.part ? `${it.title} · ${it.part}` : it.title, ...(it.cover && { cover: files.get(it.cover.large)!.from }) })),
+      items: c.items.slice(0, TOP).map(drawn),
+      tiers: TIERS.map((tier) => ({ tier, items: c.items.filter((it) => it.tier === tier).map(drawn) })).filter((t) => t.items.length),
     }));
 
   return { view: { year: d.year, usesTmdb, categories }, leftOut, files, pictures };
