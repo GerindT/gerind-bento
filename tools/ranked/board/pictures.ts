@@ -211,15 +211,20 @@ const load = (src: string) =>
   });
 const open = (items: PicturePlan["items"]) => Promise.all(items.map((i) => (i.cover ? load(`/__ranked/covers/${i.cover}`) : null)));
 
-const canvas = (s: Shape) => {
+/** Pictures to save are drawn at twice the size; the ones for links stay small, so they load fast. */
+const SHARP = 2;
+
+const canvas = (s: Shape, scale = 1) => {
+  const { w, h } = SIZES[s];
   const el = document.createElement("canvas");
-  el.width = SIZES[s].w;
-  el.height = SIZES[s].h;
+  el.width = w * scale;
+  el.height = h * scale;
   const c = el.getContext("2d")!;
+  c.scale(scale, scale);
   c.imageSmoothingQuality = "high";
   c.fillStyle = INK;
-  c.fillRect(0, 0, el.width, el.height);
-  dots(c, el.width, el.height);
+  c.fillRect(0, 0, w, h);
+  dots(c, w, h);
   const done = () => new Promise<Blob>((ok, no) => el.toBlob((b) => (b ? ok(b) : no(new Error("The browser could not save a picture"))), "image/png"));
   return { c, done };
 };
@@ -240,8 +245,8 @@ const header = (c: Ctx, l: { strip: Box; title: Box; address: Box }, title: stri
   line(c, address, a, PAPER, { align: right ? "right" : "left" });
 };
 
-async function drawCategory(s: Shape, p: PicturePlan) {
-  const { c, done } = canvas(s);
+async function drawCategory(s: Shape, p: PicturePlan, scale = 1) {
+  const { c, done } = canvas(s, scale);
   const l = layout(s, p.items.length);
   const images = await open(p.items);
   header(c, l, p.title, s === "wide" ? "gerind.dev" : `${SITE}/${p.slug}`, s === "wide");
@@ -265,7 +270,7 @@ async function drawCategory(s: Shape, p: PicturePlan) {
 
 /** Every ranked title of a category, in its tiers. */
 async function drawTiers(p: PicturePlan) {
-  const { c, done } = canvas("post");
+  const { c, done } = canvas("post", SHARP);
   const l = tierLayout(p.tiers.map((t) => t.items.length));
   const images = await Promise.all(p.tiers.map((t) => open(t.items)));
   // a dark plate, or the dots would run through the letters
@@ -313,9 +318,9 @@ export async function makePosts(p: PicturePlan): Promise<Picture[]> {
   await fontReady();
   const name = (what: string) => `2026-${p.slug}-${what}.png`;
   return [
-    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p) },
+    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p, SHARP) },
     { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p) },
-    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p) },
+    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p, SHARP) },
   ];
 }
 
