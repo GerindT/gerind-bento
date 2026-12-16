@@ -41,6 +41,8 @@ export type Item = {
   match: Match;
   missing?: true;
   suggestion?: Suggestion;
+  /** What the note said last time, so a suggestion he ignored is not made again. */
+  noted?: { label?: Label; seriesStatus?: SeriesStatus; comment?: string };
 };
 
 export type Draft = {
