@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Pictures from "../components/Pictures.astro";
+import TierMaker from "../components/TierMaker";
+import "../components/tier-maker.css";
+---
+
+<Layout
+  title="Make your own tier list — Gerind Tershana"
+  description="Rank games, films, albums or anything else with your own pictures, then save the tier list and a yearly wrap-up for Instagram. Free, no account, nothing is uploaded."
+  page="media"
+>
+  <main id="main" class="page wrap">
+    <header class="page__head">
+      <h1 class="page__title slam">Rank yours</h1>
+      <p class="page__lede slam" style="--i:1">Add your own pictures, sort them into tiers and save a wrap-up to post. Everything stays in this browser; nothing is uploaded.</p>
+    </header>
+    <TierMaker client:only="solid-js"><p slot="fallback">Opening the tier list…</p></TierMaker>
+    <noscript><p>The tier list needs JavaScript.</p></noscript>
+  </main>
+  <Pictures />
+</Layout>
+
+<script>
+  import { initShare } from "../lib/share";
+  initShare();
+</script>

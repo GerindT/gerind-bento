@@ -1,0 +1,57 @@
+/* The tier list maker on /rank. */
+.maker { --cell: 6rem; display: grid; gap: 1.25rem; padding-bottom: 3rem; }
+.maker--files { outline: 3px dashed var(--accent-text); outline-offset: 0.75rem; }
+.maker button:disabled { opacity: 0.45; cursor: default; }
+.maker__names { display: flex; flex-wrap: wrap; gap: 1rem; }
+.maker__field { display: grid; gap: 0.3rem; flex: 1 1 14rem; max-width: 24rem; }
+.maker__field span { color: var(--muted); font-size: 0.9rem; }
+.maker input { font: inherit; color: var(--paper); background: var(--ink-2); border: 1px solid var(--line); border-radius: 0; padding: 0.6rem 0.8rem; min-height: 2.75rem; min-width: 0; box-sizing: border-box; }
+.maker__tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.maker__tabs button { font-family: var(--display); font-weight: 900; font-size: 1.05rem; text-transform: uppercase; color: var(--paper); background: var(--ink-2); border: 0; padding: 0.6rem 1rem; min-height: 2.75rem; cursor: pointer; overflow-wrap: anywhere; }
+.maker__tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.maker__tabs .maker__more { background: none; border: 1px dashed var(--line); }
+.maker__say { margin: 0; }
+.maker__say:empty { display: none; }
+
+.maker__tier { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); border-bottom: 1px solid var(--line); background: var(--ink-2); }
+.maker input.maker__letter { --_bg: var(--ink-3); border: 0; background: var(--_bg); text-align: center; text-transform: uppercase; padding: 0; font-family: var(--display); font-weight: 900; font-size: clamp(0.62rem, calc(6.4rem / var(--len)), 2.4rem); width: 100%; }
+.maker__tier[data-at="0"] input.maker__letter { --_bg: var(--accent); color: var(--on-accent); }
+.maker__tier[data-at="1"] input.maker__letter { --_bg: var(--paper); color: var(--ink); }
+.maker__row { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.5rem; padding: 0.5rem; min-height: calc(var(--cell) * 1.5 + 1rem); box-sizing: border-box; }
+.maker__row.is-over { background: var(--ink-3); }
+.maker__row.is-end::after { content: ""; width: 4px; background: var(--accent-text); }
+.maker__cell { position: relative; width: var(--cell); aspect-ratio: 2 / 3; padding: 0; border: 0; background: var(--ink-3); cursor: grab; touch-action: manipulation; -webkit-touch-callout: none; }
+.maker__cell img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.maker__cell.is-picked { outline: 4px solid var(--accent-text); outline-offset: 2px; z-index: 1; }
+.maker__cell.is-dragged { opacity: 0.35; }
+.maker__cell.is-marked::before { content: ""; position: absolute; left: -0.4rem; top: 0; bottom: 0; width: 4px; background: var(--accent-text); }
+.maker__place { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 900; line-height: 1; padding: 0.25rem 0.4rem; }
+
+.maker__main { display: grid; gap: 1.25rem; align-items: start; }
+.maker__pile { background: var(--ink-2); }
+@media (min-width: 1000px) {
+  .maker__main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .maker__pile { position: sticky; top: 5rem; max-height: calc(100dvh - 6rem); overflow-y: auto; }
+  .maker__pilehead { position: sticky; top: 0; z-index: 2; background: var(--ink-2); }
+}
+.maker__pilehead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.75rem; }
+.maker__pilehead p { margin: 0; color: var(--muted); }
+.maker__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.maker__small { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.maker__small button { background: none; border: 0; cursor: pointer; min-height: 2.75rem; }
+
+.maker__picked { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: auto minmax(8rem, 1fr) auto auto; align-items: center; gap: 0.6rem 1rem; padding: 0.6rem; background: var(--ink); border: 2px solid var(--accent); }
+.maker__picked > img { height: 3.5rem; width: 2.6rem; object-fit: contain; }
+.maker__to, .maker__do { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.maker__picked button { font-family: var(--display); font-weight: 900; color: var(--paper); background: var(--ink-3); border: 0; min-width: 2.75rem; min-height: 2.75rem; padding: 0.3rem 0.7rem; cursor: pointer; }
+.maker__to button { text-transform: uppercase; max-width: 8rem; overflow-wrap: anywhere; }
+.maker__to button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 800px) {
+  .maker { --cell: 4.2rem; }
+  .maker__tier { grid-template-columns: 3.6rem minmax(0, 1fr); }
+  .maker input.maker__letter { font-size: clamp(0.5rem, calc(4.2rem / var(--len)), 2rem); }
+  .maker__picked { grid-template-columns: auto minmax(0, 1fr); }
+  .maker__to, .maker__do { grid-column: 1 / -1; }
+  .maker__to button { flex: 1; }
+}

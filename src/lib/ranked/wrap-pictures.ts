@@ -1,4 +1,4 @@
-import { art, canvas, dots, fitBlock, fitText, fontReady, heavy, INK, INK3, line, mosaic, open, PAPER, plate, RED, SHARP, SITE, STORY_TIERS, tierLayout, tierRows, type Box, type Ctx, type Picture } from "./pictures.ts";
+import { art, canvas, dots, fitBlock, fileStart, fitText, fontReady, heavy, INK, INK3, line, mosaic, open, PAPER, plate, RED, MINE, SHARP, STORY_TIERS, tierLayout, tierRows, type Box, type Brand, type Ctx, type Picture } from "./pictures.ts";
 import type { PicturePlan } from "./publish-view.ts";
 import type { Wrap } from "./wrap.ts";
 
@@ -26,7 +26,7 @@ const small = (c: Ctx, text: string, b: Box, px: number, color: string) => {
 const title = (c: Ctx, text: string, color: string) => line(c, text.toUpperCase(), { x: 60, y: 364, w: 940, h: 112 }, color, { slant: true });
 
 /** Background, the strip on top and the address. Only 250 to 1580 is free of Instagram's own buttons. */
-const card = (w: Wrap, look: "dark" | "red" | "light") => {
+const card = (brand: Brand, look: "dark" | "red" | "light") => {
   const { c, done } = canvas("story", SHARP);
   const [back, dot, text] = { dark: [INK, RED, PAPER], red: [RED, INK, "#ffffff"], light: [PAPER, RED, INK] }[look];
   c.fillStyle = back;
@@ -34,12 +34,12 @@ const card = (w: Wrap, look: "dark" | "red" | "light") => {
   dots(c, W, H, dot);
   const strip = { x: 60, y: 256, w: 440, h: 72 };
   plate(c, strip, look === "dark" ? PAPER : INK);
-  line(c, `${w.year} WRAP-UP`, { x: 84, y: 268, w: 380, h: 50 }, look === "dark" ? INK : PAPER, { slant: true });
-  line(c, SITE, { x: 60, y: 1512, w: 960, h: 40 }, text);
+  line(c, `${brand.name} WRAP-UP`.toUpperCase(), { x: 84, y: 268, w: 380, h: 50 }, look === "dark" ? INK : PAPER, { slant: true });
+  line(c, brand.address(), { x: 60, y: 1512, w: 960, h: 40 }, text);
   return { c, done, text };
 };
 
-async function cover(w: Wrap, base: string) {
+async function cover(w: Wrap, base: string, brand: Brand) {
   const { c, done } = canvas("story", SHARP);
   const images = (await open(w.covers.slice(0, 40), base)).filter((i) => i !== null);
   if (images.length) {
@@ -65,19 +65,22 @@ async function cover(w: Wrap, base: string) {
     c.fillRect(0, 0, W, H);
   } else dots(c, W, H);
   plate(c, { x: 60, y: 620, w: 900, h: 330 }, PAPER, 90);
-  line(c, String(w.year), { x: 110, y: 655, w: 740, h: 270 }, INK, { slant: true });
+  line(c, brand.name.toUpperCase(), { x: 110, y: 655, w: 740, h: 270 }, INK, { slant: true });
   plate(c, { x: 60, y: 966, w: 800, h: 190 }, RED, 52);
   line(c, "WRAP-UP", { x: 110, y: 990, w: 660, h: 146 }, "#ffffff", { slant: true });
   plate(c, { x: 60, y: 1172, w: 740, h: 84 }, INK, 24);
-  small(c, `${w.total} things I played, watched and read`, { x: 92, y: 1192, w: 670, h: 60 }, 36, PAPER);
+  small(c, `${w.total} ${brand.did}`, { x: 92, y: 1192, w: 670, h: 60 }, 36, PAPER);
   plate(c, { x: 60, y: 1490, w: 520, h: 78 }, INK, 22);
-  line(c, SITE, { x: 92, y: 1510, w: 430, h: 40 }, PAPER);
+  line(c, brand.address(), { x: 92, y: 1510, w: 430, h: 40 }, PAPER);
   return done();
 }
 
-async function numbers(w: Wrap) {
-  const { c, done, text } = card(w, "light");
-  block(c, "The year in numbers", { x: 60, y: 372, w: 900, h: 210 }, text);
+/** A visitor's list need not be about a year. */
+const inNumbers = (b: Brand) => (/^\d{4}$/.test(b.name) ? "The year in numbers" : "In numbers");
+
+async function numbers(w: Wrap, brand: Brand) {
+  const { c, done, text } = card(brand, "light");
+  block(c, inNumbers(brand), { x: 60, y: 372, w: 900, h: 210 }, text);
   const h = Math.min(210, 660 / w.counts.length);
   const most = Math.max(...w.counts.map((k) => k.n));
   w.counts.forEach((k, i) => {
@@ -95,8 +98,8 @@ async function numbers(w: Wrap) {
   return done();
 }
 
-async function ones(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "dark");
+async function ones(w: Wrap, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "dark");
   const images = await open(w.ones.map((o) => o.item), base);
   title(c, w.ones.length > 1 ? "My number ones" : "My number one", text);
   const cols = Math.min(w.ones.length, 2);
@@ -115,10 +118,10 @@ async function ones(w: Wrap, base: string) {
   return done();
 }
 
-async function best(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "red");
+async function best(w: Wrap, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "red");
   const { items, of } = w.best;
-  line(c, "S TIER", { x: 60, y: 366, w: 960, h: 210 }, text, { slant: true });
+  line(c, brand.top.toUpperCase(), { x: 60, y: 366, w: 960, h: 210 }, text, { slant: true });
   small(c, `${items.length} of ${of} ranked made it to the top`, { x: 64, y: 592, w: 940, h: 60 }, 42, text);
   const some = items.slice(0, 30);
   const images = await open(some, base);
@@ -126,16 +129,16 @@ async function best(w: Wrap, base: string) {
   return done();
 }
 
-async function tiers(w: Wrap, p: PicturePlan, base: string) {
-  const { c, done, text } = card(w, "dark");
+async function tiers(p: PicturePlan, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "dark");
   title(c, p.title, text);
   await tierRows(c, tierLayout(p.tiers.map((t) => t.items.length), STORY_TIERS).tiers, p, base);
   return done();
 }
 
-async function time(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "dark");
-  const { oldest, fresh, dated } = w.time!;
+async function time(w: Wrap, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "dark");
+  const { oldest, year, fresh, dated } = w.time!;
   const [img] = await open([oldest], base);
   block(c, "The oldest goes back to", { x: 60, y: 372, w: 700, h: 150 }, text);
   line(c, oldest.year, { x: 60, y: 540, w: 960, h: 300 }, RED, { slant: true });
@@ -143,7 +146,7 @@ async function time(w: Wrap, base: string) {
   block(c, oldest.title, { x: 310, y: 880, w: 700, h: 180 }, text);
   const part = fresh / dated;
   line(c, `${Math.round(part * 100)}%`, { x: 60, y: 1250, w: 330, h: 150 }, text, { slant: true });
-  line(c, `CAME OUT IN ${w.year}`, { x: 420, y: 1290, w: 600, h: 70 }, text);
+  line(c, `CAME OUT IN ${year}`, { x: 420, y: 1290, w: 600, h: 70 }, text);
   c.fillStyle = INK3;
   c.fillRect(60, 1426, 960, 28);
   c.fillStyle = RED;
@@ -151,8 +154,8 @@ async function time(w: Wrap, base: string) {
   return done();
 }
 
-async function makers(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "light");
+async function makers(w: Wrap, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "light");
   title(c, "I kept coming back to", text);
   const h = 920 / w.makers.length;
   for (const [i, m] of w.makers.entries()) {
@@ -166,8 +169,8 @@ async function makers(w: Wrap, base: string) {
   return done();
 }
 
-async function dropped(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "dark");
+async function dropped(w: Wrap, base: string, brand: Brand) {
+  const { c, done, text } = card(brand, "dark");
   const n = w.dropped.length;
   // the ones with a verdict are the ones worth reading
   const some = [...w.dropped].sort((a, b) => Number(Boolean(b.comment)) - Number(Boolean(a.comment))).slice(0, 5);
@@ -183,10 +186,12 @@ async function dropped(w: Wrap, base: string) {
   return done();
 }
 
-async function tops(w: Wrap, base: string) {
-  const { c, done, text } = card(w, "dark");
+async function tops(w: Wrap, base: string, brand: Brand) {
+  // with many categories fewer titles each, or they get too small to read
+  const most = w.tops.length > 4 ? 3 : 5;
+  const { c, done, text } = card(brand, "dark");
   const images = await open(w.tops.map((t) => t.items[0]), base);
-  title(c, "My top fives", text);
+  title(c, most === 5 ? "My top fives" : "My top threes", text);
   const h = 960 / w.tops.length;
   w.tops.forEach((t, i) => {
     const y = 520 + i * h;
@@ -194,9 +199,9 @@ async function tops(w: Wrap, base: string) {
     const cw = ch / 1.5;
     art(c, { x: 60, y, w: cw, h: ch }, t.items[0], images[i]);
     const x = 60 + cw + 32;
-    const step = ch / 6;
+    const step = ch / (most + 1);
     line(c, t.title.toUpperCase(), { x, y, w: 1020 - x, h: Math.min(step * 0.86, 56) }, RED, { slant: true });
-    t.items.forEach((it, k) => {
+    t.items.slice(0, most).forEach((it, k) => {
       const px = Math.min(step * 0.72, 44);
       c.font = heavy(px);
       c.fillStyle = text;
@@ -211,20 +216,20 @@ async function tops(w: Wrap, base: string) {
 }
 
 /** The pictures of the wrap-up, one at a time so the first is there quickly. */
-export async function* drawWrap(w: Wrap, plans: PicturePlan[], base: string): AsyncGenerator<Picture> {
+export async function* drawWrap(w: Wrap, plans: PicturePlan[], base: string, brand = MINE): AsyncGenerator<Picture> {
   await fontReady();
   await document.fonts.load(body(40), "“clunky”");
   const list: [boolean, string, string, () => Promise<Blob>][] = [
-    [w.total > 0, "cover", "Cover", () => cover(w, base)],
-    [w.counts.length > 0, "numbers", "The year in numbers", () => numbers(w)],
-    [w.ones.length > 0, "number-ones", "My number ones", () => ones(w, base)],
-    [w.best.items.length > 0, "s-tier", "S tier", () => best(w, base)],
-    ...plans.map((p): [boolean, string, string, () => Promise<Blob>] => [true, p.slug, `${p.title}, ranked`, () => tiers(w, p, base)]),
-    [Boolean(w.time), "years", "Old and new", () => time(w, base)],
-    [w.makers.length > 0, "makers", "Who I kept coming back to", () => makers(w, base)],
-    [w.dropped.length > 0, "dropped", "What I gave up on", () => dropped(w, base)],
-    [w.tops.length > 0, "top-fives", "My top fives", () => tops(w, base)],
+    [w.total > 0, "cover", "Cover", () => cover(w, base, brand)],
+    [w.counts.length > 1, "numbers", inNumbers(brand), () => numbers(w, brand)],
+    [w.ones.length > 0, "number-ones", "My number ones", () => ones(w, base, brand)],
+    [w.best.items.length > 0, "best-tier", brand.top, () => best(w, base, brand)],
+    ...plans.map((p): [boolean, string, string, () => Promise<Blob>] => [true, p.slug, `${p.title}, ranked`, () => tiers(p, base, brand)]),
+    [Boolean(w.time), "years", "Old and new", () => time(w, base, brand)],
+    [w.makers.length > 0, "makers", "Who I kept coming back to", () => makers(w, base, brand)],
+    [w.dropped.length > 0, "dropped", "What I gave up on", () => dropped(w, base, brand)],
+    [w.tops.length > 0, "top-fives", "My top fives", () => tops(w, base, brand)],
   ];
   const shown = list.filter(([has]) => has);
-  for (const [i, [, name, title, draw]] of shown.entries()) yield { name: `${w.year}-wrap-up-${String(i + 1).padStart(2, "0")}-${name}.png`, title, blob: await draw() };
+  for (const [i, [, name, title, draw]] of shown.entries()) yield { name: `${fileStart(brand)}-wrap-up-${String(i + 1).padStart(2, "0")}-${name}.png`, title, blob: await draw() };
 }

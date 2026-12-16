@@ -29,7 +29,7 @@ export type Published = {
 
 export type Drawn = { title: string; cover?: string };
 /** What the pictures of one category show: the top 10, and every tier that has something. `cover` is a file name. */
-export type PicturePlan = { id: CategoryId; title: string; slug: string; items: Drawn[]; tiers: { tier: Tier; items: Drawn[] }[] };
+export type PicturePlan = { id: string; title: string; slug: string; items: Drawn[]; tiers: { tier: string; /** 0 is the best tier. */ at: number; items: Drawn[] }[] };
 
 export type LeftOut = {
   id: string;
@@ -86,7 +86,7 @@ export const picturePlans = (categories: Published["categories"], file?: (f: str
       title: c.title,
       slug: CATEGORIES.find((k) => k.id === c.id)!.slug,
       items: c.items.slice(0, TOP).map((it) => drawnOf(it, file)),
-      tiers: TIERS.map((tier) => ({ tier, items: c.items.filter((it) => it.tier === tier).map((it) => drawnOf(it, file)) })).filter((t) => t.items.length),
+      tiers: TIERS.map((tier, at) => ({ tier, at, items: c.items.filter((it) => it.tier === tier).map((it) => drawnOf(it, file)) })).filter((t) => t.items.length),
     }));
 
 /** What the public page shows, what stays behind, and which cover file becomes which public one. */

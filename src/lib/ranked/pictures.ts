@@ -1,3 +1,4 @@
+import { slugify } from "../slug.ts";
 import type { Drawn, PicturePlan } from "./publish-view.ts";
 
 export type Box = { x: number; y: number; w: number; h: number };
@@ -9,7 +10,11 @@ export const INK = "#0a0a0d";
 export const INK3 = "#1f1f27";
 export const PAPER = "#f4f4f7";
 export const RED = "#e4112a";
-export const SITE = "gerind.dev/media/2026";
+const SITE = "gerind.dev/media/2026";
+
+/** Whose ranking it is: what the strip says, and the line at the bottom. */
+export type Brand = { name: string; address: (slug?: string) => string; /** "played, watched and read" */ did: string; /** The best tier. */ top: string };
+export const MINE: Brand = { name: "2026", address: (slug) => (slug ? `${SITE}/${slug}` : SITE), did: "things I played, watched and read", top: "S tier" };
 const SLANT = Math.tan((7 * Math.PI) / 180);
 
 /** A row of equal boxes, `cols` wide. */
@@ -252,10 +257,10 @@ export const canvas = (s: Shape, scale = 1) => {
   return { c, done };
 };
 
-const header = (c: Ctx, l: { strip: Box; title: Box; address: Box }, title: string, address: string, right: boolean) => {
+const header = (c: Ctx, l: { strip: Box; title: Box; address: Box }, title: string, address: string, right: boolean, name = MINE.name) => {
   const { strip: s } = l;
   plate(c, s, PAPER);
-  line(c, "2026 RANKED", { x: s.x + s.h * 0.3, y: s.y + s.h * 0.17, w: s.w - s.h * 0.85, h: s.h * 0.7 }, INK, { slant: true });
+  line(c, `${name} RANKED`.toUpperCase(), { x: s.x + s.h * 0.3, y: s.y + s.h * 0.17, w: s.w - s.h * 0.85, h: s.h * 0.7 }, INK, { slant: true });
   if (title) line(c, title.toUpperCase(), l.title, PAPER, { slant: true });
   const a = { ...l.address, y: l.address.y + l.address.h * 0.2, h: l.address.h * 0.62 };
   if (right) {
@@ -268,11 +273,11 @@ const header = (c: Ctx, l: { strip: Box; title: Box; address: Box }, title: stri
   line(c, address, a, PAPER, { align: right ? "right" : "left" });
 };
 
-async function drawCategory(s: Shape, p: PicturePlan, base: string, scale = 1) {
+async function drawCategory(s: Shape, p: PicturePlan, base: string, scale = 1, brand = MINE) {
   const { c, done } = canvas(s, scale);
   const l = layout(s, p.items.length);
   const images = await open(p.items, base);
-  header(c, l, p.title, s === "wide" ? "gerind.dev" : `${SITE}/${p.slug}`, s === "wide");
+  header(c, l, p.title, s === "wide" ? "gerind.dev" : brand.address(p.slug), s === "wide", brand.name);
   plate(c, l.first, RED, 26);
   art(c, l.cover, p.items[0], images[0], INK);
   plate(c, l.number, INK, l.number.w * 0.2);
@@ -295,20 +300,20 @@ async function drawCategory(s: Shape, p: PicturePlan, base: string, scale = 1) {
 export async function tierRows(c: Ctx, rows: ReturnType<typeof tierLayout>["tiers"], p: PicturePlan, base: string) {
   const images = await Promise.all(p.tiers.map((t) => open(t.items, base)));
   rows.forEach((t, i) => {
-    const { tier, items } = p.tiers[i];
+    const { tier, at, items } = p.tiers[i];
     const b = t.letter;
     c.fillStyle = "#131318";
     c.fillRect(b.x, b.y, 960, b.h);
-    c.fillStyle = tier === "S" ? RED : tier === "A" ? PAPER : INK3;
+    c.fillStyle = at === 0 ? RED : at === 1 ? PAPER : INK3;
     c.fillRect(b.x, b.y, b.w, b.h);
     const h = Math.min(80, b.h * 0.6);
-    line(c, tier, { x: b.x + 16, y: b.y + (b.h - h) / 2, w: b.w - 32, h }, tier === "A" ? INK : PAPER, { align: "center" });
+    line(c, tier.toUpperCase(), { x: b.x + 16, y: b.y + (b.h - h) / 2, w: b.w - 32, h }, at === 1 ? INK : PAPER, { align: "center" });
     t.covers.forEach((box, k) => art(c, box, items[k], images[i][k], INK3));
   });
 }
 
 /** Every ranked title of a category, in its tiers. */
-async function drawTiers(p: PicturePlan, base: string) {
+async function drawTiers(p: PicturePlan, base: string, brand: Brand) {
   const { c, done } = canvas("post", SHARP);
   const l = tierLayout(p.tiers.map((t) => t.items.length));
   // a dark plate, or the dots would run through the letters
@@ -316,7 +321,7 @@ async function drawTiers(p: PicturePlan, base: string) {
   c.font = heavy(t.h);
   const end = t.x + Math.min(c.measureText(p.title.toUpperCase()).width, t.w) + 30;
   shape(c, [[t.x - 20, t.y - 6], [end, t.y - 6], [end - 24, t.y + t.h + 6], [t.x - 20, t.y + t.h + 6]], INK);
-  header(c, l, p.title, `${SITE}/${p.slug}`, false);
+  header(c, l, p.title, brand.address(p.slug), false, brand.name);
   await tierRows(c, l.tiers, p, base);
   return done();
 }
@@ -335,20 +340,24 @@ async function drawAll(plans: PicturePlan[], base: string) {
 }
 
 export type Picture = { name: string; title: string; blob: Blob };
+/** Sent to the document to open the window with pictures. */
+export type PicturesEvent = { title: string; make: () => AsyncIterable<Picture> };
 
 export const fontReady = async () => {
   await document.fonts.load(heavy(60), "2026 RANKED ō");
   if (!document.fonts.check(heavy(60))) throw new Error("The site's font did not load, so the pictures would look wrong");
 };
 
+export const fileStart = (b: Brand) => slugify(b.name) || "my";
+
 /** The pictures of one category to save and post. `base` is the folder with the covers. */
-export async function makePosts(p: PicturePlan, base: string): Promise<Picture[]> {
+export async function makePosts(p: PicturePlan, base: string, brand = MINE): Promise<Picture[]> {
   await fontReady();
-  const name = (what: string) => `2026-${p.slug}-${what}.png`;
+  const name = (what: string) => `${fileStart(brand)}-${p.slug}-${what}.png`;
   return [
-    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p, base, SHARP) },
-    { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p, base) },
-    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p, base, SHARP) },
+    { name: name("top-10"), title: "Post: the best", blob: await drawCategory("post", p, base, SHARP, brand) },
+    { name: name("tier-list"), title: "Post: the tier list", blob: await drawTiers(p, base, brand) },
+    { name: name("story"), title: "Story: the best", blob: await drawCategory("story", p, base, SHARP, brand) },
   ];
 }
 

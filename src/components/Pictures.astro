@@ -1,14 +1,15 @@
 ---
 // Pictures to save or share, drawn in the visitor's browser the moment they ask for them.
 // A [data-pictures] button opens it: a category id, or "wrap" for the wrap-up.
+// Other code on the page can open it with a "pictures" event (see PicturesEvent in lib/ranked/pictures).
 import type { PicturePlan } from "../lib/ranked/publish-view";
 import type { Wrap } from "../lib/ranked/wrap";
 
 interface Props {
-  plans: PicturePlan[];
-  wrap: Wrap;
+  plans?: PicturePlan[];
+  wrap?: Wrap;
   /** The folder with the covers. */
-  base: string;
+  base?: string;
 }
 const { plans, wrap, base } = Astro.props;
 // "<" is escaped, so no title can end the script element
@@ -36,10 +37,10 @@ const data = JSON.stringify({ plans, wrap, base }).replace(/</g, "\\u003c");
     </div>
   </li>
 </template>
-<script type="application/json" id="pictures-data" set:html={data} />
+{plans && <script type="application/json" id="pictures-data" set:html={data} />}
 
 <script>
-  import type { Picture } from "../lib/ranked/pictures";
+  import type { Picture, PicturesEvent } from "../lib/ranked/pictures";
 
   const dlg = document.getElementById("pictures") as HTMLDialogElement;
   const list = dlg.querySelector(".pix__list")!;
@@ -74,33 +75,35 @@ const data = JSON.stringify({ plans, wrap, base }).replace(/</g, "\\u003c");
     list.append(li);
   };
 
-  document.addEventListener("click", async (e) => {
-    const b = (e.target as Element).closest<HTMLElement>("[data-pictures]");
-    if (!b) return;
+  const openWith = async ({ title, make }: PicturesEvent) => {
     clear();
     const mine = opening;
-    document.getElementById("pictures-title")!.textContent = b.dataset.title ?? "Pictures";
+    document.getElementById("pictures-title")!.textContent = title;
     say.textContent = "Drawing the pictures…";
     dlg.showModal();
     try {
-      const { plans, wrap, base } = JSON.parse(document.getElementById("pictures-data")!.textContent!);
-      if (b.dataset.pictures === "wrap") {
-        const { drawWrap } = await import("../lib/ranked/wrap-pictures");
-        for await (const p of drawWrap(wrap, plans, base)) {
-          if (mine !== opening) return;
-          show(p);
-        }
-      } else {
-        const { makePosts } = await import("../lib/ranked/pictures");
-        const made = await makePosts(plans.find((p: { id: string }) => p.id === b.dataset.pictures), base);
+      for await (const p of make()) {
         if (mine !== opening) return;
-        made.forEach(show);
+        show(p);
       }
       if (mine === opening) say.textContent = "";
     } catch (err) {
       console.error(err);
       if (mine === opening) say.textContent = "The pictures could not be drawn. Check your connection and try again.";
     }
+  };
+  document.addEventListener("pictures", (e) => openWith((e as CustomEvent<PicturesEvent>).detail));
+  document.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLElement>("[data-pictures]");
+    if (!b) return;
+    const { plans, wrap, base } = JSON.parse(document.getElementById("pictures-data")!.textContent!);
+    openWith({
+      title: b.dataset.title ?? "Pictures",
+      async *make() {
+        if (b.dataset.pictures === "wrap") yield* (await import("../lib/ranked/wrap-pictures")).drawWrap(wrap, plans, base);
+        else yield* await (await import("../lib/ranked/pictures")).makePosts(plans.find((p: { id: string }) => p.id === b.dataset.pictures), base);
+      },
+    });
   });
   dlg.addEventListener("close", clear);
   dlg.addEventListener("click", (e) => e.target === dlg && dlg.close());

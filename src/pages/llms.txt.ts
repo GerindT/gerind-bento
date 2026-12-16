@@ -40,6 +40,7 @@ export const GET: APIRoute = () => {
 - [Projects](${SITE.url}/projects): all projects, grouped by where they were built
 - [About](${SITE.url}/about): career, education, tools and countries visited
 - [Media](${SITE.url}/media): favourite books, films and manga${loadRanked() ? `\n- [2026 Ranked](${SITE.url}${RANKED_URL}): games, films, shows, books and manga of 2026, in tiers` : ""}
+- [Tier list maker](${SITE.url}/rank): rank your own pictures in tiers and save them as images, in the browser
 
 ## Experience
 

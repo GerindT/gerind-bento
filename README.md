@@ -64,6 +64,8 @@ Run `pnpm dev` and open http://localhost:4321/ranked-board. The board only exist
 
 **Pictures…** draws PNGs of the open tab to save: an Instagram post (2160×2700) with the top 10, one with the whole tier list, and the Story. It does not publish anything. The page has the same button for visitors, and a **wrap-up**: Story pictures with the numbers, number ones, S tier, every tier list, makers and dropped games of the year, drawn in their browser from what is published.
 
+`/rank` is the same idea for visitors: they add their own pictures, sort them into tiers and save the images. It runs in the browser only (`src/components/TierMaker.tsx`, `src/lib/tiers/`); the list and pictures are kept in IndexedDB and nothing is uploaded.
+
 The draft, its daily backups and all covers live in `.ranked/`, which git ignores. Two optional settings go in `.env`: `TMDB_TOKEN` (TMDB's API Read Access Token, for film posters) and `RANKED_NOTE_PATH` (where the note is). `http://localhost:4321/media/2026` previews the page; its Share buttons appear once it is published. Each category also has its own address, such as `/media/2026/games`, so a shared link shows that category's picture.
 
 ## Project layout
