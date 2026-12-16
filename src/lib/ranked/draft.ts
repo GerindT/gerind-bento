@@ -1,4 +1,4 @@
-import { CATEGORIES, ROWS, TIERS, type CategoryId, type Draft, type Item, type Label, type RowLabel, type Tier } from "./types.ts";
+import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type Item, type Label, type RowLabel, type Tier } from "./types.ts";
 
 /** Everything the board can do to a draft. Pure: each call returns a new draft. */
 export type Op =
@@ -83,8 +83,7 @@ export function applyOp(current: Draft, op: Op): Draft {
       break;
     case "row": {
       const it = need(d, op.id);
-      if (it.category !== "games") throw new OpError("Only games can be ongoing or replayed");
-      if (!ROWS.includes(op.label)) throw new OpError(`There is no row "${op.label}"`);
+      if (!ROWS_OF[it.category].includes(op.label)) throw new OpError(`There is no row "${op.label}" here`);
       setLabel(d, it, op.label);
       lift(d, it);
       break;
@@ -127,7 +126,7 @@ export function applyOp(current: Draft, op: Op): Draft {
     }
     case "remove": {
       const it = need(d, op.id);
-      if (!it.missing) throw new OpError("It is still in the note, so it would come back");
+      if (!it.missing && !it.byHand) throw new OpError("It is still in the note, so it would come back");
       forget(d, it);
       break;
     }
@@ -190,12 +189,12 @@ const unplaced = (d: Draft, c: CategoryId) => {
   return inCategory(d, c).filter((i) => !placed.has(i.id));
 };
 
-/** Still waiting for a tier. Dropped, ongoing and replayed games have their own rows. */
+/** Still waiting for a tier. Dropped, ongoing and replayed ones have their own rows. */
 export function unranked(d: Draft, c: CategoryId): Item[] {
   return unplaced(d, c).filter((i) => i.label !== "dropped" && !ROWS.includes(i.label as RowLabel));
 }
 
-/** Ongoing or replayed games without a tier. One that was given a tier stays there and keeps its label. */
+/** Ongoing or replayed ones without a tier. One that was given a tier stays there and keeps its label. */
 export function inRow(d: Draft, c: CategoryId, label: RowLabel): Item[] {
   return unplaced(d, c).filter((i) => i.label === label);
 }

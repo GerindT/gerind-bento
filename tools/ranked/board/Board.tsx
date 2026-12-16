@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { dropped, inRow, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
 import type { LeftOut, PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
-import { CATEGORIES, ROWS, TIERS, type CategoryId, type Draft, type RowLabel, type Tier } from "../../../src/lib/ranked/types.ts";
+import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type RowLabel, type Tier } from "../../../src/lib/ranked/types.ts";
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
@@ -106,7 +106,7 @@ export function Board() {
     const tier = tierKey(e.key);
     const at = pile().indexOf(id);
     const next = at >= 0 ? (pile()[at + 1] ?? pile()[at - 1]) : id;
-    const row = tab() === "games" ? ROW_KEYS[e.key.toLowerCase()] : undefined;
+    const row = ROWS_OF[tab()].find((l) => l === ROW_KEYS[e.key.toLowerCase()]);
     if (tier || row || e.key.toLowerCase() === "u") {
       e.preventDefault();
       if (place(id, tier ?? row ?? null)) focus(next);
@@ -355,18 +355,16 @@ export function Board() {
                 </div>
               )}
             </For>
-            <Show when={tab() === "games"}>
-              <For each={ROWS}>
-                {(l) => (
-                  <div class="tier tier--label">
-                    <h2 class="tier__letter">{LABELS[l]}</h2>
-                    <div class="tier__row" classList={{ "tier__row--over": mark()?.tier === l }} data-row onDragOver={(e) => over(e, l)} onDrop={drop}>
-                      <For each={rowIds()[l]}>{(id) => <Cell id={id} />}</For>
-                    </div>
+            <For each={ROWS_OF[tab()]}>
+              {(l) => (
+                <div class="tier tier--label">
+                  <h2 class="tier__letter">{LABELS[l]}</h2>
+                  <div class="tier__row" classList={{ "tier__row--over": mark()?.tier === l }} data-row onDragOver={(e) => over(e, l)} onDrop={drop}>
+                    <For each={rowIds()[l]}>{(id) => <Cell id={id} />}</For>
                   </div>
-                )}
-              </For>
-            </Show>
+                </div>
+              )}
+            </For>
             <Show when={droppedIds().length}>
               <div class="tier tier--label">
                 <h2 class="tier__letter">Dropped</h2>
@@ -383,7 +381,7 @@ export function Board() {
               </select>
               <input type="search" aria-label="Search unranked" placeholder="Search" value={search()} onInput={(e) => setSearch(e.currentTarget.value)} />
             </div>
-            <p class="pile__help">Drag a cover into a tier, or select it and press S, A, B, C or D.{tab() === "games" ? " O puts it in Ongoing, R in Replayed." : ""} U puts it back here. Y means the match and cover are right. Enter opens it.</p>
+            <p class="pile__help">Drag a cover into a tier, or select it and press S, A, B, C or D.{tab() === "games" ? " O puts it in Ongoing, R in Replayed." : tab() === "screen" ? " O puts it in Ongoing." : ""} U puts it back here. Y means the match and cover are right. Enter opens it.</p>
             <div class="pile__grid" data-row>
               <For each={pile()} fallback={<p>{Object.keys(draft()!.items).length ? "Nothing here." : "Press “Import from Obsidian” to start."}</p>}>{(id) => <Cell id={id} />}</For>
             </div>

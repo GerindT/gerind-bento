@@ -1,6 +1,6 @@
 import { createEffect, createSignal, For, Show } from "solid-js";
 import type { Op } from "../../../src/lib/ranked/draft.ts";
-import type { Item, Kind, Label } from "../../../src/lib/ranked/types.ts";
+import { ROWS_OF, type Item, type Kind, type Label, type RowLabel } from "../../../src/lib/ranked/types.ts";
 import type { Candidate } from "../sources.ts";
 import { Modal } from "./Board.tsx";
 import { keepTyped, type Client } from "./client.ts";
@@ -92,7 +92,7 @@ export function Details(p: { item: Item; others: Item[]; client: Client; op: (o:
           <button type="button" class="details__ok" aria-pressed={p.item.match === "checked"} onClick={() => p.op({ type: "check", id: p.item.id, checked: p.item.match !== "checked" })}>
             {p.item.match === "checked" ? "✓ Match and cover are right" : "Match and cover are right"}
           </button>
-          <p>In your note: “{p.item.raw}”</p>
+          <Show when={!p.item.byHand}><p>In your note: “{p.item.raw}”</p></Show>
         </div>
 
         <div class="details__form">
@@ -115,6 +115,13 @@ export function Details(p: { item: Item; others: Item[]; client: Client; op: (o:
             </div>
           </Show>
 
+          <Show when={p.item.byHand}>
+            <div class="details__ask">
+              <p>This was added on the board and is not in your note.</p>
+              <button type="button" onClick={() => p.op({ type: "remove", id: p.item.id }) && p.onClose()}>Remove it</button>
+            </div>
+          </Show>
+
           <Field key="title" label="Title" />
           <div class="details__pair"><Field key="part" label="Season or part" /><Field key="year" label="Year" /></div>
           <Field key="by" label="Creator" />
@@ -130,12 +137,12 @@ export function Details(p: { item: Item; others: Item[]; client: Client; op: (o:
                 </select>
               </label>
             </Show>
-            <Show when={p.item.category === "games"}>
+            <Show when={ROWS_OF[p.item.category].length}>
               <label>
                 Label
                 <select value={p.item.label ?? ""} onChange={(e) => p.op({ type: "label", id: p.item.id, label: (e.currentTarget.value || null) as Label | null })}>
                   <option value="">None</option>
-                  <For each={Object.entries(NOTE_LABELS)}>{([id, name]) => <option value={id}>{name}</option>}</For>
+                  <For each={Object.entries(NOTE_LABELS).filter(([id]) => p.item.category === "games" || ROWS_OF[p.item.category].includes(id as RowLabel))}>{([id, name]) => <option value={id}>{name}</option>}</For>
                 </select>
               </label>
             </Show>

@@ -104,7 +104,7 @@ export function mergeNote(current: Draft, text: string): { draft: Draft; report:
   const known = new Map(Object.values(d.items).map((i) => [`${i.category}/${i.key}`, i]));
   const incoming = unique(tellApart(lines, known), report.merged);
 
-  const present = Object.values(d.items).filter((i) => !i.missing);
+  const present = Object.values(d.items).filter((i) => !i.missing && !i.byHand);
   const gone = present.filter((i) => !incoming.has(`${i.category}/${i.key}`));
   if (gone.length > present.length / 2)
     throw new ImportRefused(`${gone.length} of ${present.length} titles are no longer in the note. Nothing was changed. Check that Obsidian has finished syncing.`);
@@ -118,6 +118,7 @@ export function mergeNote(current: Draft, text: string): { draft: Draft; report:
       continue;
     }
     it.raw = l.raw;
+    delete it.byHand;
     if (it.missing) {
       delete it.missing;
       report.returned.push(it.id);

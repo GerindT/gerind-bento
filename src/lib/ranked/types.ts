@@ -12,9 +12,10 @@ export type Tier = "S" | "A" | "B" | "C" | "D";
 export const TIERS: Tier[] = ["S", "A", "B", "C", "D"];
 
 export type Label = "dropped" | "playing" | "replayed";
-/** Labels with a row of their own under the tiers. Unlike dropped ones, these games can still be given a tier. */
+/** Labels with a row of their own under the tiers. Unlike dropped games, these can still be given a tier. */
 export type RowLabel = Exclude<Label, "dropped">;
 export const ROWS: RowLabel[] = ["playing", "replayed"];
+export const ROWS_OF: Record<CategoryId, RowLabel[]> = { games: ROWS, screen: ["playing"], books: [], manga: [] };
 export type Kind = "game" | "film" | "show" | "book" | "manga";
 export type SeriesStatus = "ongoing" | "finished";
 /** File names; `w` and `h` are the size of `large`. */
@@ -44,6 +45,8 @@ export type Item = {
   cover?: Cover;
   match: Match;
   missing?: true;
+  /** Added on the board, so an import does not expect it in the note. */
+  byHand?: true;
   /** Details he typed himself; an automatic lookup leaves these alone. */
   edited?: string[];
   suggestion?: Suggestion;

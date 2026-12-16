@@ -91,8 +91,17 @@ test("a row is only for its two labels", () => {
   assert.throws(() => applyOp(withItems("a"), { type: "row", id: "a", label: "dropped" } as unknown as Op), /There is no row/);
 });
 
-test("only games can be in a row", () => {
-  assert.throws(() => applyOp(withItems(item("a", { category: "books" })), { type: "row", id: "a", label: "replayed" }), /Only games/);
+test("shows can be ongoing, not replayed; books and manga have no rows", () => {
+  const d = withItems(item("a", { category: "screen" }), item("b", { category: "books" }));
+  assert.deepEqual(inRow(applyOp(d, { type: "row", id: "a", label: "playing" }), "screen", "playing").map((i) => i.id), ["a"]);
+  assert.throws(() => applyOp(d, { type: "row", id: "a", label: "replayed" }), /There is no row/);
+  assert.throws(() => applyOp(d, { type: "row", id: "b", label: "playing" }), /There is no row/);
+});
+
+test("a title added by hand can be removed although it is not missing", () => {
+  const d = withItems(item("a", { byHand: true }), "b");
+  assert.deepEqual(Object.keys(applyOp(d, { type: "remove", id: "a" }).items), ["b"]);
+  assert.throws(() => applyOp(d, { type: "remove", id: "b" }), /still in the note/);
 });
 
 test("an item needs a real title before it can be checked", () => {

@@ -119,3 +119,12 @@ test("an unanswered suggestion survives another change in the note", () => {
   assert.deepEqual(d.items["games-a"].suggestion, { label: "dropped", comment: "boring" });
   assert.deepEqual(mergeNote(d, "#Games\nA").draft.items["games-a"].suggestion, undefined);
 });
+
+test("a title added by hand is not missing from the note, and becomes a normal one when the note gets it", () => {
+  const { draft } = mergeNote(emptyDraft(), "#Games\nOne\nTwo");
+  draft.items["games-three"] = { ...draft.items["games-one"], id: "games-three", raw: "Three", key: "three|", title: "Three", byHand: true };
+  const same = mergeNote(draft, "#Games\nOne\nTwo");
+  assert.deepEqual([same.report.missing, same.draft.items["games-three"].missing, same.draft.items["games-three"].byHand], [[], undefined, true]);
+  const noted = mergeNote(draft, "#Games\nOne\nTwo\nthree");
+  assert.deepEqual([noted.report.added, noted.draft.items["games-three"].byHand], [[], undefined]);
+});
