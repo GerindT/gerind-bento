@@ -20,7 +20,7 @@ class BadRequest extends Error {}
 
 type Hint = { text?: string; kind?: Kind; year?: string; title?: string; by?: string };
 /** A match or picture that is downloaded and ready, waiting for its turn to be saved. */
-type Prepared = { id: string; fields: Partial<Item>; by: "lookup" | "pick" | "picture" };
+type Prepared = { id: string; fields: Partial<Item>; by: "lookup" | "pick" | "picture"; title: string };
 
 const isLocal = (host: string | undefined) => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host ?? "");
 
@@ -76,7 +76,7 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
 
   const search = async (it: Item, hint: Hint, text?: string) => {
     const season = Number(it.part?.match(/^Seasons? (\d+)/)?.[1]) || undefined;
-    const q: Query = { text: text?.trim() || hint.text || it.title, category: it.category, kind: hint.kind ?? it.kind, season, year: text ? undefined : hint.year };
+    const q: Query = { text: text?.trim() || (!it.edited?.includes("title") && hint.text) || it.title, category: it.category, kind: hint.kind ?? it.kind, season, year: text ? undefined : hint.year };
     return { q, ...(await findCandidates(q, { tmdbToken: o.tmdbToken }, o.fetch)) };
   };
 
@@ -156,22 +156,22 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
           (cover) => (fields.cover = cover),
           (e) => problems.push(e instanceof CoverRejected ? e.message : "The cover could not be saved")
         );
-      return { found: true, problems, ticket: ticketFor({ id: it.id, fields, by: "lookup" }) };
+      return { found: true, problems, ticket: ticketFor({ id: it.id, title: it.title, fields, by: "lookup" }) };
     },
 
     "POST cover": async (req) => {
       const { id, candidate, url } = await readJson(req);
       const it = await itemOf(id);
-      if (candidate === undefined) return { ticket: ticketFor({ id: it.id, fields: { cover: await download(it.id, String(url ?? "")) }, by: "picture" }) };
+      if (candidate === undefined) return { ticket: ticketFor({ id: it.id, title: it.title, fields: { cover: await download(it.id, String(url ?? "")) }, by: "picture" }) };
       const c = asCandidate(candidate);
       // no picture: clear the old one, it belonged to another match
       const cover = c.coverUrl ? await download(it.id, c.coverUrl) : undefined;
-      return { ticket: ticketFor({ id: it.id, fields: { ...details(c), cover }, by: "pick" }) };
+      return { ticket: ticketFor({ id: it.id, title: it.title, fields: { ...details(c), cover }, by: "pick" }) };
     },
 
     "POST cover-file": async (req, url) => {
       const it = await itemOf(url.searchParams.get("id"));
-      return { ticket: ticketFor({ id: it.id, fields: { cover: await saveCover(covers, it.id, await readBody(req, MAX_BYTES)) }, by: "picture" }) };
+      return { ticket: ticketFor({ id: it.id, title: it.title, fields: { cover: await saveCover(covers, it.id, await readBody(req, MAX_BYTES)) }, by: "picture" }) };
     },
 
     "POST use": async (req) => {
@@ -182,14 +182,16 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
       const draft = await store.update(revision, (d) => {
         const it = d.items[p.id];
         if (!it) throw new BadRequest("There is no such item");
-        // he settled it by hand while the lookup ran
-        if (p.by === "lookup" && it.match !== "none") return { ...d, revision: d.revision + 1 };
-        const op: Op = { type: "proposal", id: p.id, fields: p.fields, checked: p.by === "pick" || (p.by === "picture" && it.match === "checked") };
+        // he settled it or corrected its title while the lookup ran
+        if (p.by === "lookup" && (it.match !== "none" || it.title !== p.title)) return { ...d, revision: d.revision + 1 };
+        const fields = { ...p.fields };
+        if (p.by === "lookup") for (const k of it.edited ?? []) delete fields[k as keyof Item];
+        const op: Op = { type: "proposal", id: p.id, fields, checked: p.by === "pick" || (p.by === "picture" && it.match === "checked") };
         if (p.by !== "lookup") undo = undoFor(d, op);
         else if (undo?.items[p.id]) {
           // an earlier move can still be undone without losing this cover
           const earlier = undo.items[p.id]!;
-          undo = { ...undo, items: { ...undo.items, [p.id]: { ...earlier, ...p.fields, match: "unchecked" } } };
+          undo = { ...undo, items: { ...undo.items, [p.id]: { ...earlier, ...fields, match: "unchecked" } } };
         }
         return applyOp(d, op);
       });

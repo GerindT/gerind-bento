@@ -17,7 +17,7 @@ test("an unchecked number one is left out, and the next one moves up", () => {
   const d = tierOf("S", item("a", { title: "Secret" }), ok("b"));
   const { leftOut } = publishView(d);
   assert.deepEqual(leftOut, [{ id: "a", title: "Secret", reason: "cover not checked", shiftsPlaces: true }]);
-  assert.deepEqual(games(d).items.map((i) => [i.id, i.tier, i.place]), [["b", "S", 1]]);
+  assert.deepEqual(games(d).items.map((i) => [i.id, i.tier, i.place]), [["games-b", "S", 1]]);
 });
 
 test("the eleventh item has a tier but no number", () => {
@@ -60,7 +60,7 @@ test("nothing private is published", async () => {
   await publish(at, tierOf("S", ok("a", { cover: cover("a"), raw: "my own line", hint: "x", suggestion: { label: "dropped" }, noted: { comment: "note words" } }), item("b", { title: "Secret", cover: cover("b") })));
   const text = await json(at);
   for (const word of ['"raw"', '"key"', '"hint"', '"suggestion"', '"noted"', '"match"', "Secret", "my own line", "note words"]) assert.ok(!text.includes(word), word);
-  assert.deepEqual(await out(at), ["a-240.webp", "a-600.webp"]);
+  assert.deepEqual(await out(at), ["games-a-240.webp", "games-a-600.webp"]);
 });
 
 test("publishing again removes covers no longer used", async () => {
@@ -69,7 +69,7 @@ test("publishing again removes covers no longer used", async () => {
   await publish(at, d);
   assert.equal((await out(at)).length, 4);
   await publish(at, applyOp(d, { type: "place", id: "a", tier: null }));
-  assert.deepEqual(await out(at), ["b-240.webp", "b-600.webp"]);
+  assert.deepEqual(await out(at), ["games-b-240.webp", "games-b-600.webp"]);
 });
 
 test("a missing cover file stops publishing before anything changes", async () => {
@@ -80,4 +80,19 @@ test("a missing cover file stops publishing before anything changes", async () =
   const bad = applyOp({ ...good, items: { ...good.items, b: ok("b", { title: "Bee", cover: cover("b") }) } }, { type: "place", id: "b", tier: "S" });
   await assert.rejects(publish(at, bad), /Bee/);
   assert.deepEqual([await json(at), await out(at)], before);
+});
+
+test("addresses and file names use the corrected title, not the note's", async () => {
+  const at = await root(["games-dead-pace-x1-600.webp", "games-dead-pace-x1-240.webp"]);
+  await publish(at, tierOf("S", ok("games-dead-pace", { title: "Dead Space", part: "DLC", cover: cover("games-dead-pace-x1") })));
+  assert.ok(!(await json(at)).includes("dead-pace"));
+  assert.equal(JSON.parse(await json(at)).categories[0].items[0].id, "games-dead-space-dlc");
+  assert.deepEqual(await out(at), ["games-dead-space-dlc-x1-240.webp", "games-dead-space-dlc-x1-600.webp"]);
+});
+
+test("two published items never share an address, whatever their order", () => {
+  const at = (d: Draft) => Object.fromEntries(games(d).items.map((i) => [i.year, i.id]));
+  const [a, b] = [ok("a", { title: "Prey", year: "2006" }), ok("b", { title: "Prey", year: "2017" })];
+  assert.deepEqual(at(tierOf("S", a, b)), { 2006: "games-prey", 2017: "games-prey-2" });
+  assert.deepEqual(at(tierOf("S", b, a)), { 2006: "games-prey", 2017: "games-prey-2" });
 });

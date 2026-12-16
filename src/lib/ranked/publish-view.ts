@@ -1,3 +1,4 @@
+import { slugify } from "../slug.ts";
 import { dropped, ranked, unranked } from "./draft.ts";
 import { CATEGORIES, type CategoryId, type Cover, type Draft, type Item, type Kind, type Label, type SeriesStatus, type Tier } from "./types.ts";
 
@@ -34,9 +35,25 @@ export type LeftOut = {
 
 const TOP = 10;
 
+/** Ids come from the note, typos and all. The page gets addresses made from the corrected titles. */
+const addresses = (d: Draft) => {
+  const byId = new Map<string, string>();
+  const taken = new Set<string>();
+  // sorted, so moving things around on the board does not swap two addresses
+  for (const it of Object.values(d.items).filter((i) => i.match === "checked").sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const base = `${it.category}-${slugify(`${it.title} ${it.part ?? ""}`) || "item"}`;
+    let id = base;
+    for (let n = 2; taken.has(id); n++) id = `${base}-${n}`;
+    taken.add(id);
+    byId.set(it.id, id);
+  }
+  return byId;
+};
+const rename = (it: Item, id: string, file: string) => `${id}-${file.startsWith(`${it.id}-`) ? file.slice(it.id.length + 1) : file}`;
+
 // Named one by one, so a new private field can never slip into the public file.
-const pick = (it: Item): PublishedItem => ({
-  id: it.id,
+const pick = (it: Item, id: string): PublishedItem => ({
+  id,
   title: it.title,
   ...(it.part && { part: it.part }),
   by: it.by,
@@ -46,12 +63,19 @@ const pick = (it: Item): PublishedItem => ({
   ...(it.label && { label: it.label }),
   ...(it.seriesStatus && { seriesStatus: it.seriesStatus }),
   comment: it.comment,
-  ...(it.cover && { cover: { large: it.cover.large, small: it.cover.small, w: it.cover.w, h: it.cover.h } }),
+  ...(it.cover && { cover: { large: rename(it, id, it.cover.large), small: rename(it, id, it.cover.small), w: it.cover.w, h: it.cover.h } }),
 });
 
-/** What the public page shows, and what stays behind. */
-export function publishView(d: Draft): { view: Published; leftOut: LeftOut[] } {
+/** What the public page shows, what stays behind, and which cover file becomes which public one. */
+export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; files: Map<string, { from: string; title: string }> } {
   const leftOut: LeftOut[] = [];
+  const files = new Map<string, { from: string; title: string }>();
+  const address = addresses(d);
+  const show = (it: Item) => {
+    const out = pick(it, address.get(it.id)!);
+    if (it.cover) for (const size of ["large", "small"] as const) files.set(out.cover![size], { from: it.cover[size], title: it.title });
+    return out;
+  };
   let usesTmdb = false;
   const shown = (it: Item) => {
     if (it.match === "checked") {
@@ -72,16 +96,16 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[] } {
         continue;
       }
       const place = items.length + 1;
-      items.push({ ...pick(it), tier: r.tier, ...(place <= TOP && { place }) });
+      items.push({ ...show(it), tier: r.tier, ...(place <= TOP && { place }) });
     }
     for (const it of unranked(d, c.id)) leave(it, "unranked");
     const out: PublishedItem[] = [];
     for (const it of dropped(d, c.id)) {
-      if (shown(it)) out.push(pick(it));
+      if (shown(it)) out.push(show(it));
       else leave(it, "cover not checked");
     }
     return { id: c.id, title: c.title, items, dropped: out };
   }).filter((c) => c.items.length || c.dropped.length);
 
-  return { view: { year: d.year, usesTmdb, categories }, leftOut };
+  return { view: { year: d.year, usesTmdb, categories }, leftOut, files };
 }

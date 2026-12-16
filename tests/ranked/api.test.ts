@@ -216,3 +216,35 @@ test("other addresses are passed on to the site", async () => {
   const res = await fetch(`http://127.0.0.1:${s.port}/media`);
   assert.equal(res.status, 418);
 });
+
+test("a lookup keeps the details he typed himself", async () => {
+  const s = await imported();
+  await s.post("op", { revision: 1, op: { type: "edit", id: "books-one", fields: { by: "My author" } } });
+  const { ticket } = (await s.post("lookup", { id: "books-one" })).body;
+  const it = (await s.post("use", { revision: 2, ticket })).body.draft.items["books-one"];
+  assert.deepEqual([it.title, it.by, it.year], ["Found title", "My author", "2020"]);
+});
+
+test("a lookup for a title he corrected meanwhile is not used", async () => {
+  const s = await imported();
+  const { ticket } = (await s.post("lookup", { id: "books-one" })).body;
+  await s.post("op", { revision: 1, op: { type: "edit", id: "books-one", fields: { title: "Uno" } } });
+  const it = (await s.post("use", { revision: 2, ticket })).body.draft.items["books-one"];
+  assert.deepEqual([it.title, it.by, it.cover, it.match], ["Uno", "", undefined, "none"]);
+});
+
+test("a corrected title is searched instead of the hint", async () => {
+  const asked: string[] = [];
+  const s = await imported((async (u: string) => (asked.push(decodeURIComponent(u)), fakeWeb(u))) as typeof fetch);
+  await writeFile(join(s.root, ".ranked/2026/hints.json"), JSON.stringify({ "books-one": { text: "Wrong guess" } }));
+  await s.post("op", { revision: 1, op: { type: "edit", id: "books-one", fields: { title: "Uno" } } });
+  await s.post("lookup", { id: "books-one" });
+  assert.deepEqual([asked.some((u) => u.includes("Uno")), asked.some((u) => u.includes("Wrong guess"))], [true, false]);
+});
+
+test("a match picked by hand replaces typed details", async () => {
+  const s = await imported();
+  await s.post("op", { revision: 1, op: { type: "edit", id: "books-one", fields: { by: "My author" } } });
+  const { ticket } = (await s.post("cover", { id: "books-one", candidate })).body;
+  assert.equal((await s.post("use", { revision: 2, ticket })).body.draft.items["books-one"].by, "Me");
+});

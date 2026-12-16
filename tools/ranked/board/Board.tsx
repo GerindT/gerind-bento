@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { dropped, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
+import { dropped, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
 import type { LeftOut } from "../../../src/lib/ranked/publish-view.ts";
-import { CATEGORIES, TIERS, type CategoryId, type Draft, type Item, type Tier } from "../../../src/lib/ranked/types.ts";
+import { CATEGORIES, TIERS, type CategoryId, type Draft, type Tier } from "../../../src/lib/ranked/types.ts";
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
@@ -93,14 +93,16 @@ export function Board() {
   const onKey = (e: KeyboardEvent, id: string) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tier = tierKey(e.key);
+    const at = pile().indexOf(id);
+    const next = at >= 0 ? (pile()[at + 1] ?? pile()[at - 1]) : id;
     if (tier || e.key.toLowerCase() === "u") {
       e.preventDefault();
-      const at = pile().indexOf(id);
-      const next = at >= 0 ? (pile()[at + 1] ?? pile()[at - 1]) : id;
       if (place(id, tier ?? null)) focus(next);
     } else if (e.key.toLowerCase() === "y") {
       e.preventDefault();
       op({ type: "check", id, checked: item(id)?.match !== "checked" });
+      // the filter may just have taken this cover away
+      if (at >= 0 && !pile().includes(id)) focus(next);
     } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       const cells = Array.from((e.currentTarget as HTMLElement).closest("[data-row]")!.querySelectorAll<HTMLElement>("[data-cell]"));
       const to = cells[cells.indexOf(e.currentTarget as HTMLElement) + (e.key === "ArrowRight" ? 1 : -1)];
@@ -339,7 +341,7 @@ export function Board() {
         <Show when={open() && item(open()!)}>
           <Details
             item={item(open()!)!}
-            others={unranked(draft()!, tab()).filter((i: Item) => !i.missing)}
+            others={item(open()!)!.missing ? joinable(draft()!, open()!) : []}
             client={client}
             op={op}
             onClose={() => {
@@ -357,6 +359,9 @@ export function Board() {
             <li>{report()?.returned.length} back in the note</li>
             <li>{report()?.suggested.length} changed in the note (marked “Note changed”, open them to decide)</li>
           </ul>
+          <Show when={report()?.merged.length}>
+            <p>Listed more than once, kept as one: {report()!.merged.join(", ")}</p>
+          </Show>
           <Show when={report()?.skipped.length}>
             <h3>Lines I could not place</h3>
             <ul><For each={report()!.skipped}>{(s) => <li>{s.raw} ({s.reason})</li>}</For></ul>

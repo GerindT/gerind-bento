@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { applyOp } from "../../src/lib/ranked/draft.ts";
 import type { Draft } from "../../src/lib/ranked/types.ts";
-import { createClient, type SaveState } from "../../tools/ranked/board/client.ts";
+import { createClient, type SaveState, keepTyped } from "../../tools/ranked/board/client.ts";
 import { withItems } from "./helpers.ts";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -100,4 +100,10 @@ test("a move that makes no sense is refused without being sent", async () => {
   assert.throws(() => t.client.op({ type: "remove", id: "a" }), /still in the note/);
   await t.client.idle();
   assert.equal(t.got.length, 0);
+});
+
+test("text being typed survives a save; untouched text follows it", () => {
+  assert.equal(keepTyped("half a sen", "", ""), "half a sen");
+  assert.equal(keepTyped("half a sen", "", "from a lookup"), "half a sen");
+  assert.equal(keepTyped("Old", "Old", "New"), "New");
 });

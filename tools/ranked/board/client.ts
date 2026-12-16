@@ -111,3 +111,5 @@ export function createClient(o: { fetch: typeof fetch; onDraft: (d: Draft) => vo
   };
 }
 export type Client = ReturnType<typeof createClient>;
+/** What a text field should hold after a save: the saved text, unless he has typed something else since. */
+export const keepTyped = (typed: string, before: string, saved: string) => (typed === before ? saved : typed);

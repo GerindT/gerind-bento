@@ -7,6 +7,8 @@ export type ImportReport = {
   missing: string[];
   returned: string[];
   suggested: string[];
+  /** Lines that were the same title as one above them, so both became one item. */
+  merged: string[];
   skipped: { raw: string; reason: string }[];
 };
 
@@ -15,12 +17,32 @@ export class ImportRefused extends Error {}
 
 const KIND: Record<CategoryId, Kind | undefined> = { games: "game", screen: undefined, books: "book", manga: "manga" };
 
+/**
+ * "Dune (1984)" and "Dune (2021)" are two titles. The one that was there first keeps the short key,
+ * so nothing already ranked changes key; the others get their bracket added.
+ */
+const tellApart = (lines: NoteLine[], known: Map<string, Item>): NoteLine[] => {
+  const short = (l: NoteLine) => `${l.category}/${l.key}`;
+  const owner = new Map<string, string>();
+  for (const l of lines) {
+    if (!l.hint) continue;
+    const first = known.get(short(l))?.hint;
+    const claimed = owner.get(short(l));
+    if (claimed === undefined && !known.has(`${short(l)}|${slugify(l.hint)}`)) owner.set(short(l), first && lines.some((o) => short(o) === short(l) && o.hint === first) ? first : l.hint);
+  }
+  return lines.map((l) => {
+    if (!l.hint || owner.get(short(l)) === l.hint) return l;
+    return { ...l, key: `${l.key}|${slugify(l.hint)}` };
+  });
+};
+
 /** One line per title: a game under both Games and Replayed is the same game, with the label. */
-const unique = (lines: NoteLine[]) => {
+const unique = (lines: NoteLine[], merged: string[]) => {
   const byKey = new Map<string, NoteLine>();
   for (const l of lines) {
     const k = `${l.category}/${l.key}`;
     const seen = byKey.get(k);
+    if (seen) merged.push(l.raw);
     byKey.set(k, seen ? { ...seen, label: seen.label ?? l.label, seriesStatus: seen.seriesStatus ?? l.seriesStatus, comment: seen.comment ?? l.comment } : l);
   }
   return byKey;
@@ -61,13 +83,14 @@ const newItem = (id: string, l: NoteLine): Item => {
   };
 };
 
-/** Only what changed in the note since last time, and only where the board does not already agree. */
+/** Only what changed in the note since last time or is still unanswered, and only where the board does not already agree. */
 const suggestionFor = (it: Item, l: NoteLine): Suggestion | null => {
   const was = it.noted ?? {};
+  const open = it.suggestion ?? {};
   const s: Suggestion = {};
-  if (l.label !== was.label && l.label !== it.label) s.label = l.label ?? null;
-  if (l.seriesStatus && l.seriesStatus !== was.seriesStatus && l.seriesStatus !== it.seriesStatus) s.seriesStatus = l.seriesStatus;
-  if (l.comment && l.comment !== was.comment && l.comment !== it.comment) s.comment = l.comment;
+  if ((l.label !== was.label || open.label !== undefined) && l.label !== it.label) s.label = l.label ?? null;
+  if (l.seriesStatus && (l.seriesStatus !== was.seriesStatus || open.seriesStatus) && l.seriesStatus !== it.seriesStatus) s.seriesStatus = l.seriesStatus;
+  if (l.comment && (l.comment !== was.comment || open.comment) && l.comment !== it.comment) s.comment = l.comment;
   return Object.keys(s).length ? s : null;
 };
 
@@ -77,9 +100,9 @@ export function mergeNote(current: Draft, text: string): { draft: Draft; report:
   if (!lines.length) throw new ImportRefused("No titles found in the note. Nothing was changed. Check that Obsidian has finished syncing.");
 
   const d = structuredClone(current);
-  const report: ImportReport = { added: [], missing: [], returned: [], suggested: [], skipped };
-  const incoming = unique(lines);
+  const report: ImportReport = { added: [], missing: [], returned: [], suggested: [], merged: [], skipped };
   const known = new Map(Object.values(d.items).map((i) => [`${i.category}/${i.key}`, i]));
+  const incoming = unique(tellApart(lines, known), report.merged);
 
   const present = Object.values(d.items).filter((i) => !i.missing);
   const gone = present.filter((i) => !incoming.has(`${i.category}/${i.key}`));

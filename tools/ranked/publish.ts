@@ -8,22 +8,16 @@ export async function publish(root: string, d: Draft): Promise<void> {
   const from = join(root, ".ranked/2026/covers");
   const to = join(root, "public/illustrations/ranked/2026");
   const data = join(root, "src/data");
-  const { view } = publishView(d);
+  const { view, files } = publishView(d);
 
-  const files = new Set<string>();
-  for (const it of view.categories.flatMap((c) => [...c.items, ...c.dropped])) {
-    if (!it.cover) continue;
-    for (const f of [it.cover.large, it.cover.small]) {
-      await access(join(from, f)).catch(() => {
-        throw new Error(`The cover file for "${it.title}" is missing. Pick its cover again, then publish.`);
-      });
-      files.add(f);
-    }
-  }
+  for (const f of files.values())
+    await access(join(from, f.from)).catch(() => {
+      throw new Error(`The cover file for "${f.title}" is missing. Pick its cover again, then publish.`);
+    });
 
   await mkdir(to, { recursive: true });
   await mkdir(data, { recursive: true });
-  for (const f of files) await copyFile(join(from, f), join(to, f));
+  for (const [name, f] of files) await copyFile(join(from, f.from), join(to, name));
   const tmp = join(data, "ranked-2026.json.tmp");
   await writeFile(tmp, `${JSON.stringify(view, null, 1)}\n`);
   await rename(tmp, join(data, "ranked-2026.json"));

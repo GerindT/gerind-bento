@@ -85,3 +85,37 @@ test("refuses when more than half the known items vanished", () => {
   const d = mergeNote(emptyDraft(), "#Games\nA\nB\nC\nD\nE\nF").draft;
   assert.throws(() => mergeNote(d, "#Games\nA\nB"), ImportRefused);
 });
+
+const dunes = "#Movies/Shows\nDune (1984)\nDune (2021)";
+const hints = (d: ReturnType<typeof mergeNote>["draft"]) => Object.values(d.items).map((i) => [i.id, i.hint, i.missing]);
+
+test("titles that differ only in brackets stay apart, in any order", () => {
+  const d = mergeNote(emptyDraft(), dunes).draft;
+  assert.deepEqual(hints(d), [["screen-dune", "1984", undefined], ["screen-dune-2", "2021", undefined]]);
+  const turned = mergeNote(d, "#Movies/Shows\nDune (2021)\nDune (1984)");
+  assert.deepEqual([turned.report.added, hints(turned.draft)], [[], hints(d)]);
+});
+
+test("removing one of two bracket titles flags the right one", () => {
+  const d = mergeNote(emptyDraft(), `${dunes}\nCure`).draft;
+  const m = mergeNote(d, "#Movies/Shows\nDune (2021)\nCure");
+  assert.deepEqual([m.report.added, m.report.missing], [[], ["screen-dune"]]);
+});
+
+test("a second bracket title added later does not take over the first", () => {
+  const d = mergeNote(emptyDraft(), "#Movies/Shows\nDune (2021)").draft;
+  const m = mergeNote(d, dunes);
+  assert.deepEqual(hints(m.draft), [["screen-dune", "2021", undefined], ["screen-dune-2", "1984", undefined]]);
+});
+
+test("lines kept as one item are reported", () => {
+  assert.deepEqual(mergeNote(emptyDraft(), "#Games\nApex\nRez\n#Replayed\nApex").report.merged, ["Apex"]);
+});
+
+test("an unanswered suggestion survives another change in the note", () => {
+  let d = mergeNote(emptyDraft(), "#Games\nA").draft;
+  d = mergeNote(d, "#Dropped\nA").draft;
+  d = mergeNote(d, "#Dropped\nA (boring)").draft;
+  assert.deepEqual(d.items["games-a"].suggestion, { label: "dropped", comment: "boring" });
+  assert.deepEqual(mergeNote(d, "#Games\nA").draft.items["games-a"].suggestion, undefined);
+});

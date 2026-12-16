@@ -81,7 +81,10 @@ export function applyOp(current: Draft, op: Op): Draft {
       break;
     case "edit": {
       const it = need(d, op.id);
-      for (const k of EDITABLE) if (op.fields[k] !== undefined) (it as Record<string, unknown>)[k] = op.fields[k];
+      for (const k of EDITABLE) if (op.fields[k] !== undefined) {
+        (it as Record<string, unknown>)[k] = op.fields[k];
+        it.edited = [...new Set([...(it.edited ?? []), k])];
+      }
       if (it.match === "needs-name" && op.fields.title?.trim()) it.match = "none";
       break;
     }
@@ -121,6 +124,7 @@ export function applyOp(current: Draft, op: Op): Draft {
     case "proposal": {
       const it = need(d, op.id);
       Object.assign(it, op.fields);
+      if (it.edited) it.edited = it.edited.filter((k) => !(k in op.fields));
       if (it.match !== "needs-name" || op.fields.title?.trim()) it.match = op.checked ? "checked" : "unchecked";
       break;
     }
@@ -179,3 +183,9 @@ export function unranked(d: Draft, c: CategoryId): Item[] {
 export function dropped(d: Draft, c: CategoryId): Item[] {
   return inCategory(d, c).filter((i) => i.label === "dropped");
 }
+
+/** Lines a missing item can continue as. Ranked ones are left out: joining would throw their place away. */
+export const joinable = (d: Draft, id: string): Item[] => {
+  const { category } = need(d, id);
+  return [...unranked(d, category), ...dropped(d, category)].filter((i) => i.id !== id && !i.missing);
+};

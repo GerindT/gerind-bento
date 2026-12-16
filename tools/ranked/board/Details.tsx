@@ -1,12 +1,23 @@
-import { createSignal, For, Show } from "solid-js";
+import { createEffect, createSignal, For, Show } from "solid-js";
 import type { Op } from "../../../src/lib/ranked/draft.ts";
 import type { Item, Kind, Label } from "../../../src/lib/ranked/types.ts";
 import type { Candidate } from "../sources.ts";
 import { Modal } from "./Board.tsx";
-import type { Client } from "./client.ts";
+import { keepTyped, type Client } from "./client.ts";
 
 const SOURCES: Record<Candidate["source"], string> = { steam: "Steam", tmdb: "TMDB", tvmaze: "TVmaze", openlibrary: "Open Library", anilist: "AniList", mangadex: "MangaDex", wikipedia: "Wikipedia" };
 const NOTE_LABELS: Record<Label, string> = { dropped: "Dropped", playing: "Still playing", replayed: "Replayed" };
+
+/** Follows the saved text, but never replaces words he is typing. */
+const follow = (el: HTMLInputElement | HTMLTextAreaElement, saved: () => string) => {
+  let before = "";
+  createEffect(() => {
+    const now = saved();
+    const next = keepTyped(el.value, before, now);
+    if (next !== el.value) el.value = next;
+    before = now;
+  });
+};
 
 export function Details(p: { item: Item; others: Item[]; client: Client; op: (o: Op) => boolean; onClose: () => void }) {
   const [found, setFound] = createSignal<Candidate[]>();
@@ -43,10 +54,15 @@ export function Details(p: { item: Item; others: Item[]; client: Client; op: (o:
   const file = (f?: File) => f && use(() => p.client.ask(`cover-file?id=${encodeURIComponent(p.item.id)}`, f));
 
   const edit = (key: "title" | "part" | "by" | "year" | "link" | "comment", value: string) => value !== (p.item[key] ?? "") && p.op({ type: "edit", id: p.item.id, fields: { [key]: value } });
+  /** Trims on leaving the field. */
+  const settle = (key: Parameters<typeof edit>[0], el: HTMLInputElement | HTMLTextAreaElement) => {
+    el.value = el.value.trim();
+    edit(key, el.value);
+  };
   const Field = (f: { key: "title" | "part" | "by" | "year" | "link"; label: string }) => (
     <label>
       {f.label}
-      <input value={p.item[f.key] ?? ""} onChange={(e) => edit(f.key, e.currentTarget.value.trim())} />
+      <input ref={(el) => follow(el, () => p.item[f.key] ?? "")} onChange={(e) => settle(f.key, e.currentTarget)} />
     </label>
   );
   const suggested = () => {
@@ -126,7 +142,7 @@ export function Details(p: { item: Item; others: Item[]; client: Client; op: (o:
           </div>
           <label>
             Your comment (shown on the page)
-            <textarea rows="2" value={p.item.comment} onChange={(e) => edit("comment", e.currentTarget.value.trim())} />
+            <textarea rows="2" ref={(el) => follow(el, () => p.item.comment)} onChange={(e) => settle("comment", e.currentTarget)} />
           </label>
 
           <h3>Another match or cover</h3>

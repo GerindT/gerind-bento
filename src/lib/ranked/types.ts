@@ -40,6 +40,8 @@ export type Item = {
   cover?: Cover;
   match: Match;
   missing?: true;
+  /** Details he typed himself; an automatic lookup leaves these alone. */
+  edited?: string[];
   suggestion?: Suggestion;
   /** What the note said last time, so a suggestion he ignored is not made again. */
   noted?: { label?: Label; seriesStatus?: SeriesStatus; comment?: string };

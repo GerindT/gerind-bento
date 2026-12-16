@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyOp, applyUndo, dropped, OpError, ranked, undoFor, unranked, type Op } from "../../src/lib/ranked/draft.ts";
+import { applyOp, applyUndo, dropped, OpError, ranked, undoFor, unranked, type Op, joinable } from "../../src/lib/ranked/draft.ts";
 import { ids, item, tierOf, withItems } from "./helpers.ts";
 
 test("top 10 reads S left to right, then A", () => {
@@ -123,4 +123,9 @@ test("a cover alone does not name an unnamed item", () => {
   const d = withItems(item("a", { match: "needs-name" }));
   assert.equal(applyOp(d, { type: "proposal", id: "a", fields: { link: "x" }, checked: true }).items.a.match, "needs-name");
   assert.equal(applyOp(d, { type: "proposal", id: "a", fields: { title: "Found" }, checked: true }).items.a.match, "checked");
+});
+
+test("a missing item can be joined to an unranked or dropped line, not a ranked one", () => {
+  const d = withItems(item("old", { missing: true }), item("new"), item("bad", { label: "dropped" }), item("top"), item("gone", { missing: true }), item("book", { category: "books" }));
+  assert.deepEqual(joinable(applyOp(d, { type: "place", id: "top", tier: "S" }), "old").map((i) => i.id), ["new", "bad"]);
 });
