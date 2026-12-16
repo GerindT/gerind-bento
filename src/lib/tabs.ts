@@ -1,5 +1,5 @@
 /** Pause-menu tabs, shared by Projects and 2026 Ranked. Without JS every group stays on the page, one under another. */
-export function initTabs() {
+export function initTabs(address: (id: string) => string = (id) => `#${id}`) {
   const tablist = document.getElementById("tabs");
   const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('[role="tab"]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-panel]"));
@@ -56,7 +56,7 @@ export function initTabs() {
     if (changed) (window as any).sfx?.tick();
     showTab(tabs[current]);
     if (how === "init") return;
-    if (how !== "hash") history.replaceState(null, "", `#${panel.id}`);
+    if (how !== "hash") history.replaceState(null, "", address(panel.id));
     if (!changed) return;
     scrollToPanel(panel);
     // Arrow keys keep focus in the tablist; Q/E and clicks land on the new group's heading.
@@ -70,7 +70,8 @@ export function initTabs() {
     // ?p=slug: open on the tab that holds that card
     const slug = new URLSearchParams(location.search).get("p");
     const j = slug ? panels.findIndex((p) => p.querySelector(`[data-cc-open="${CSS.escape(slug)}"]`)) : -1;
-    return j < 0 ? 0 : j;
+    // otherwise the tab the page came with, or the one already open
+    return j < 0 ? Math.max(tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"), 0) : j;
   };
   current = fromHash();
   select(current, "init");

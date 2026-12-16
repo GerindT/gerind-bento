@@ -1,8 +1,9 @@
 import type { CardItem } from "../cards";
 import type { PublishedItem } from "./publish-view.ts";
-import type { CategoryId, Kind, Label } from "./types.ts";
+import { CATEGORIES, type CategoryId, type Kind, type Label } from "./types.ts";
 
 export const RANKED_URL = "/media/2026";
+export const categoryUrl = (id: CategoryId) => `${RANKED_URL}/${CATEGORIES.find((c) => c.id === id)!.slug}`;
 export const LABELS: Record<Label, string> = { dropped: "Dropped", playing: "Still playing", replayed: "Replayed" };
 const KINDS: Record<Kind, string> = { game: "Game", film: "Film", show: "Show", book: "Book", manga: "Manga" };
 const SITES: Record<string, string> = {
@@ -43,6 +44,7 @@ export function rankedCard(it: PublishedItem, c: { id: CategoryId; title: string
     ],
     lines: it.comment ? [it.comment] : [],
     stacks: [],
+    share: `${RANKED_URL}?p=${it.id}`,
     links: web ? [{ href: web.href, label: `Open on ${SITES[web.host] ?? web.host}`, primary: true, icon: "ri:arrow-right-up-line", srLabel: `${title} (opens in new tab)` }] : [],
   };
 }

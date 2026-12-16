@@ -22,8 +22,13 @@ export type PublishedItem = {
 export type Published = {
   year: 2026;
   usesTmdb: boolean;
-  categories: { id: CategoryId; title: string; items: PublishedItem[]; dropped: PublishedItem[] }[];
+  /** Picture for links to the whole page. */
+  share?: string;
+  categories: { id: CategoryId; title: string; items: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
 };
+
+/** What the share pictures of one category show, best first. `cover` is the private file. */
+export type PicturePlan = { id: CategoryId; title: string; slug: string; items: { title: string; cover?: string }[] };
 
 export type LeftOut = {
   id: string;
@@ -67,7 +72,7 @@ const pick = (it: Item, id: string): PublishedItem => ({
 });
 
 /** What the public page shows, what stays behind, and which cover file becomes which public one. */
-export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; files: Map<string, { from: string; title: string }> } {
+export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; files: Map<string, { from: string; title: string }>; pictures: PicturePlan[] } {
   const leftOut: LeftOut[] = [];
   const files = new Map<string, { from: string; title: string }>();
   const address = addresses(d);
@@ -107,5 +112,14 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
     return { id: c.id, title: c.title, items, dropped: out };
   }).filter((c) => c.items.length || c.dropped.length);
 
-  return { view: { year: d.year, usesTmdb, categories }, leftOut, files };
+  const pictures = categories
+    .filter((c) => c.items.length)
+    .map((c) => ({
+      id: c.id,
+      title: c.title,
+      slug: CATEGORIES.find((k) => k.id === c.id)!.slug,
+      items: c.items.slice(0, TOP).map((it) => ({ title: it.part ? `${it.title} · ${it.part}` : it.title, ...(it.cover && { cover: files.get(it.cover.large)!.from }) })),
+    }));
+
+  return { view: { year: d.year, usesTmdb, categories }, leftOut, files, pictures };
 }

@@ -8,7 +8,9 @@ import { publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item, Kind } from "../../src/lib/ranked/types.ts";
 import { CoverRejected, fetchImage, MAX_BYTES, saveCover } from "./covers.ts";
 import { ImportRefused, mergeNote, type ImportReport } from "./merge.ts";
-import { publish } from "./publish.ts";
+import { PicturesMissing, publish } from "./publish.ts";
+import sharp from "sharp";
+import { SIZES, type Shape } from "./board/pictures.ts";
 import { bestMatch, findCandidates, type Candidate, type Query } from "./sources.ts";
 import { DraftDamaged, openStore, StaleRevision } from "./store.ts";
 
@@ -58,6 +60,8 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
   const store = openStore(dir);
   const prepared = new Map<string, Prepared>();
   let lastUndo: Undo | null = null;
+  /** Share pictures the board drew, for one revision only. */
+  let drawn = { revision: -1, files: new Map<string, Buffer>() };
 
   const itemOf = async (id: unknown): Promise<Item> => {
     const d = await store.load();
@@ -201,15 +205,32 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
     },
 
     "GET publish": async () => {
-      const { view, leftOut } = publishView(await store.load());
-      return { shown: view.categories.reduce((n, c) => n + c.items.length + c.dropped.length, 0), leftOut };
+      const draft = await store.load();
+      const { view, leftOut, pictures } = publishView(draft);
+      return { revision: draft.revision, pictures, shown: view.categories.reduce((n, c) => n + c.items.length + c.dropped.length, 0), leftOut };
+    },
+
+    "POST picture": async (req, url) => {
+      const name = url.searchParams.get("name") ?? "";
+      const revision = Number(url.searchParams.get("revision"));
+      const d = await store.load();
+      if (d.revision !== revision) throw new StaleRevision(d);
+      if (!/^(games|screen|books|manga)-(story|wide)$|^all-wide$/.test(name)) throw new BadRequest("There is no such picture");
+      const size = SIZES[name.split("-")[1] as Shape];
+      const body = await readBody(req, MAX_BYTES);
+      const meta = await sharp(body).metadata().catch(() => null);
+      if (meta?.width !== size.w || meta.height !== size.h) throw new BadRequest("That picture has the wrong size");
+      const jpeg = await sharp(body).jpeg({ quality: 84, mozjpeg: true }).toBuffer();
+      if (drawn.revision !== revision) drawn = { revision, files: new Map() };
+      drawn.files.set(name, jpeg);
+      return { kept: true };
     },
 
     "POST publish": async (req) => {
       const { revision } = await readJson(req);
       const d: Draft = await store.load();
       if (d.revision !== revision) throw new StaleRevision(d);
-      await publish(o.root, d);
+      await publish(o.root, d, drawn.revision === revision ? drawn.files : new Map());
       return { published: true };
     },
   };
@@ -243,7 +264,7 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
     if (!req.url?.startsWith(BASE)) return next();
     handle(req, res).catch((e) => {
       if (e instanceof StaleRevision) return answer(res, 409, { error: e.message, draft: e.current });
-      if (e instanceof BadRequest || e instanceof OpError || e instanceof ImportRefused || e instanceof CoverRejected) return answer(res, 400, { error: e.message });
+      if (e instanceof BadRequest || e instanceof OpError || e instanceof ImportRefused || e instanceof PicturesMissing || e instanceof CoverRejected) return answer(res, 400, { error: e.message });
       if (!(e instanceof DraftDamaged)) console.error("[ranked]", e);
       answer(res, 500, { error: e instanceof Error ? e.message : "Something went wrong" });
     });

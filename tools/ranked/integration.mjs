@@ -19,7 +19,10 @@ export default function ranked() {
         dev = command === "dev";
         const page = "src/views/media-2026.astro";
         const board = "tools/ranked/board/page.astro";
-        if (has(page) && (dev || has("src/data/ranked-2026.json"))) injectRoute({ pattern: "/media/2026", entrypoint: page });
+        if (has(page) && (dev || has("src/data/ranked-2026.json"))) {
+          injectRoute({ pattern: "/media/2026", entrypoint: page });
+          injectRoute({ pattern: "/media/2026/[category]", entrypoint: "src/views/media-2026-category.astro" });
+        }
         if (!dev) return;
         if (has(board)) injectRoute({ pattern: "/ranked-board", entrypoint: board });
         updateConfig({ vite: { server: { watch: { ignored: ["**/.ranked/**"] } } } });

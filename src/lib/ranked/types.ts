@@ -1,10 +1,11 @@
 /** Shared by the local ranking board, its API and the public page. Type-only apart from the two lists. */
 export type CategoryId = "games" | "screen" | "books" | "manga";
-export const CATEGORIES: { id: CategoryId; title: string }[] = [
-  { id: "games", title: "Games" },
-  { id: "screen", title: "Movies & Shows" },
-  { id: "books", title: "Books" },
-  { id: "manga", title: "Manga" },
+/** `slug` is the category's own address, /media/2026/movies. */
+export const CATEGORIES: { id: CategoryId; title: string; slug: string }[] = [
+  { id: "games", title: "Games", slug: "games" },
+  { id: "screen", title: "Movies & Shows", slug: "movies" },
+  { id: "books", title: "Books", slug: "books" },
+  { id: "manga", title: "Manga", slug: "manga" },
 ];
 
 export type Tier = "S" | "A" | "B" | "C" | "D";

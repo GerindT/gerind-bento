@@ -95,6 +95,17 @@ const Title = as;
         </a>
       )}
     </div>
+    {it.share && (
+      <div class="share" data-share role="group" aria-label={`Share ${it.title}`}>
+        <button type="button" class="textlink share__link" data-share-link={it.share} data-title={it.title}>
+          <Icon name="ri:share-forward-line" aria-hidden="true" /> Share
+        </button>
+        <button type="button" class="textlink" data-copy={it.share}>
+          <Icon name="ri:link" aria-hidden="true" /> Copy link
+        </button>
+        <span class="share__say" role="status"></span>
+      </div>
+    )}
     {it.credit && <p class="cc__credit">{it.credit}</p>}
   </div>
 </article>

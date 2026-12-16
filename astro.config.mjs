@@ -15,7 +15,7 @@ import ranked from "./tools/ranked/integration.mjs";
 export default defineConfig({
   site: "https://gerind.dev",
   integrations: [
-    sitemap({ filter: (page) => hasPhotos || !page.includes("/photos") }),
+    sitemap({ filter: (page) => (hasPhotos || !page.includes("/photos")) && !page.includes("/media/2026/") }),
     robotsTxt({
       sitemap: ["https://gerind.dev/sitemap-index.xml"],
     }),

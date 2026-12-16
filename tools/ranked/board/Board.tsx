@@ -1,10 +1,11 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 import { dropped, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
-import type { LeftOut } from "../../../src/lib/ranked/publish-view.ts";
+import type { LeftOut, PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
 import { CATEGORIES, TIERS, type CategoryId, type Draft, type Tier } from "../../../src/lib/ranked/types.ts";
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
+import { makePictures, type Picture } from "./pictures.ts";
 
 type Filter = "all" | "unchecked" | "needs-name" | "missing";
 const FILTERS: { id: Filter; label: string }[] = [
@@ -28,7 +29,9 @@ export function Board() {
   const [drag, setDrag] = createSignal<string | null>(null);
   const [mark, setMark] = createSignal<{ tier: Tier | null; index: number } | null>(null);
   const [report, setReport] = createSignal<ImportReport | null>(null);
-  const [leaving, setLeaving] = createSignal<{ shown: number; leftOut: LeftOut[] } | null>(null);
+  const [leaving, setLeaving] = createSignal<{ shown: number; leftOut: LeftOut[]; revision: number; pictures: PicturePlan[] } | null>(null);
+  const [pictures, setPictures] = createSignal<(Picture & { url: string })[]>();
+  const [publishing, setPublishing] = createSignal(false);
   const [hunt, setHunt] = createSignal<{ done: number; total: number; failed: string[]; running: boolean } | null>(null);
 
   const client = createClient({ fetch: (...a) => fetch(...a), onDraft: setDraft, onState: setSave });
@@ -188,15 +191,28 @@ export function Board() {
 
   const askPublish = () =>
     client.idle().then(async () => {
-      setLeaving(await client.ask<{ shown: number; leftOut: LeftOut[] }>("publish"));
-    }).catch(say);
+      pictures()?.forEach((p) => URL.revokeObjectURL(p.url));
+      setPictures(undefined);
+      const plan = await client.ask<NonNullable<ReturnType<typeof leaving>>>("publish");
+      setLeaving(plan);
+      const made = await makePictures(plan.pictures);
+      setPictures(made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })));
+    }).catch((e) => {
+      setLeaving(null);
+      say(e);
+    });
   const doPublish = async () => {
+    setPublishing(true);
     try {
+      for (const p of pictures() ?? []) await client.ask(`picture?name=${p.name}&revision=${leaving()!.revision}`, p.blob);
       await client.save("publish");
       setLeaving(null);
       setNotice("Published into the project. It is not online until you commit and deploy.");
     } catch (e) {
+      setLeaving(null);
       say(e);
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -377,8 +393,14 @@ export function Board() {
             <summary>What stays behind</summary>
             <ul><For each={leaving()?.leftOut}>{(l) => <li>{l.title}: {l.reason}</li>}</For></ul>
           </details>
+          <Show when={leaving()?.pictures.length}>
+            <h3>Pictures for sharing</h3>
+            <Show when={pictures()} fallback={<p role="status">Drawing the pictures…</p>}>
+              <div class="pics"><For each={pictures()}>{(p) => <a href={p.url} target="_blank"><img src={p.url} alt="" />{p.title}</a>}</For></div>
+            </Show>
+          </Show>
           <p>This writes the files into the project. It does not put them online.</p>
-          <button type="button" class="modal__go" disabled={!leaving()?.shown} onClick={doPublish}>Publish {leaving()?.shown} items</button>
+          <button type="button" class="modal__go" disabled={!leaving()?.shown || !pictures() || publishing()} onClick={doPublish}>Publish {leaving()?.shown} items</button>
         </Modal>
       </div>
     </Show>

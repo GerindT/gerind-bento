@@ -4014,3 +4014,34 @@ html.sheet-open {
     transform: none;
   }
 }
+
+/* share and copy link, in a ranked tab's header and on a card */
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+.group__head .share {
+  margin-left: auto;
+}
+.share button {
+  cursor: pointer;
+}
+.share__say:empty {
+  display: none;
+}
+.share__say {
+  overflow-wrap: anywhere;
+}
+html:not(.js) .share,
+html:not(.can-share) .share__link,
+html:not(.can-share-files) .share__send,
+html.can-share-files .share__save {
+  display: none;
+}
+@media (max-width: 40rem) {
+  .group__head .share {
+    margin-left: 0;
+  }
+}

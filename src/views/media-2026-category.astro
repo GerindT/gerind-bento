@@ -1,0 +1,14 @@
+---
+// /media/2026/games and so on: the same page opened on one tab, so a shared link gets that category's picture.
+import { loadRanked } from "../lib/ranked/load";
+import { CATEGORIES, type CategoryId } from "../lib/ranked/types";
+import Ranked2026 from "./Ranked2026.astro";
+
+export function getStaticPaths() {
+  // dev keeps this list while the draft changes, so it gets all of them
+  const shown = import.meta.env.DEV ? CATEGORIES : (loadRanked()?.view.categories ?? []);
+  return CATEGORIES.filter((c) => shown.some((s) => s.id === c.id)).map((c) => ({ params: { category: c.slug }, props: { id: c.id } }));
+}
+---
+
+<Ranked2026 category={Astro.props.id as CategoryId} />

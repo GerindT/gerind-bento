@@ -197,6 +197,12 @@ test("publishing shows what is left out, then writes the public files", async ()
   const look = (await s.get("publish")).body;
   assert.deepEqual([look.shown, look.leftOut.map((l: any) => l.id)], [1, ["books-two", "books-three"]]);
   assert.equal((await s.post("publish", { revision: 1 })).status, 409);
+  assert.deepEqual(look.pictures[0].items, [{ title: "Picked", cover: look.pictures[0].items[0].cover }]);
+  assert.equal((await s.get(`covers/${look.pictures[0].items[0].cover}`)).status, 200);
+  const early = await s.post("publish", { revision: 3 });
+  assert.deepEqual([early.status, /picture/i.test(early.body.error)], [400, true]);
+  for (const [name, w, h] of [["books-story", 1080, 1920], ["books-wide", 1200, 630], ["all-wide", 1200, 630]] as const)
+    assert.equal((await s.post(`picture?name=${name}&revision=3`, await drawn(w, h))).status, 200, name);
   assert.equal((await s.post("publish", { revision: 3 })).status, 200);
   assert.equal(JSON.parse(await readFile(join(s.root, "src/data/ranked-2026.json"), "utf8")).categories[0].items[0].title, "Picked");
 });
@@ -247,4 +253,24 @@ test("a match picked by hand replaces typed details", async () => {
   await s.post("op", { revision: 1, op: { type: "edit", id: "books-one", fields: { by: "My author" } } });
   const { ticket } = (await s.post("cover", { id: "books-one", candidate })).body;
   assert.equal((await s.post("use", { revision: 2, ticket })).body.draft.items["books-one"].by, "Me");
+});
+
+const drawn = (width: number, height: number) => sharp({ create: { width, height, channels: 3, background: "#e4112a" } }).png().toBuffer();
+
+test("a picture of the wrong size, name or kind is refused", async () => {
+  const s = await imported();
+  assert.equal((await s.post("picture?name=books-story&revision=1", await drawn(1200, 630))).status, 400);
+  assert.equal((await s.post("picture?name=..%2Fx&revision=1", await drawn(1200, 630))).status, 400);
+  assert.equal((await s.post("picture?name=books-wide&revision=1", Buffer.from("<html>"))).status, 400);
+});
+
+test("pictures drawn before a later change are not published", async () => {
+  const s = await imported();
+  const { ticket } = (await s.post("cover", { id: "books-one", candidate })).body;
+  await s.post("use", { revision: 1, ticket });
+  await s.post("op", { revision: 2, op: place("S") });
+  for (const [name, w, h] of [["books-story", 1080, 1920], ["books-wide", 1200, 630], ["all-wide", 1200, 630]] as const) await s.post(`picture?name=${name}&revision=3`, await drawn(w, h));
+  await s.post("op", { revision: 3, op: place("A") });
+  const r = await s.post("publish", { revision: 4 });
+  assert.deepEqual([r.status, /picture/i.test(r.body.error)], [400, true]);
 });

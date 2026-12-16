@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { applyOp } from "../../src/lib/ranked/draft.ts";
 import { publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item } from "../../src/lib/ranked/types.ts";
-import { publish } from "../../tools/ranked/publish.ts";
+import { picturesNeeded, publish as write } from "../../tools/ranked/publish.ts";
 import { item, tierOf, withItems } from "./helpers.ts";
 
 const ok = (id: string, over: Partial<Item> = {}) => item(id, { match: "checked", ...over });
@@ -46,13 +46,16 @@ test("the TMDB notice is needed only when a shown item came from there", () => {
   assert.equal(publishView(tierOf("S", item("a", { source: "tmdb" }), ok("b"))).view.usesTmdb, false);
 });
 
+const publish = (at: string, d: Draft, body = "jpeg") => write(at, d, new Map(picturesNeeded(d).map((k) => [k, Buffer.from(`${k} ${body}`)])));
+
 const root = async (covers: string[]) => {
   const at = await mkdtemp(join(tmpdir(), "ranked-publish-"));
   await mkdir(join(at, ".ranked/2026/covers"), { recursive: true });
   for (const c of covers) await writeFile(join(at, ".ranked/2026/covers", c), c);
   return at;
 };
-const out = (at: string) => readdir(join(at, "public/illustrations/ranked/2026")).then((l) => l.sort());
+const all = (at: string) => readdir(join(at, "public/illustrations/ranked/2026")).then((l) => l.sort());
+const out = (at: string) => all(at).then((l) => l.filter((f) => !f.startsWith("share-")));
 const json = (at: string) => readFile(join(at, "src/data/ranked-2026.json"), "utf8");
 
 test("nothing private is published", async () => {
@@ -95,4 +98,40 @@ test("two published items never share an address, whatever their order", () => {
   const [a, b] = [ok("a", { title: "Prey", year: "2006" }), ok("b", { title: "Prey", year: "2017" })];
   assert.deepEqual(at(tierOf("S", a, b)), { 2006: "games-prey", 2017: "games-prey-2" });
   assert.deepEqual(at(tierOf("S", b, a)), { 2006: "games-prey", 2017: "games-prey-2" });
+});
+
+test("pictures list the confirmed top 10 only, best first", () => {
+  const d = tierOf("S", item("hidden", { title: "Secret" }), ok("a", { title: "Aa", part: "DLC", cover: cover("a") }), ...Array.from({ length: 11 }, (_, i) => ok(`g${i}`)));
+  const [p] = publishView(d).pictures;
+  assert.deepEqual([p.id, p.title, p.items.length], ["games", "Games", 10]);
+  assert.deepEqual(p.items[0], { title: "Aa · DLC", cover: "a-600.webp" });
+  assert.ok(!JSON.stringify(p).includes("Secret"));
+});
+
+test("a category with only dropped games has no picture", () => {
+  assert.deepEqual(picturesNeeded(withItems(ok("a", { label: "dropped" }))), []);
+});
+
+test("pictures are published under names that change with their content, and old ones go", async () => {
+  const at = await root([]);
+  const d = tierOf("S", ok("a"));
+  await publish(at, d);
+  const first = JSON.parse(await json(at));
+  assert.match(first.categories[0].share.story, /^share-games-story-[0-9a-f]{8}\.jpg$/);
+  assert.match(first.share, /^share-all-wide-[0-9a-f]{8}\.jpg$/);
+  assert.deepEqual(await all(at), [first.share, first.categories[0].share.story, first.categories[0].share.wide].sort());
+  await publish(at, d, "other");
+  const second = JSON.parse(await json(at));
+  assert.notEqual(second.share, first.share);
+  assert.equal((await all(at)).length, 3);
+});
+
+test("a missing picture stops publishing before anything changes", async () => {
+  const at = await root([]);
+  await assert.rejects(write(at, tierOf("S", ok("a")), new Map([["games-story", Buffer.from("x")]])), /picture/i);
+  assert.deepEqual((await readdir(at)).sort(), [".ranked"]);
+});
+
+test("movies and shows get a readable address", () => {
+  assert.equal(publishView({ ...tierOf("S", ok("a", { category: "screen" })) }).pictures[0].slug, "movies");
 });

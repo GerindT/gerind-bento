@@ -34,6 +34,8 @@ export type CardItem = {
   credit?: string;
   stacks: TechStack[];
   links: { href: string; label: string; primary?: boolean; icon: string; srLabel: string }[];
+  /** Share and Copy link buttons for this address. The page must run initShare(). */
+  share?: string;
   /** Shown when nothing can be linked. */
   privateNote?: string;
 };

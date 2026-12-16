@@ -79,3 +79,6 @@ astro-dev-toolbar { display: none; }
   .board__main, .details { grid-template-columns: minmax(0, 1fr); }
   .board__main { grid-template-rows: 1fr 1fr; }
 }
+.pics { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-end; margin-bottom: 1rem; }
+.pics a { display: grid; gap: 0.3rem; color: var(--muted); font-size: 0.85rem; }
+.pics img { height: 15rem; width: auto; display: block; }
