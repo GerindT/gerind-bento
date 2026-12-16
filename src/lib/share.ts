@@ -7,6 +7,8 @@ export type Device = {
 };
 
 const nameOf = (e: unknown) => (e as { name?: string })?.name;
+/** The menu was closed, or is already open from the tap before. */
+const harmless = (e: unknown) => ["AbortError", "InvalidStateError"].includes(nameOf(e) ?? "");
 
 /** Each returns what to tell the visitor; empty means nothing. */
 export async function sharePicture(d: Device, file: File): Promise<string> {
@@ -17,12 +19,12 @@ export async function sharePicture(d: Device, file: File): Promise<string> {
       await d.share(data);
       return "";
     } catch (e) {
-      if (nameOf(e) === "AbortError") return "";
+      if (harmless(e)) return "";
       if (nameOf(e) === "NotAllowedError") return "The picture is ready. Press Share again.";
     }
   }
   d.save(file);
-  return "Picture saved.";
+  return "Saving the picture.";
 }
 
 export async function shareLink(d: Device, url: string, title: string): Promise<string> {
@@ -30,7 +32,7 @@ export async function shareLink(d: Device, url: string, title: string): Promise<
     await d.share!({ url, title });
     return "";
   } catch (e) {
-    return nameOf(e) === "AbortError" ? "" : copyLink(d, url);
+    return harmless(e) ? "" : copyLink(d, url);
   }
 }
 
@@ -81,9 +83,10 @@ export function initShare() {
   };
   for (const t of ["pointerover", "pointerdown", "focusin"]) document.addEventListener(t, early);
 
+  const working = new Set<Element>();
   document.addEventListener("click", async (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>("[data-share-picture], [data-share-link], [data-copy]");
-    if (!b) return;
+    if (!b || working.has(b)) return;
     const say = (text: string) => {
       const out = b.closest("[data-share]")?.querySelector("[role=status]");
       if (out) out.textContent = text;
@@ -91,7 +94,18 @@ export function initShare() {
     say("");
     const { sharePicture: src, shareLink: link, copy, title = "" } = b.dataset;
     const url = new URL(link ?? copy ?? "", location.origin).href;
-    if (src) say(await picture(b.dataset).then((f) => sharePicture(device, f), () => "The picture did not load. Check your connection and try again."));
-    else say(await (link ? shareLink(device, url, title) : copyLink(device, url)));
+    working.add(b);
+    // only worth saying when it takes a moment
+    const slow = src ? setTimeout(() => say("Getting the picture…"), 300) : undefined;
+    try {
+      if (src) {
+        const file = await picture(b.dataset).catch(() => null);
+        clearTimeout(slow);
+        say("");
+        say(file ? await sharePicture(device, file) : "The picture did not load. Check your connection and try again.");
+      } else say(await (link ? shareLink(device, url, title) : copyLink(device, url)));
+    } finally {
+      working.delete(b);
+    }
   });
 }

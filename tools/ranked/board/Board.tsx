@@ -189,27 +189,42 @@ export function Board() {
     setHunt((h) => ({ ...h!, running: false }));
   };
 
-  const askPublish = () =>
-    client.idle().then(async () => {
+  /** Counts openings of the Publish dialog, so a drawing that finishes late cannot end up in a newer one. */
+  let opening = 0;
+  const closePublish = () => {
+    opening++;
+    setLeaving(null);
+  };
+  const askPublish = async () => {
+    if (hunt()?.running) return say("Covers are still being found. Wait for that or press Stop, then publish.");
+    const mine = ++opening;
+    try {
+      await client.idle();
+      const plan = await client.ask<NonNullable<ReturnType<typeof leaving>>>("publish");
+      if (mine !== opening) return;
       pictures()?.forEach((p) => URL.revokeObjectURL(p.url));
       setPictures(undefined);
-      const plan = await client.ask<NonNullable<ReturnType<typeof leaving>>>("publish");
       setLeaving(plan);
       const made = await makePictures(plan.pictures);
-      setPictures(made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })));
-    }).catch((e) => {
-      setLeaving(null);
+      if (mine === opening) setPictures(made.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) })));
+    } catch (e) {
+      if (mine !== opening) return;
+      closePublish();
       say(e);
-    });
+    }
+  };
   const doPublish = async () => {
+    // kept here: the dialog may be closed while this runs
+    const { revision } = leaving()!;
+    const list = pictures()!;
     setPublishing(true);
     try {
-      for (const p of pictures() ?? []) await client.ask(`picture?name=${p.name}&revision=${leaving()!.revision}`, p.blob);
+      for (const p of list) await client.ask(`picture?name=${p.name}&revision=${revision}`, p.blob);
       await client.save("publish");
-      setLeaving(null);
+      closePublish();
       setNotice("Published into the project. It is not online until you commit and deploy.");
     } catch (e) {
-      setLeaving(null);
+      closePublish();
       say(e);
     } finally {
       setPublishing(false);
@@ -384,7 +399,7 @@ export function Board() {
           </Show>
         </Modal>
 
-        <Modal open={Boolean(leaving())} title="Publish" onClose={() => setLeaving(null)}>
+        <Modal open={Boolean(leaving())} title="Publish" onClose={closePublish}>
           <p>{leaving()?.shown} items go on the page. {leaving()?.leftOut.length} stay behind.</p>
           <Show when={leaving()?.leftOut.some((l) => l.shiftsPlaces)}>
             <p class="modal__warn">Some of them are in a top 10, so everything below moves up a place: {leaving()!.leftOut.filter((l) => l.shiftsPlaces).map((l) => l.title).join(", ")}.</p>

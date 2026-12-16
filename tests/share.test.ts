@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { copyLink, sharePicture, type Device } from "../src/lib/share.ts";
+import { copyLink, shareLink, sharePicture, type Device } from "../src/lib/share.ts";
 
 const file = new File(["x"], "a.jpg", { type: "image/jpeg" });
 const named = (name: string) => Object.assign(new Error(name), { name });
@@ -25,7 +25,7 @@ test("the picture goes alone, so Instagram Stories stays in the menu", async () 
 test("without a share menu for pictures it is saved", async () => {
   for (const over of [{ canShare: () => false }, { canShare: undefined, share: undefined }]) {
     const { d, did } = device(over);
-    assert.match(await sharePicture(d, file), /saved/i);
+    assert.match(await sharePicture(d, file), /saving/i);
     assert.deepEqual(did, ["save a.jpg"]);
   }
 });
@@ -44,11 +44,18 @@ test("a tap that went stale while the picture loaded asks for another", async ()
 
 test("any other share failure saves the picture", async () => {
   const { d, did } = device({ share: async () => { throw named("DataError"); } });
-  assert.match(await sharePicture(d, file), /saved/i);
+  assert.match(await sharePicture(d, file), /saving/i);
   assert.deepEqual(did, ["save a.jpg"]);
 });
 
 test("a refused clipboard shows the link instead", async () => {
   assert.match(await copyLink(device().d, "https://x.test/a"), /copied/i);
   assert.match(await copyLink(device({ copy: async () => { throw named("NotAllowedError"); } }).d, "https://x.test/a"), /https:\/\/x\.test\/a/);
+});
+
+test("a second tap while the share menu is open does nothing", async () => {
+  const { d, did } = device({ share: async () => { throw named("InvalidStateError"); } });
+  assert.equal(await sharePicture(d, file), "");
+  assert.equal(await shareLink(d, "https://x.test/a", "A"), "");
+  assert.deepEqual(did, []);
 });

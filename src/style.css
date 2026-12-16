@@ -4028,9 +4028,6 @@ html.sheet-open {
 .share button {
   cursor: pointer;
 }
-.share__say:empty {
-  display: none;
-}
 .share__say {
   overflow-wrap: anywhere;
 }
