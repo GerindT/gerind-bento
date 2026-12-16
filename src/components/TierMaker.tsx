@@ -35,7 +35,7 @@ export default function TierMaker() {
     urls.set(id, URL.createObjectURL(blob));
   };
   const persist = (l: List, pictures?: [string, Blob][]) =>
-    store?.save(l, pictures).catch((e) => setNotice(e?.name === "QuotaExceededError" ? "This browser is out of space, so the last change was not saved. Save a copy to keep your list." : "The last change could not be saved in this browser. Save a copy to keep your list."));
+    store?.save(l, pictures).catch((e) => setNotice(e?.name === "QuotaExceededError" ? "This browser is out of space, so the last change was not saved. Save a backup to keep your list." : "The last change could not be saved in this browser. Save a backup to keep your list."));
 
   // typing in one field is one step to undo, not one for each letter
   let typing = "";
@@ -77,7 +77,7 @@ export default function TierMaker() {
       await load(true);
     } catch {
       store = undefined;
-      setNotice("This browser does not let the page save anything, perhaps because the window is private. Save a copy before you leave.");
+      setNotice("This browser does not let the page save anything, perhaps because the window is private. Save a backup before you leave.");
     }
     setReady(true);
 
@@ -233,18 +233,18 @@ export default function TierMaker() {
     for (const id of Object.keys(l.images)) data[id] = await toDataUrl(blobs.get(id)!);
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([writeCopy(l, data)], { type: "application/json" }));
-    a.download = `${slugify(l.name) || "my"}-tier-list.json`;
+    a.download = `${slugify(l.name) || "my"}-ranking-backup.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
   };
   const openCopy = async (f?: File) => {
     if (!f) return;
     const got = readCopy(await f.text());
-    if (!got) return setNotice("That file is not a tier list saved from this page.");
+    if (!got) return setNotice("That file is not a backup from this page.");
     const pictures = Object.entries(got.files).map(([id, u]): [string, Blob] => [id, fromDataUrl(u)]);
     for (const [id, blob] of pictures) keep(id, blob);
     commit(got.list, "", pictures);
-    setNotice("Opened your copy. Undo brings back what was here before.");
+    setNotice("Your backup is back, so you can go on ranking. Undo returns to what was here before.");
   };
   const startOver = () => {
     if (confirm("Remove every picture and category from this list?")) commit(fresh());
@@ -383,13 +383,14 @@ export default function TierMaker() {
         <button type="button" class="btn btn--paper" disabled={!now().tiers.flat().length} onClick={pictures}>Pictures of this category</button>
         <div class="maker__small">
           <button type="button" class="textlink" disabled={!past().length} onClick={undo}>Undo</button>
-          <button type="button" class="textlink" disabled={empty()} onClick={saveCopy}>Save a copy</button>
-          <button type="button" class="textlink" disabled={!ready()} onClick={() => copyChooser.click()}>Open a copy</button>
+          <button type="button" class="textlink" disabled={empty()} onClick={saveCopy}>Save a backup</button>
+          <button type="button" class="textlink" disabled={!ready()} onClick={() => copyChooser.click()}>Restore a backup</button>
           <Show when={list().categories.length > 1}>
             <button type="button" class="textlink" onClick={() => commit(removeCategory(list(), now().id))}>Remove this category</button>
           </Show>
           <button type="button" class="textlink" disabled={empty() && list().categories.length < 2} onClick={startOver}>Start over</button>
         </div>
+        <p class="maker__hint">A backup is one file with your pictures and tiers. Restore it here or on another device to go on where you left off.</p>
       </div>
 
       <Show when={picked() && categoryOf(list(), picked()!)?.id === now().id && list().images[picked()!]}>
