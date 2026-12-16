@@ -1,6 +1,7 @@
 import { groups, statusLabels, statusHelp, type Project, type TechStack } from "./projects";
 import { LINKS } from "./constants";
 import type { MediaItem } from "./media";
+import { slugify } from "./slug";
 
 /** One "calling card": the detail overlay for a project or a media item. */
 export type CardItem = {
@@ -37,13 +38,7 @@ export type CardItem = {
   privateNote?: string;
 };
 
-export const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+export { slugify };
 
 export const projectCard = (p: Project, set: string = p.group, setLabel?: string): CardItem => {
   const group = groups.find((g) => g.id === p.group);

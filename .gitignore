@@ -27,3 +27,7 @@ pnpm-debug.log*
 main.tex
 
 .wrangler
+
+# 2026 Ranked: private draft, covers and planning notes (this repo is public)
+.ranked/
+docs/superpowers/

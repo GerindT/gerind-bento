@@ -1,0 +1,54 @@
+/** Shared by the local ranking board, its API and the public page. Type-only apart from the two lists. */
+export type CategoryId = "games" | "screen" | "books" | "manga";
+export const CATEGORIES: { id: CategoryId; title: string }[] = [
+  { id: "games", title: "Games" },
+  { id: "screen", title: "Movies & Shows" },
+  { id: "books", title: "Books" },
+  { id: "manga", title: "Manga" },
+];
+
+export type Tier = "S" | "A" | "B" | "C" | "D";
+export const TIERS: Tier[] = ["S", "A", "B", "C", "D"];
+
+export type Label = "dropped" | "playing" | "replayed";
+export type Kind = "game" | "film" | "show" | "book" | "manga";
+export type SeriesStatus = "ongoing" | "finished";
+/** File names; `w` and `h` are the size of `large`. */
+export type Cover = { large: string; small: string; w: number; h: number };
+export type Match = "none" | "unchecked" | "checked" | "needs-name";
+/** What the note now says, waiting for a yes on the board. */
+export type Suggestion = { label?: Label | null; seriesStatus?: SeriesStatus; comment?: string };
+
+export type Item = {
+  id: string;
+  category: CategoryId;
+  /** The line as it stands in the note. */
+  raw: string;
+  /** How the line is recognised on the next import. */
+  key: string;
+  title: string;
+  part?: string;
+  by: string;
+  year: string;
+  link: string;
+  kind?: Kind;
+  label?: Label;
+  seriesStatus?: SeriesStatus;
+  comment: string;
+  hint?: string;
+  source?: string;
+  cover?: Cover;
+  match: Match;
+  missing?: true;
+  suggestion?: Suggestion;
+};
+
+export type Draft = {
+  version: 1;
+  year: 2026;
+  revision: number;
+  items: Record<string, Item>;
+  tiers: Record<CategoryId, Record<Tier, string[]>>;
+  /** Where a dropped game was ranked, in case the label is undone. */
+  remembered: Record<string, { tier: Tier; index: number }>;
+};
