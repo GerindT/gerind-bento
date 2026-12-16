@@ -30,11 +30,24 @@ export default function ranked() {
       },
       "astro:server:setup": async ({ server }) => {
         if (!dev) return;
-        const { createApi } = await import("./api.ts");
+        const [{ createApi }, { mayRead, homeAddress }] = await Promise.all([import("./api.ts"), import("./lan.ts")]);
+        const lan = Boolean(server.config.server.host); // started with --host
+        if (lan) {
+          const home = root.replace(/\/$/, "");
+          server.middlewares.use((req, res, next) => {
+            if (/^(::ffff:)?127\.|^::1$/.test(req.socket.remoteAddress ?? "") || mayRead(req.url ?? "/", home)) return next();
+            res.writeHead(403).end();
+          });
+          server.httpServer?.once("listening", async () => {
+            const { port } = server.httpServer.address();
+            console.log(`\n  On your other computer: http://${(await homeAddress()) ?? "this computer's address"}:${port}/ranked-board\n  Anyone on this Wi-Fi can open it. Press Ctrl+C here when you are done.\n`);
+          });
+        }
         const read = (p) => (has(p) ? parseEnv(readFileSync(join(root, p), "utf8")) : {});
         const env = { ...read(".env"), ...read(".env.local"), ...process.env };
         server.middlewares.use(
           createApi({
+            lan,
             root,
             tmdbToken: env.TMDB_TOKEN || undefined,
             notePath: env.RANKED_NOTE_PATH || join(homedir(), "Documents/Obsidian Vault/Media 2026.md"),

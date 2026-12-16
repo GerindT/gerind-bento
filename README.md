@@ -66,6 +66,8 @@ Run `pnpm dev` and open http://localhost:4321/ranked-board. The board only exist
 
 `/rank` is the same idea for visitors: they add their own pictures, sort them into tiers and save the images. It runs in the browser only (`src/components/TierMaker.tsx`, `src/lib/tiers/`); the list and pictures are kept in IndexedDB and nothing is uploaded.
 
+To rank from another computer in the same home network, run `pnpm dev:lan` and open the address it prints. Anyone on that Wi-Fi can then change the board, so only do this at home, and stop it afterwards.
+
 The draft, its daily backups and all covers live in `.ranked/`, which git ignores. Two optional settings go in `.env`: `TMDB_TOKEN` (TMDB's API Read Access Token, for film posters) and `RANKED_NOTE_PATH` (where the note is). `http://localhost:4321/media/2026` previews the page; its Share buttons appear once it is published. Each category also has its own address, such as `/media/2026/games`, so a shared link shows that category's picture.
 
 ## Project layout

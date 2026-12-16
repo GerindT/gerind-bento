@@ -8,6 +8,7 @@ import { everyItem, publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item, Kind } from "../../src/lib/ranked/types.ts";
 import { CoverRejected, fetchImage, MAX_BYTES, saveCover } from "./covers.ts";
 import { ImportRefused, mergeNote, type ImportReport } from "./merge.ts";
+import { isHome } from "./lan.ts";
 import { PicturesMissing, publish } from "./publish.ts";
 import sharp from "sharp";
 import { SIZES, type Shape } from "../../src/lib/ranked/pictures.ts";
@@ -54,7 +55,7 @@ const asCandidate = (c: any): Candidate => {
 };
 
 /** The board's local endpoints. Only ever mounted by the dev server. */
-export function createApi(o: { root: string; notePath: string; tmdbToken?: string; fetch?: typeof fetch }) {
+export function createApi(o: { /** Let computers of the home network in. */ lan?: boolean; root: string; notePath: string; tmdbToken?: string; fetch?: typeof fetch }) {
   const dir = join(o.root, ".ranked/2026");
   const covers = join(dir, "covers");
   const store = openStore(dir);
@@ -243,7 +244,7 @@ export function createApi(o: { root: string; notePath: string; tmdbToken?: strin
   const handle = async (req: IncomingMessage, res: ServerResponse) => {
     const { origin, host } = req.headers;
     // Another website open in the same browser must not be able to reach this.
-    if (!isLocal(host) || (origin !== undefined && origin !== `http://${host}`)) return answer(res, 403, { error: "Only this computer can use the board" });
+    if (!(isLocal(host) || (o.lan && isHome(host))) || (origin !== undefined && origin !== `http://${host}`)) return answer(res, 403, { error: "Only this computer can use the board" });
     const url = new URL(req.url!, "http://localhost");
     const path = url.pathname.slice(BASE.length);
 

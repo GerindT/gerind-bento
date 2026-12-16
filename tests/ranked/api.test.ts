@@ -21,11 +21,11 @@ const fakeWeb = (async (u: string) => {
   return Response.json({});
 }) as typeof fetch;
 
-const start = async (note: string | null = "#Books\nOne\nTwo\nThree", f = fakeWeb) => {
+const start = async (note: string | null = "#Books\nOne\nTwo\nThree", f = fakeWeb, lan = false) => {
   const root = await mkdtemp(join(tmpdir(), "ranked-api-"));
   const notePath = join(root, "note.md");
   if (note !== null) await writeFile(notePath, note);
-  const api = createApi({ root, notePath, fetch: f });
+  const api = createApi({ root, notePath, fetch: f, lan });
   const server = createServer((req, res) => api(req, res, () => res.writeHead(418).end()));
   servers.push(server);
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
@@ -282,4 +282,15 @@ test("a game can be moved to the ongoing row, and counts as shown once confirmed
   assert.equal((await s.post("op", { revision: 2, op: { type: "check", id: "games-one", checked: true } })).status, 200);
   const { body } = await s.get("publish");
   assert.deepEqual([body.shown, body.leftOut.map((l: any) => l.id)], [1, ["games-two"]]);
+});
+
+test("a computer on the home network gets in only when that was asked for", async () => {
+  const home = { host: "192.168.1.49:4321" };
+  const closed = await start();
+  assert.equal((await closed.get("draft", home)).status, 403);
+  const open = await start(undefined, undefined, true);
+  assert.equal((await open.get("draft", home)).status, 200);
+  assert.equal((await open.post("import", { revision: 0 }, { ...home, origin: "http://192.168.1.49:4321" })).status, 200);
+  assert.equal((await open.post("import", { revision: 1 }, { ...home, origin: "https://evil.test" })).status, 403);
+  assert.equal((await open.get("draft", { host: "evil.test" })).status, 403);
 });
