@@ -86,7 +86,7 @@ const data = JSON.stringify({ plans, wrap, base }).replace(/</g, "\\u003c");
       const { plans, wrap, base } = JSON.parse(document.getElementById("pictures-data")!.textContent!);
       if (b.dataset.pictures === "wrap") {
         const { drawWrap } = await import("../lib/ranked/wrap-pictures");
-        for await (const p of drawWrap(wrap, base)) {
+        for await (const p of drawWrap(wrap, plans, base)) {
           if (mine !== opening) return;
           show(p);
         }

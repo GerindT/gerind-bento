@@ -1,4 +1,5 @@
-import { art, canvas, dots, fitBlock, fitText, fontReady, heavy, INK, INK3, line, mosaic, open, PAPER, plate, RED, SHARP, SITE, type Box, type Ctx, type Picture } from "./pictures.ts";
+import { art, canvas, dots, fitBlock, fitText, fontReady, heavy, INK, INK3, line, mosaic, open, PAPER, plate, RED, SHARP, SITE, STORY_TIERS, tierLayout, tierRows, type Box, type Ctx, type Picture } from "./pictures.ts";
+import type { PicturePlan } from "./publish-view.ts";
 import type { Wrap } from "./wrap.ts";
 
 const W = 1080;
@@ -125,6 +126,13 @@ async function best(w: Wrap, base: string) {
   return done();
 }
 
+async function tiers(w: Wrap, p: PicturePlan, base: string) {
+  const { c, done, text } = card(w, "dark");
+  title(c, p.title, text);
+  await tierRows(c, tierLayout(p.tiers.map((t) => t.items.length), STORY_TIERS).tiers, p, base);
+  return done();
+}
+
 async function time(w: Wrap, base: string) {
   const { c, done, text } = card(w, "dark");
   const { oldest, fresh, dated } = w.time!;
@@ -203,7 +211,7 @@ async function tops(w: Wrap, base: string) {
 }
 
 /** The pictures of the wrap-up, one at a time so the first is there quickly. */
-export async function* drawWrap(w: Wrap, base: string): AsyncGenerator<Picture> {
+export async function* drawWrap(w: Wrap, plans: PicturePlan[], base: string): AsyncGenerator<Picture> {
   await fontReady();
   await document.fonts.load(body(40), "“clunky”");
   const list: [boolean, string, string, () => Promise<Blob>][] = [
@@ -211,11 +219,12 @@ export async function* drawWrap(w: Wrap, base: string): AsyncGenerator<Picture> 
     [w.counts.length > 0, "numbers", "The year in numbers", () => numbers(w)],
     [w.ones.length > 0, "number-ones", "My number ones", () => ones(w, base)],
     [w.best.items.length > 0, "s-tier", "S tier", () => best(w, base)],
+    ...plans.map((p): [boolean, string, string, () => Promise<Blob>] => [true, p.slug, `${p.title}, ranked`, () => tiers(w, p, base)]),
     [Boolean(w.time), "years", "Old and new", () => time(w, base)],
     [w.makers.length > 0, "makers", "Who I kept coming back to", () => makers(w, base)],
     [w.dropped.length > 0, "dropped", "What I gave up on", () => dropped(w, base)],
     [w.tops.length > 0, "top-fives", "My top fives", () => tops(w, base)],
   ];
   const shown = list.filter(([has]) => has);
-  for (const [i, [, name, title, draw]] of shown.entries()) yield { name: `${w.year}-wrap-up-${i + 1}-${name}.png`, title, blob: await draw() };
+  for (const [i, [, name, title, draw]] of shown.entries()) yield { name: `${w.year}-wrap-up-${String(i + 1).padStart(2, "0")}-${name}.png`, title, blob: await draw() };
 }

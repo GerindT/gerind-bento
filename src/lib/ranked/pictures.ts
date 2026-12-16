@@ -56,9 +56,12 @@ export function layout(shape: Shape, count: number) {
   };
 }
 
-/** A whole tier list as a post. Empty tiers are left out, and the covers are as large as fits. */
-export function tierLayout(counts: number[]) {
-  const all = { x: 60, y: 178, w: 960, h: 1072 };
+/** Where the tiers go in a post, and in a Story of the wrap-up. */
+const POST_TIERS: Box = { x: 60, y: 178, w: 960, h: 1072 };
+export const STORY_TIERS: Box = { x: 60, y: 510, w: 960, h: 970 };
+
+/** A whole tier list, as a post unless told otherwise. Empty tiers are left out, and the covers are as large as fits. */
+export function tierLayout(counts: number[], all = POST_TIERS) {
   const letter = 112;
   const gap = 8;
   const pad = 10;
@@ -288,18 +291,10 @@ async function drawCategory(s: Shape, p: PicturePlan, base: string, scale = 1) {
   return done();
 }
 
-/** Every ranked title of a category, in its tiers. */
-async function drawTiers(p: PicturePlan, base: string) {
-  const { c, done } = canvas("post", SHARP);
-  const l = tierLayout(p.tiers.map((t) => t.items.length));
+/** The letters and covers of a tier list. */
+export async function tierRows(c: Ctx, rows: ReturnType<typeof tierLayout>["tiers"], p: PicturePlan, base: string) {
   const images = await Promise.all(p.tiers.map((t) => open(t.items, base)));
-  // a dark plate, or the dots would run through the letters
-  const t = l.title;
-  c.font = heavy(t.h);
-  const end = t.x + Math.min(c.measureText(p.title.toUpperCase()).width, t.w) + 30;
-  shape(c, [[t.x - 20, t.y - 6], [end, t.y - 6], [end - 24, t.y + t.h + 6], [t.x - 20, t.y + t.h + 6]], INK);
-  header(c, l, p.title, `${SITE}/${p.slug}`, false);
-  l.tiers.forEach((t, i) => {
+  rows.forEach((t, i) => {
     const { tier, items } = p.tiers[i];
     const b = t.letter;
     c.fillStyle = "#131318";
@@ -310,6 +305,19 @@ async function drawTiers(p: PicturePlan, base: string) {
     line(c, tier, { x: b.x + 16, y: b.y + (b.h - h) / 2, w: b.w - 32, h }, tier === "A" ? INK : PAPER, { align: "center" });
     t.covers.forEach((box, k) => art(c, box, items[k], images[i][k], INK3));
   });
+}
+
+/** Every ranked title of a category, in its tiers. */
+async function drawTiers(p: PicturePlan, base: string) {
+  const { c, done } = canvas("post", SHARP);
+  const l = tierLayout(p.tiers.map((t) => t.items.length));
+  // a dark plate, or the dots would run through the letters
+  const t = l.title;
+  c.font = heavy(t.h);
+  const end = t.x + Math.min(c.measureText(p.title.toUpperCase()).width, t.w) + 30;
+  shape(c, [[t.x - 20, t.y - 6], [end, t.y - 6], [end - 24, t.y + t.h + 6], [t.x - 20, t.y + t.h + 6]], INK);
+  header(c, l, p.title, `${SITE}/${p.slug}`, false);
+  await tierRows(c, l.tiers, p, base);
   return done();
 }
 

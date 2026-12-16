@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fitBlock, fitText, layout, SIZES, tierLayout, type Box } from "../../src/lib/ranked/pictures.ts";
+import { fitBlock, fitText, layout, SIZES, STORY_TIERS, tierLayout, type Box } from "../../src/lib/ranked/pictures.ts";
 
 const inside = (b: Box, o: Box) => b.x >= o.x && b.y >= o.y && b.x + b.w <= o.x + o.w && b.y + b.h <= o.y + o.h;
 const apart = (a: Box, b: Box) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
@@ -63,3 +63,11 @@ test("covers in a tier list are as large as the space allows", () => {
   const w = (counts: number[]) => tierLayout(counts).tiers[0].covers[0].w;
   assert.ok(w([6, 4]) > w([6, 17, 15, 4]) && w([6, 17, 15, 4]) > w([17, 17, 17, 17, 17]));
 });
+
+for (const counts of [[1], [6, 18, 15, 4], [17, 17, 17, 17, 17], [40, 40, 40, 40, 40]])
+  test(`a tier list of ${counts.join(", ")} fits a Story, clear of Instagram's buttons`, () => {
+    const l = tierLayout(counts, STORY_TIERS);
+    const boxes = l.tiers.flatMap((t) => [t.letter, ...t.covers]);
+    assert.equal(boxes.length, counts.length + counts.reduce((a, b) => a + b));
+    for (const b of boxes) assert.ok(inside(b, STORY_TIERS) && b.y >= 250 && b.y + b.h <= 1500);
+  });
