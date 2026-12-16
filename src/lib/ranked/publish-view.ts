@@ -1,5 +1,5 @@
 import { slugify } from "../slug.ts";
-import { dropped, ranked, unranked } from "./draft.ts";
+import { dropped, ranked, replayed, unranked } from "./draft.ts";
 import { CATEGORIES, type CategoryId, type Cover, type Draft, type Item, type Kind, type Label, type SeriesStatus, type Tier } from "./types.ts";
 
 export type PublishedItem = {
@@ -24,7 +24,7 @@ export type Published = {
   usesTmdb: boolean;
   /** Picture for links to the whole page. */
   share?: string;
-  categories: { id: CategoryId; title: string; items: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
+  categories: { id: CategoryId; title: string; items: PublishedItem[]; replayed: PublishedItem[]; dropped: PublishedItem[]; share?: { story: string; wide: string } }[];
 };
 
 /** What the share pictures of one category show, best first. `cover` is the private file. */
@@ -104,13 +104,14 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
       items.push({ ...show(it), tier: r.tier, ...(place <= TOP && { place }) });
     }
     for (const it of unranked(d, c.id)) leave(it, "unranked");
-    const out: PublishedItem[] = [];
-    for (const it of dropped(d, c.id)) {
-      if (shown(it)) out.push(show(it));
-      else leave(it, "cover not checked");
-    }
-    return { id: c.id, title: c.title, items, dropped: out };
-  }).filter((c) => c.items.length || c.dropped.length);
+    const row = (list: Item[]) =>
+      list.flatMap((it) => {
+        if (shown(it)) return [show(it)];
+        leave(it, "cover not checked");
+        return [];
+      });
+    return { id: c.id, title: c.title, items, replayed: row(replayed(d, c.id)), dropped: row(dropped(d, c.id)) };
+  }).filter((c) => c.items.length || c.replayed.length || c.dropped.length);
 
   const pictures = categories
     .filter((c) => c.items.length)
@@ -122,4 +123,13 @@ export function publishView(d: Draft): { view: Published; leftOut: LeftOut[]; fi
     }));
 
   return { view: { year: d.year, usesTmdb, categories }, leftOut, files, pictures };
+}
+
+/** The same page before publishing: the covers are still under their private names. */
+export function previewView(d: Draft): { view: Published; leftOut: LeftOut[] } {
+  const { view, leftOut, files } = publishView(d);
+  for (const c of view.categories)
+    for (const it of [...c.items, ...c.replayed, ...c.dropped])
+      if (it.cover) it.cover = { ...it.cover, large: files.get(it.cover.large)!.from, small: files.get(it.cover.small)!.from };
+  return { view, leftOut };
 }

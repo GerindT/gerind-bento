@@ -5,6 +5,8 @@ export type Op =
   /** `index` is the position after the item is lifted out; omitted means the end. */
   | { type: "place"; id: string; tier: Tier | null; index?: number }
   | { type: "label"; id: string; label: Label | null }
+  /** Into the Replayed row: labelled, and out of its tier. */
+  | { type: "replay"; id: string }
   | { type: "edit"; id: string; fields: Partial<Pick<Item, (typeof EDITABLE)[number]>> }
   | { type: "check"; id: string; checked: boolean }
   | { type: "suggestion"; id: string; accept: boolean }
@@ -79,6 +81,13 @@ export function applyOp(current: Draft, op: Op): Draft {
     case "label":
       setLabel(d, need(d, op.id), op.label);
       break;
+    case "replay": {
+      const it = need(d, op.id);
+      if (it.category !== "games") throw new OpError("Only games can be replayed");
+      setLabel(d, it, "replayed");
+      lift(d, it);
+      break;
+    }
     case "edit": {
       const it = need(d, op.id);
       for (const k of EDITABLE) if (op.fields[k] !== undefined) {
@@ -175,9 +184,19 @@ export function ranked(d: Draft, c: CategoryId): { id: string; tier: Tier; place
 
 const inCategory = (d: Draft, c: CategoryId) => Object.values(d.items).filter((i) => i.category === c);
 
-export function unranked(d: Draft, c: CategoryId): Item[] {
+const unplaced = (d: Draft, c: CategoryId) => {
   const placed = new Set(ranked(d, c).map((r) => r.id));
-  return inCategory(d, c).filter((i) => i.label !== "dropped" && !placed.has(i.id));
+  return inCategory(d, c).filter((i) => !placed.has(i.id));
+};
+
+/** Still waiting for a tier. Dropped and replayed games have their own rows. */
+export function unranked(d: Draft, c: CategoryId): Item[] {
+  return unplaced(d, c).filter((i) => i.label !== "dropped" && i.label !== "replayed");
+}
+
+/** Replayed games without a tier. One that was given a tier stays there and keeps its label. */
+export function replayed(d: Draft, c: CategoryId): Item[] {
+  return unplaced(d, c).filter((i) => i.label === "replayed");
 }
 
 export function dropped(d: Draft, c: CategoryId): Item[] {
@@ -187,5 +206,5 @@ export function dropped(d: Draft, c: CategoryId): Item[] {
 /** Lines a missing item can continue as. Ranked ones are left out: joining would throw their place away. */
 export const joinable = (d: Draft, id: string): Item[] => {
   const { category } = need(d, id);
-  return [...unranked(d, category), ...dropped(d, category)].filter((i) => i.id !== id && !i.missing);
+  return [...unranked(d, category), ...replayed(d, category), ...dropped(d, category)].filter((i) => i.id !== id && !i.missing);
 };

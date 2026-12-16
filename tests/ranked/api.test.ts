@@ -274,3 +274,12 @@ test("pictures drawn before a later change are not published", async () => {
   const r = await s.post("publish", { revision: 4 });
   assert.deepEqual([r.status, /picture/i.test(r.body.error)], [400, true]);
 });
+
+test("a game can be moved to the replayed row, and counts as shown once confirmed", async () => {
+  const s = await start("#Games\nOne\nTwo");
+  await s.post("import", { revision: 0 });
+  assert.equal((await s.post("op", { revision: 1, op: { type: "replay", id: "games-one" } })).status, 200);
+  assert.equal((await s.post("op", { revision: 2, op: { type: "check", id: "games-one", checked: true } })).status, 200);
+  const { body } = await s.get("publish");
+  assert.deepEqual([body.shown, body.leftOut.map((l: any) => l.id)], [1, ["games-two"]]);
+});

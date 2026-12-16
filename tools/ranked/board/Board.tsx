@@ -1,5 +1,5 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { dropped, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
+import { dropped, joinable, ranked, replayed, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
 import type { LeftOut, PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
 import { CATEGORIES, TIERS, type CategoryId, type Draft, type Tier } from "../../../src/lib/ranked/types.ts";
 import type { ImportReport } from "../merge.ts";
@@ -17,6 +17,9 @@ const FILTERS: { id: Filter; label: string }[] = [
 const LABELS = { dropped: "Dropped", playing: "Still playing", replayed: "Replayed" } as const;
 const tierKey = (k: string) => TIERS.find((t) => t === k.toUpperCase());
 
+/** Where a cover can be dropped; null is the pile. */
+type Spot = Tier | "replayed" | null;
+
 export function Board() {
   const [draft, setDraft] = createSignal<Draft>();
   const [setup, setSetup] = createSignal<Setup>();
@@ -27,7 +30,7 @@ export function Board() {
   const [search, setSearch] = createSignal("");
   const [open, setOpen] = createSignal<string | null>(null);
   const [drag, setDrag] = createSignal<string | null>(null);
-  const [mark, setMark] = createSignal<{ tier: Tier | null; index: number } | null>(null);
+  const [mark, setMark] = createSignal<{ tier: Spot; index: number } | null>(null);
   const [report, setReport] = createSignal<ImportReport | null>(null);
   const [leaving, setLeaving] = createSignal<{ shown: number; leftOut: LeftOut[]; revision: number; pictures: PicturePlan[] } | null>(null);
   const [pictures, setPictures] = createSignal<(Picture & { url: string })[]>();
@@ -78,6 +81,7 @@ export function Board() {
       .map((i) => i.id);
   });
   const droppedIds = createMemo(() => (draft() ? dropped(draft()!, tab()).map((i) => i.id) : []));
+  const replayedIds = createMemo(() => (draft() ? replayed(draft()!, tab()).map((i) => i.id) : []));
   const counts = (c: CategoryId) => {
     const d = draft();
     if (!d) return "";
@@ -87,9 +91,11 @@ export function Board() {
 
   const focus = (id?: string) => id && queueMicrotask(() => document.querySelector<HTMLElement>(`[data-cell="${CSS.escape(id)}"]`)?.focus());
 
-  const place = (id: string, tier: Tier | null, index?: number) => {
-    if (op({ type: "place", id, tier, index })) return true;
-    return false;
+  const place = (id: string, to: Spot, index?: number) => {
+    if (to === "replayed") return replayedIds().includes(id) || op({ type: "replay", id });
+    // from the Replayed row, the way back to the pile is losing the label
+    if (to === null && replayedIds().includes(id)) return op({ type: "label", id, label: null });
+    return op({ type: "place", id, tier: to, index });
   };
   const undo = () => client.save("undo").catch(say);
 
@@ -98,9 +104,10 @@ export function Board() {
     const tier = tierKey(e.key);
     const at = pile().indexOf(id);
     const next = at >= 0 ? (pile()[at + 1] ?? pile()[at - 1]) : id;
-    if (tier || e.key.toLowerCase() === "u") {
+    const replay = e.key.toLowerCase() === "r" && tab() === "games";
+    if (tier || replay || e.key.toLowerCase() === "u") {
       e.preventDefault();
-      if (place(id, tier ?? null)) focus(next);
+      if (place(id, replay ? "replayed" : (tier ?? null))) focus(next);
     } else if (e.key.toLowerCase() === "y") {
       e.preventDefault();
       op({ type: "check", id, checked: item(id)?.match !== "checked" });
@@ -125,11 +132,11 @@ export function Board() {
     });
     return i < 0 ? cells.length : i;
   };
-  const over = (e: DragEvent, tier: Tier | null) => {
+  const over = (e: DragEvent, tier: Spot) => {
     if (!drag()) return;
     e.preventDefault();
     e.dataTransfer!.dropEffect = "move";
-    const index = tier ? indexAt(e.currentTarget as HTMLElement, e.clientX, e.clientY) : 0;
+    const index = tier && tier !== "replayed" ? indexAt(e.currentTarget as HTMLElement, e.clientX, e.clientY) : 0;
     const m = mark();
     if (m?.tier !== tier || m.index !== index) setMark({ tier, index });
   };
@@ -346,8 +353,16 @@ export function Board() {
                 </div>
               )}
             </For>
+            <Show when={tab() === "games"}>
+              <div class="tier tier--label">
+                <h2 class="tier__letter">Replayed</h2>
+                <div class="tier__row" classList={{ "tier__row--over": mark()?.tier === "replayed" }} data-row onDragOver={(e) => over(e, "replayed")} onDrop={drop}>
+                  <For each={replayedIds()}>{(id) => <Cell id={id} />}</For>
+                </div>
+              </div>
+            </Show>
             <Show when={droppedIds().length}>
-              <div class="tier tier--dropped">
+              <div class="tier tier--label">
                 <h2 class="tier__letter">Dropped</h2>
                 <div class="tier__row" data-row><For each={droppedIds()}>{(id) => <Cell id={id} />}</For></div>
               </div>
@@ -362,7 +377,7 @@ export function Board() {
               </select>
               <input type="search" aria-label="Search unranked" placeholder="Search" value={search()} onInput={(e) => setSearch(e.currentTarget.value)} />
             </div>
-            <p class="pile__help">Drag a cover into a tier, or select it and press S, A, B, C or D. U puts it back here. Y means the match and cover are right. Enter opens it.</p>
+            <p class="pile__help">Drag a cover into a tier, or select it and press S, A, B, C or D.{tab() === "games" ? " R puts it in Replayed." : ""} U puts it back here. Y means the match and cover are right. Enter opens it.</p>
             <div class="pile__grid" data-row>
               <For each={pile()} fallback={<p>{Object.keys(draft()!.items).length ? "Nothing here." : "Press “Import from Obsidian” to start."}</p>}>{(id) => <Cell id={id} />}</For>
             </div>

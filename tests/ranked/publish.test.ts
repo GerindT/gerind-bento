@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { applyOp } from "../../src/lib/ranked/draft.ts";
-import { publishView } from "../../src/lib/ranked/publish-view.ts";
+import { previewView, publishView } from "../../src/lib/ranked/publish-view.ts";
 import type { Draft, Item } from "../../src/lib/ranked/types.ts";
 import { picturesNeeded, publish as write } from "../../tools/ranked/publish.ts";
 import { item, tierOf, withItems } from "./helpers.ts";
@@ -39,6 +39,21 @@ test("unranked and unnamed items say why they are left out", () => {
 test("dropped items carry their comment and no tier", () => {
   const [a] = games(withItems(ok("a", { label: "dropped", comment: "too slow" }))).dropped;
   assert.deepEqual([a.comment, a.tier, a.place], ["too slow", undefined, undefined]);
+});
+
+test("replayed games without a tier are published in their own list", () => {
+  const d = withItems(ok("a", { label: "replayed", comment: "again" }), item("b", { label: "replayed" }), ok("c", { label: "replayed" }));
+  const placed = applyOp(d, { type: "place", id: "c", tier: "S" });
+  const g = games(placed);
+  assert.deepEqual(g.replayed.map((i) => [i.id, i.comment, i.tier, i.place]), [["games-a", "again", undefined, undefined]]);
+  assert.deepEqual(g.items.map((i) => i.id), ["games-c"]);
+  assert.deepEqual(publishView(placed).leftOut.map((l) => [l.id, l.reason]), [["b", "cover not checked"]]);
+  assert.equal(games(d).replayed.length, 2);
+});
+
+test("the local preview uses the private cover files, also when the title was corrected", () => {
+  const { view } = previewView(tierOf("S", ok("mh", { title: "Monster Hunter", cover: cover("mh") })));
+  assert.deepEqual([view.categories[0].items[0].id, view.categories[0].items[0].cover], ["games-monster-hunter", cover("mh")]);
 });
 
 test("the TMDB notice is needed only when a shown item came from there", () => {

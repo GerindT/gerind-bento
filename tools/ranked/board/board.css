@@ -31,7 +31,7 @@ astro-dev-toolbar { display: none; }
 .tier__letter { display: grid; place-items: center; font-size: 2.2rem; background: var(--ink-3); position: relative; }
 .tier[data-tier="S"] .tier__letter { background: var(--accent); color: var(--on-accent); }
 .tier[data-tier="A"] .tier__letter { background: var(--paper); color: var(--ink); }
-.tier--dropped .tier__letter { font-size: 0.85rem; text-transform: uppercase; }
+.tier--label .tier__letter { font-size: 0.85rem; text-transform: uppercase; }
 .tier__row { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.6rem; padding: 0.6rem; min-height: 7.5rem; }
 .tier__row--over { background: var(--ink-2); }
 .tier__row--end::after { content: ""; width: 4px; min-height: 6rem; background: var(--accent-text); }
