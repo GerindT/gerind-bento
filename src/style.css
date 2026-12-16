@@ -3724,3 +3724,293 @@ html.sheet-open {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* ---------- 2026 ranked ---------- */
+
+.ranked__head {
+  justify-self: start;
+  display: inline-block;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  text-transform: uppercase;
+  transform: skewX(var(--slant));
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.15em 0.7em 0.2em 0.4em;
+  margin-bottom: 1.5rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4em) 100%, 0 100%);
+}
+.rcover {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  color: var(--paper);
+  text-decoration: none;
+}
+.rcover__img {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  background: var(--ink-3);
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+  transition: transform 0.4s var(--ease);
+}
+.rcover__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rcover__img--whole img {
+  object-fit: contain;
+}
+.rcover:hover .rcover__img,
+.rcover:focus-visible .rcover__img {
+  transform: translateY(-6px) rotate(-1.2deg);
+}
+.rcover__plate {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.rcover__text {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.rcover__title {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.rcover:hover .rcover__title {
+  color: var(--accent-text);
+}
+.rcover__by {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.rcover__comment {
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.rcover__place,
+.podium__place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.25em 0.75em 0.3em 0.45em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.35em) 100%, 0 100%);
+}
+
+/* top 10: number one is a plate of its own, two and three are large, the rest share a row */
+.podium {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.75rem 1rem;
+}
+.podium__item {
+  grid-column: span 2;
+}
+.podium__item--high {
+  grid-column: span 3;
+}
+.podium__item--first {
+  grid-column: 1 / -1;
+}
+.podium__place {
+  font-size: 1.4rem;
+}
+.podium__item--high .podium__place {
+  font-size: 2.2rem;
+}
+.podium__item--first .rcover {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem clamp(1rem, 3vw, 2rem);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: clamp(0.9rem, 2.5vw, 1.75rem);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2rem) 100%, 0 97%);
+}
+.podium__item--first .podium__place {
+  position: static;
+  grid-area: 1 / 2;
+  align-self: start;
+  justify-self: start;
+  font-size: clamp(2.6rem, 12vw, 8rem);
+  transform: skewX(var(--slant));
+}
+.podium__item--first .rcover__img {
+  grid-area: 1 / 1 / span 2;
+  align-self: start;
+}
+.podium__item--first .rcover__text {
+  grid-area: 2 / 2;
+  align-self: end;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+}
+.podium__item--first .rcover__title {
+  font-size: clamp(1.4rem, 4vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.podium__item--first .rcover__by,
+.podium__item--first .rcover:hover .rcover__title {
+  color: inherit;
+}
+.podium__item--first .rcover__plate {
+  background: var(--ink);
+  color: var(--paper);
+}
+.podium__item--high .rcover__title {
+  font-size: 1.2rem;
+}
+@media (min-width: 62rem) {
+  .podium {
+    grid-template-columns: repeat(14, minmax(0, 1fr));
+    gap: 2.25rem 1.1rem;
+  }
+  .podium__item--first {
+    grid-column: span 8;
+  }
+}
+
+.rtier {
+  display: grid;
+  grid-template-columns: clamp(2.75rem, 9vw, 6rem) minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.rtier__letter {
+  align-self: stretch;
+  font-size: clamp(2.4rem, 8vw, 5rem);
+  text-align: center;
+  padding: 0.25em 0 0.6em;
+  background: var(--ink-3);
+  color: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.2rem), 0 100%);
+}
+.rtier--s .rtier__letter {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.rtier--a .rtier__letter {
+  background: var(--paper);
+  color: var(--ink);
+}
+.rtier__covers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 42%), 1fr));
+  gap: 1.5rem 1rem;
+}
+.rtier .rcover__title {
+  font-size: 0.95rem;
+}
+
+.rdrop {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+.rdrop__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr));
+  gap: 1rem;
+}
+.rcover--row {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.9rem 1.5rem 0.9rem 0.9rem;
+  background: var(--ink-2);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+}
+.rcover--row:hover {
+  background: var(--ink-3);
+}
+/* a clipped plate would hide an outer ring, so it is drawn inside */
+.rcover--row:focus-visible,
+.podium__item--first .rcover:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+  box-shadow: none;
+}
+.ranked__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 4rem;
+}
+.ranked__credit img {
+  display: block;
+  height: 1rem;
+  width: auto;
+}
+
+/* the way in from /media */
+.ranked-banner {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 4rem;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem) clamp(1.1rem, 3vw, 2rem);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%);
+  transition: transform 0.25s var(--ease);
+}
+.ranked-banner:hover {
+  transform: translateX(4px) skewX(-2deg);
+}
+.ranked-banner:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+  box-shadow: none;
+}
+.ranked-banner__title {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rcover:hover .rcover__img,
+  .rcover:focus-visible .rcover__img,
+  .ranked-banner:hover {
+    transform: none;
+  }
+}

@@ -3,7 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import { shelves, mediaCount } from "../lib/media";
 import CallingCard from "../components/CallingCard.astro";
 import { mediaCard, slugify } from "../lib/cards";
+import { RANKED_URL } from "../lib/ranked/card";
+import { loadRanked } from "../lib/ranked/load";
 
+const ranked = loadRanked();
 const cards = shelves.flatMap((s) => s.items.map((it) => mediaCard(it, s)));
 ---
 
@@ -17,6 +20,13 @@ const cards = shelves.flatMap((s) => s.items.map((it) => mediaCard(it, s)));
       <h1 class="page__title slam">Media</h1>
       <p class="page__lede slam" style="--i:1">Books, movies, manga and the comics every developer quotes. Pick one for its card.</p>
     </header>
+
+    {ranked && (
+      <a class="ranked-banner" href={RANKED_URL}>
+        <span class="ranked-banner__title">2026 Ranked</span>
+        <span>What I played, watched and read in 2026, in tiers.</span>
+      </a>
+    )}
 
     {
       shelves.map((shelf, si) => (
