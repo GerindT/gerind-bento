@@ -175,3 +175,21 @@ test("a missing item can be joined to an unranked, ongoing, replayed or dropped 
   const d = withItems(item("old", { missing: true }), item("new"), item("bad", { label: "dropped" }), item("twice", { label: "replayed" }), item("now", { label: "playing" }), item("top"), item("gone", { missing: true }), item("book", { category: "books" }));
   assert.deepEqual(joinable(applyOp(d, { type: "place", id: "top", tier: "S" }), "old").map((i) => i.id), ["new", "now", "twice", "bad"]);
 });
+
+test("movies and shows have an F tier below D, also in a draft from before it existed", () => {
+  const film = (id: string) => item(id, { category: "screen" });
+  const before = withItems(film("a"), film("b"), film("c"));
+  assert.equal(before.tiers.screen.F, undefined);
+  let d = applyOp(before, { type: "place", id: "a", tier: "F" });
+  d = applyOp(d, { type: "place", id: "b", tier: "F", index: 0 });
+  d = applyOp(d, { type: "place", id: "c", tier: "D" });
+  assert.deepEqual(ranked(d, "screen").map((r) => [r.id, r.tier, r.place]), [["c", "D", 1], ["b", "F", 2], ["a", "F", 3]]);
+  assert.deepEqual(unranked(d, "screen"), []);
+  assert.deepEqual(ids(applyOp(d, { type: "place", id: "a", tier: "S" }), "F", "screen"), ["b"]);
+  const u = undoFor(before, { type: "place", id: "a", tier: "F" });
+  assert.deepEqual(applyUndo(d, u).tiers, before.tiers);
+});
+
+test("the other categories have no F tier", () => {
+  assert.throws(() => applyOp(withItems("a"), { type: "place", id: "a", tier: "F" }), OpError);
+});

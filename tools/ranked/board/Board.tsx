@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import { dropped, inRow, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
+import { dropped, inRow, inTier, joinable, ranked, unranked, type Op } from "../../../src/lib/ranked/draft.ts";
 import type { LeftOut, PicturePlan } from "../../../src/lib/ranked/publish-view.ts";
-import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type RowLabel, type Tier } from "../../../src/lib/ranked/types.ts";
+import { CATEGORIES, ROWS, ROWS_OF, TIERS_OF, type CategoryId, type Draft, type RowLabel, type Tier } from "../../../src/lib/ranked/types.ts";
 import type { ImportReport } from "../merge.ts";
 import { createClient, type SaveState, type Setup } from "./client.ts";
 import { Details } from "./Details.tsx";
@@ -16,7 +16,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 ];
 const LABELS = { dropped: "Dropped", playing: "Ongoing", replayed: "Replayed" } as const;
 const COVERS = "/__ranked/covers/";
-const tierKey = (k: string) => TIERS.find((t) => t === k.toUpperCase());
+const tierKey = (c: CategoryId, k: string) => TIERS_OF[c].find((t) => t === k.toUpperCase());
 
 /** Where a cover can be dropped; null is the pile. */
 type Spot = Tier | RowLabel | null;
@@ -105,7 +105,7 @@ export function Board() {
 
   const onKey = (e: KeyboardEvent, id: string) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const tier = tierKey(e.key);
+    const tier = tierKey(tab(), e.key);
     const at = pile().indexOf(id);
     const next = at >= 0 ? (pile()[at + 1] ?? pile()[at - 1]) : id;
     const row = ROWS_OF[tab()].find((l) => l === ROW_KEYS[e.key.toLowerCase()]);
@@ -160,11 +160,11 @@ export function Board() {
   const markedBefore = (tier: Tier, id: string) => {
     const m = mark();
     if (m?.tier !== tier) return false;
-    return draft()!.tiers[tab()][tier].filter((x) => x !== drag())[m.index] === id;
+    return inTier(draft()!, tab(), tier).filter((x) => x !== drag())[m.index] === id;
   };
   const markedEnd = (tier: Tier) => {
     const m = mark();
-    return m?.tier === tier && m.index >= draft()!.tiers[tab()][tier].filter((x) => x !== drag()).length;
+    return m?.tier === tier && m.index >= inTier(draft()!, tab(), tier).filter((x) => x !== drag()).length;
   };
 
   const doImport = async () => {
@@ -370,12 +370,12 @@ export function Board() {
 
         <main class="board__main">
           <section class="board__tiers" aria-label="Tiers">
-            <For each={TIERS}>
+            <For each={TIERS_OF[tab()]}>
               {(t) => (
                 <div class="tier" data-tier={t}>
                   <h2 class="tier__letter">{t}</h2>
                   <div class="tier__row" classList={{ "tier__row--end": markedEnd(t), "tier__row--over": mark()?.tier === t }} data-row onDragOver={(e) => over(e, t)} onDrop={drop}>
-                    <For each={draft()!.tiers[tab()][t]}>{(id) => <Cell id={id} before={markedBefore(t, id)} />}</For>
+                    <For each={inTier(draft()!, tab(), t)}>{(id) => <Cell id={id} before={markedBefore(t, id)} />}</For>
                   </div>
                 </div>
               )}
@@ -406,7 +406,7 @@ export function Board() {
               </select>
               <input type="search" aria-label="Search unranked" placeholder="Search" value={search()} onInput={(e) => setSearch(e.currentTarget.value)} />
             </div>
-            <p class="pile__help">Drag a cover into a tier, or select it and press S, A, B, C or D.{tab() === "games" ? " O puts it in Ongoing, R in Replayed." : tab() === "screen" ? " O puts it in Ongoing." : ""} U puts it back here. Y means the match and cover are right. Enter opens it.</p>
+            <p class="pile__help">Drag a cover into a tier, or select it and press {tab() === "screen" ? "S, A, B, C, D or F" : "S, A, B, C or D"}.{tab() === "games" ? " O puts it in Ongoing, R in Replayed." : tab() === "screen" ? " O puts it in Ongoing." : ""} U puts it back here. Y means the match and cover are right. Enter opens it.</p>
             <div class="pile__grid" data-row>
               <For each={pile()} fallback={<p>{Object.keys(draft()!.items).length ? "Nothing here." : "Press “Import from Obsidian” to start."}</p>}>{(id) => <Cell id={id} />}</For>
             </div>

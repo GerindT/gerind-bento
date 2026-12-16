@@ -1,4 +1,4 @@
-import { CATEGORIES, ROWS, ROWS_OF, TIERS, type CategoryId, type Draft, type Item, type Label, type RowLabel, type Tier } from "./types.ts";
+import { CATEGORIES, ROWS, ROWS_OF, TIERS, TIERS_OF, type CategoryId, type Draft, type Item, type Label, type RowLabel, type Tier } from "./types.ts";
 
 /** Everything the board can do to a draft. Pure: each call returns a new draft. */
 export type Op =
@@ -31,9 +31,11 @@ const need = (d: Draft, id: string): Item => {
   return d.items[id];
 };
 
+export const inTier = (d: Draft, c: CategoryId, tier: Tier): string[] => d.tiers[c][tier] ?? [];
+
 const spotOf = (d: Draft, it: Item) => {
   for (const tier of TIERS) {
-    const index = d.tiers[it.category][tier].indexOf(it.id);
+    const index = inTier(d, it.category, tier).indexOf(it.id);
     if (index >= 0) return { tier, index };
   }
   return null;
@@ -41,7 +43,7 @@ const spotOf = (d: Draft, it: Item) => {
 
 const lift = (d: Draft, it: Item) => {
   const spot = spotOf(d, it);
-  if (spot) d.tiers[it.category][spot.tier].splice(spot.index, 1);
+  if (spot) inTier(d, it.category, spot.tier).splice(spot.index, 1);
   return spot;
 };
 
@@ -51,7 +53,7 @@ const setLabel = (d: Draft, it: Item, label: Label | null) => {
     if (spot) d.remembered[it.id] = spot;
   } else if (it.label === "dropped" && d.remembered[it.id]) {
     const { tier, index } = d.remembered[it.id];
-    d.tiers[it.category][tier].splice(index, 0, it.id);
+    (d.tiers[it.category][tier] ??= []).splice(index, 0, it.id);
     delete d.remembered[it.id];
   }
   if (label) it.label = label;
@@ -70,10 +72,10 @@ export function applyOp(current: Draft, op: Op): Draft {
     case "place": {
       const it = need(d, op.id);
       if (it.label === "dropped") throw new OpError("Dropped games are not ranked");
-      if (op.tier !== null && !TIERS.includes(op.tier)) throw new OpError(`There is no tier "${op.tier}"`);
+      if (op.tier !== null && !TIERS_OF[it.category].includes(op.tier)) throw new OpError(`There is no tier "${op.tier}" here`);
       lift(d, it);
       if (op.tier) {
-        const list = d.tiers[it.category][op.tier];
+        const list = (d.tiers[it.category][op.tier] ??= []);
         list.splice(Math.max(0, op.index ?? list.length), 0, it.id);
       }
       break;
@@ -179,7 +181,7 @@ export function applyUndo(current: Draft, u: Undo): Draft {
 
 /** The one order everything uses: S left to right, then A, and so on. */
 export function ranked(d: Draft, c: CategoryId): { id: string; tier: Tier; place: number }[] {
-  return TIERS.flatMap((tier) => d.tiers[c][tier].map((id) => ({ id, tier }))).map((r, i) => ({ ...r, place: i + 1 }));
+  return TIERS.flatMap((tier) => inTier(d, c, tier).map((id) => ({ id, tier }))).map((r, i) => ({ ...r, place: i + 1 }));
 }
 
 const inCategory = (d: Draft, c: CategoryId) => Object.values(d.items).filter((i) => i.category === c);

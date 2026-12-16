@@ -30,7 +30,7 @@ const listed = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.
 
 <Layout
   title={chosen ? `${chosen.title}, 2026 Ranked — Gerind Tershana` : "2026 Ranked — Gerind Tershana"}
-  description={`The ${chosen ? names[at] : listed} Gerind Tershana went through in 2026, ranked in tiers from S to D.`}
+  description={`The ${chosen ? names[at] : listed} Gerind Tershana went through in 2026, ranked in tiers.`}
   canonical={RANKED_URL}
   {...(picture && { image: base + picture, imageAlt: `2026 Ranked: the best ${chosen ? names[at] : listed} of the year` })}
   page="media"

@@ -29,4 +29,4 @@ export const withItems = (...items: (string | Item)[]): Draft => {
 export const tierOf = (tier: Tier, ...items: (string | Item)[]): Draft =>
   items.reduce((d, i) => applyOp(d, { type: "place", id: typeof i === "string" ? i : i.id, tier }), withItems(...items));
 
-export const ids = (d: Draft, tier: Tier, c: CategoryId = "games") => d.tiers[c][tier];
+export const ids = (d: Draft, tier: Tier, c: CategoryId = "games") => d.tiers[c][tier] ?? [];

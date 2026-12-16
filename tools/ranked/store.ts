@@ -25,7 +25,7 @@ const looksRight = (d: unknown): d is Draft => {
   if (!Object.entries(items).every(([id, it]) => isObject(it) && it.id === id && typeof it.title === "string")) return false;
   return CATEGORIES.every((c) => {
     const t = tiers[c.id];
-    return isObject(t) && TIERS.every((k) => Array.isArray(t[k]) && (t[k] as unknown[]).every((id) => typeof id === "string" && Object.hasOwn(items, id)));
+    return isObject(t) && TIERS.every((k) => (k === "F" && t[k] === undefined) || Array.isArray(t[k]) && (t[k] as unknown[]).every((id) => typeof id === "string" && Object.hasOwn(items, id)));
   });
 };
 

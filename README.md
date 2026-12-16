@@ -13,7 +13,7 @@ Live at https://gerind.dev
 - **Projects:** pause-menu tabs for Personal & freelance, Innovation4Albania, Detag, Friends' sites and Early days (switch with ←/→ or Q/E). Pictured work gets a poster, the rest a compact row.
 - **About:** profile, tools, career plates, education and a spinning globe of visited countries.
 - **Media:** books, movies and manga I keep coming back to.
-- **2026 Ranked:** the games, films, shows, books and manga of 2026, in tiers from S to D. It appears once I publish it.
+- **2026 Ranked:** the games, films, shows, books and manga of 2026, in tiers. It appears once I publish it.
 - **Photos:** a photography gallery. It only appears once there are photos in `src/assets/photos/`.
 - **Extras:** accent colour picker, dark and light mode, optional menu sound, keyboard shortcuts (press `?`, can be switched off in Style), a mascot swap on the hero, scroll reveals and cross-document view transitions. Everything respects reduced motion.
 

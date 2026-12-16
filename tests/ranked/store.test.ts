@@ -76,3 +76,14 @@ test("the first save of a day keeps a copy of the day before", async () => {
   assert.deepEqual((await readdir(join(at, "backups"))).sort(), ["draft-2026-12-21.json", "draft-2026-12-22.json"]);
   assert.deepEqual(JSON.parse(await readFile(join(at, "backups", "draft-2026-12-22.json"), "utf8")), monday);
 });
+
+test("a draft opens with and without an F tier, but not with a broken one", async () => {
+  const at = await dir();
+  const write = (tiers: object) => writeFile(join(at, "draft.json"), JSON.stringify({ ...emptyDraft(), tiers: { ...emptyDraft().tiers, screen: { ...emptyDraft().tiers.screen, ...tiers } } }));
+  await write({});
+  assert.equal((await openStore(at).load()).tiers.screen.F, undefined);
+  await write({ F: [] });
+  assert.deepEqual((await openStore(at).load()).tiers.screen.F, []);
+  await write({ F: ["ghost"] });
+  await assert.rejects(openStore(at).load(), DraftDamaged);
+});

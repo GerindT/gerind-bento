@@ -8,8 +8,11 @@ export const CATEGORIES: { id: CategoryId; title: string; slug: string }[] = [
   { id: "manga", title: "Manga", slug: "manga" },
 ];
 
-export type Tier = "S" | "A" | "B" | "C" | "D";
-export const TIERS: Tier[] = ["S", "A", "B", "C", "D"];
+export type Tier = "S" | "A" | "B" | "C" | "D" | "F";
+export const TIERS: Tier[] = ["S", "A", "B", "C", "D", "F"];
+const TO_D = TIERS.filter((t) => t !== "F");
+/** Only movies and shows go down to F. */
+export const TIERS_OF: Record<CategoryId, Tier[]> = { games: TO_D, screen: TIERS, books: TO_D, manga: TO_D };
 
 export type Label = "dropped" | "playing" | "replayed";
 /** Labels with a row of their own under the tiers. Unlike dropped games, these can still be given a tier. */
@@ -59,7 +62,8 @@ export type Draft = {
   year: 2026;
   revision: number;
   items: Record<string, Item>;
-  tiers: Record<CategoryId, Record<Tier, string[]>>;
+  /** F came later, so it is only there once something was put in it. */
+  tiers: Record<CategoryId, Record<Exclude<Tier, "F">, string[]> & { F?: string[] }>;
   /** Where a dropped game was ranked, in case the label is undone. */
   remembered: Record<string, { tier: Tier; index: number }>;
 };
