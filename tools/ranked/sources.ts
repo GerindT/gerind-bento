@@ -52,7 +52,7 @@ const steam: Source = {
       const sold = d?.release?.steam_release_date;
       return {
         source: "steam",
-        title: d?.name ?? i.name,
+        title: String(d?.name ?? i.name).replace(/[™®©]/g, "").trim(),
         by: list(d?.basic_info?.developers).map((x) => x.name).join(", "),
         year: sold ? String(new Date(sold * 1000).getUTCFullYear()) : "",
         link: `https://store.steampowered.com/app/${i.id}`,

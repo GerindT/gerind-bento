@@ -129,3 +129,9 @@ test("never more than eight, and lists are not titles", async () => {
   assert.ok(candidates.some((c) => c.source === "wikipedia"));
   assert.ok(!candidates.some((c) => c.title.startsWith("List of")));
 });
+
+test("trademark signs are left out of titles", async () => {
+  const item = { ...steamItem({}).response.store_items[0], name: "Apex Legends™ II®" };
+  const f = web({ storesearch: steamSearch, GetItems: { response: { store_items: [item] } }, wikipedia: wiki() });
+  assert.equal((await findCandidates({ text: "x", category: "games" }, {}, f)).candidates[0].title, "Apex Legends II");
+});

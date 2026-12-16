@@ -1,0 +1,81 @@
+/* The local ranking board. A tool, in the site's colours. */
+.board-page { overflow: hidden; font-size: 0.95rem; }
+astro-dev-toolbar { display: none; }
+.board { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; }
+.board__wait { padding: 2rem; }
+.board-page button, .board-page select, .board-page input, .board-page textarea { font: inherit; color: inherit; border: 0; border-radius: 0; }
+.board-page button { cursor: pointer; }
+.board-page button:disabled { opacity: 0.5; cursor: default; }
+.board-page select, .board-page input, .board-page textarea { background: var(--ink-3); padding: 0.45rem 0.6rem; min-height: 2.4rem; }
+.board-page option { background: var(--ink-2); }
+.board-page :is(button, select, input, textarea, summary):focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+
+.board__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding: 0.6rem 1rem; background: var(--ink-2); }
+.board__tabs, .board__actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.board__bar button, .board__notes button, .modal header button, .modal__go, .details__ask button, .details__line button, .details__ok {
+  font-family: var(--display); font-weight: 800; min-height: 2.4rem; padding: 0.3rem 0.9rem; background: var(--ink-3);
+}
+.board__bar button:hover:enabled, .modal button:hover:enabled:not(.cell) { background: var(--paper); color: var(--ink); }
+.board__tabs button { text-transform: uppercase; }
+.board__tabs span { font-variant-numeric: tabular-nums; opacity: 0.8; margin-left: 0.3rem; }
+.board__tabs button[aria-pressed="true"], .modal__go, .details__ok[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.board__state { margin: 0 0 0 auto; color: var(--muted); }
+.board__state--bad { flex-basis: 100%; background: var(--accent); color: var(--on-accent); padding: 0.5rem 0.9rem; font-weight: 700; }
+.board__notes { max-height: 30vh; overflow: auto; }
+.board__notes > * { margin: 0; padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); }
+
+.board__main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); min-height: 0; }
+.board__tiers, .board__pile { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
+.board__pile { background: var(--ink-2); border-left: 1px solid var(--line); }
+.tier { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.tier__letter { display: grid; place-items: center; font-size: 2.2rem; background: var(--ink-3); position: relative; }
+.tier[data-tier="S"] .tier__letter { background: var(--accent); color: var(--on-accent); }
+.tier[data-tier="A"] .tier__letter { background: var(--paper); color: var(--ink); }
+.tier--dropped .tier__letter { font-size: 0.85rem; text-transform: uppercase; }
+.tier__row { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.6rem; padding: 0.6rem; min-height: 7.5rem; }
+.tier__row--over { background: var(--ink-2); }
+.tier__row--end::after { content: ""; width: 4px; min-height: 6rem; background: var(--accent-text); }
+
+.pile__head { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem; background: var(--ink-2); }
+.pile__head h2 { font-size: 1.1rem; text-transform: uppercase; margin-right: auto; }
+.pile__help { margin: 0; padding: 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.pile__grid, .details__found { display: grid; grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); gap: 0.8rem 0.6rem; padding: 0.6rem; align-content: start; }
+
+.cell { position: relative; display: grid; align-content: start; gap: 0.3rem; width: 6rem; padding: 0; background: none; text-align: left; }
+.pile__grid .cell, .details__found .cell { width: auto; }
+.cell__art { position: relative; display: block; aspect-ratio: 2 / 3; background: var(--ink-3); overflow: hidden; }
+.cell__art img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cell__plate { display: grid; place-items: center; height: 100%; padding: 0.4rem; text-align: center; font-family: var(--display); font-weight: 900; font-size: 0.8rem; line-height: 1.1; overflow-wrap: anywhere; }
+.cell__place, .cell__flag { position: absolute; left: 0; font-family: var(--display); font-weight: 900; line-height: 1; padding: 0.25rem 0.4rem; }
+.cell__place { top: 0; background: var(--accent); color: var(--on-accent); font-size: 1.1rem; }
+.cell__flag { bottom: 0; background: var(--paper); color: var(--ink); font-size: 0.72rem; }
+.cell__title { font-size: 0.8rem; line-height: 1.2; overflow-wrap: anywhere; }
+.cell__note { font-size: 0.74rem; line-height: 1.2; color: var(--muted); }
+.cell--drag { opacity: 0.35; }
+.cell--mark::before { content: ""; position: absolute; left: -0.45rem; top: 0; bottom: 0; width: 4px; background: var(--accent-text); }
+
+.modal { width: min(64rem, 94vw); max-height: 92dvh; padding: 0; border: 0; background: var(--ink-2); color: var(--paper); }
+.modal::backdrop { background: rgb(0 0 0 / 0.7); }
+.modal__in { padding: 1rem 1.25rem 1.5rem; }
+.modal header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.modal h2 { font-size: 1.5rem; }
+.modal h3 { font-size: 1.05rem; margin: 0.8rem 0 0; }
+.modal__warn { background: var(--paper); color: var(--ink); padding: 0.6rem 0.8rem; }
+.modal ul { padding-left: 1.2rem; list-style: disc; }
+.details { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
+.details__cover img { width: 100%; display: block; }
+.details__cover p { color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.details__ok { width: 100%; margin-top: 0.6rem; }
+.details__form { display: grid; gap: 0.7rem; align-content: start; }
+.details__form label { display: grid; gap: 0.2rem; font-size: 0.85rem; color: var(--muted); }
+.details__form :is(input, select, textarea) { color: var(--paper); width: 100%; box-sizing: border-box; }
+.details__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.details__line { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+.details__ask { background: var(--ink-3); padding: 0.8rem; display: grid; gap: 0.5rem; }
+.details__ask button { background: var(--ink-2); }
+.details__message { margin: 0; min-height: 1.5em; }
+.details__found { padding: 0; }
+@media (max-width: 60rem) {
+  .board__main, .details { grid-template-columns: minmax(0, 1fr); }
+  .board__main { grid-template-rows: 1fr 1fr; }
+}

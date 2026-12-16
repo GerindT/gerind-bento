@@ -1,0 +1,20 @@
+---
+// The local ranking board. Its own bare page: the site layout's S and D shortcuts would clash with the tier keys.
+import "../../../src/style.css";
+import "./board.css";
+import { Board } from "./Board.tsx";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Ranking board (local)</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body class="board-page">
+    <Board client:only="solid-js" />
+  </body>
+</html>
