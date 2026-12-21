@@ -770,6 +770,22 @@
       "w": 600,
       "h": 900
      }
+    },
+    {
+     "id": "games-like-a-dragon-infinite-wealth",
+     "title": "Like a Dragon: Infinite Wealth",
+     "by": "RGG Studio",
+     "year": "2024",
+     "link": "https://store.steampowered.com/app/2072450",
+     "kind": "game",
+     "label": "playing",
+     "comment": "",
+     "cover": {
+      "large": "games-like-a-dragon-infinite-wealth-d80b3ffb-600.webp",
+      "small": "games-like-a-dragon-infinite-wealth-d80b3ffb-240.webp",
+      "w": 600,
+      "h": 900
+     }
     }
    ],
    "replayed": [
