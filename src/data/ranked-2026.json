@@ -1913,6 +1913,23 @@
      "tier": "B"
     },
     {
+     "id": "screen-sweetpea-season-1",
+     "title": "Sweetpea",
+     "part": "Season 1",
+     "by": "Kirstie Swain",
+     "year": "2024",
+     "link": "https://www.themoviedb.org/tv/218347/season/1",
+     "kind": "show",
+     "comment": "",
+     "cover": {
+      "large": "screen-sweetpea-season-1-a25ac541-600.webp",
+      "small": "screen-sweetpea-season-1-a25ac541-240.webp",
+      "w": 600,
+      "h": 900
+     },
+     "tier": "B"
+    },
+    {
      "id": "screen-the-rise-and-fall-of-the-maya",
      "title": "The Rise and Fall of the Maya",
      "by": "",
