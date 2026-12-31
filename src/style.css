@@ -1051,7 +1051,7 @@ html {
   object-fit: cover;
   object-position: top;
 }
-/* Media: three covers fanned out, one per shelf */
+/* Media: three covers fanned out, the number ones */
 .menu__thumb--covers {
   display: flex;
   justify-content: center;
@@ -2021,73 +2021,6 @@ html {
   font-size: 1.2rem;
 }
 
-.shelf {
-  margin-bottom: 4rem;
-}
-.shelf h2 {
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.shelf h2 {
-  position: relative;
-}
-.shelf h2::before {
-  content: "";
-  width: 1.1rem;
-  height: 1.1em;
-  background: var(--accent);
-  transform: skewX(-20deg);
-  flex: none;
-}
-.shelf h2::after {
-  content: "";
-  flex: 1;
-  height: 0.9rem;
-  background: var(--accent);
-  clip-path: polygon(0 60%, 100% 0, 100% 40%, 0 100%);
-}
-.covers {
-  display: grid;
-  gap: 1.5rem 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-}
-.cover {
-  display: grid;
-  gap: 0.7rem;
-  text-decoration: none;
-  align-content: start;
-}
-.cover__img {
-  position: relative;
-  overflow: hidden;
-  background: #1f1f27;
-  aspect-ratio: 2 / 3;
-  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
-  transition: transform 0.4s var(--ease);
-}
-.cover__img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.cover:hover .cover__img,
-.cover:focus-visible .cover__img {
-  transform: translateY(-6px) rotate(-1.2deg);
-}
-/* xkcd strips are wide line art on white: show them whole */
-.cover--comic .cover__img {
-  aspect-ratio: 4 / 3;
-  background: #ffffff;
-}
-.cover--comic .cover__img img {
-  object-fit: contain;
-  padding: 0.6rem;
-  box-sizing: border-box;
-}
 .shelf__credit {
   margin-top: 1rem;
   font-size: 0.85rem;
@@ -2096,29 +2029,6 @@ html {
 .shelf__credit a {
   color: var(--paper);
   text-underline-offset: 0.2em;
-}
-.cc__credit {
-  margin-top: 0.5rem;
-  font-size: 0.8rem;
-  color: color-mix(in srgb, var(--ink) 70%, var(--paper));
-}
-.cover__by {
-  display: block;
-  margin-top: 0.2rem;
-  font-family: var(--body);
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.cover__title {
-  font-family: var(--display);
-  font-weight: 800;
-  line-height: 1.3;
-  font-size: 1.02rem;
-  text-wrap: balance;
-}
-.cover:hover .cover__title {
-  color: var(--accent-text);
 }
 .more {
   color: var(--muted);
@@ -3980,37 +3890,9 @@ html.sheet-open {
   width: auto;
 }
 
-/* the way in from /media */
-.ranked-banner {
-  display: grid;
-  gap: 0.35rem;
-  margin-bottom: 4rem;
-  padding: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem) clamp(1.1rem, 3vw, 2rem);
-  background: var(--accent);
-  color: var(--on-accent);
-  text-decoration: none;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 1.2rem) 100%, 0 100%);
-  transition: transform 0.25s var(--ease);
-}
-.ranked-banner:hover {
-  transform: translateX(4px) skewX(-2deg);
-}
-.ranked-banner:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: -8px;
-  box-shadow: none;
-}
-.ranked-banner__title {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(2rem, 6vw, 3.4rem);
-  line-height: 1;
-  text-transform: uppercase;
-}
 @media (prefers-reduced-motion: reduce) {
   .rcover:hover .rcover__img,
-  .rcover:focus-visible .rcover__img,
-  .ranked-banner:hover {
+  .rcover:focus-visible .rcover__img {
     transform: none;
   }
 }

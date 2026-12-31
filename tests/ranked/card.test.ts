@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { rankedCard } from "../../src/lib/ranked/card.ts";
+import { readFileSync } from "node:fs";
+import { RANKED_URL, rankedCard } from "../../src/lib/ranked/card.ts";
 import type { PublishedItem } from "../../src/lib/ranked/publish-view.ts";
 
 const base: PublishedItem = { id: "screen-x", title: "X", by: "Someone", year: "2020", link: "https://www.themoviedb.org/movie/1", kind: "film", comment: "" };
@@ -51,4 +52,9 @@ test("tall covers fill the card, wide art is shown whole", () => {
   assert.deepEqual([tall.images, tall.portrait, tall.contain], [[{ src: "/c/a.webp", alt: "Cover of X" }], true, false]);
   const wide = card({ cover: { large: "a.webp", small: "b.webp", w: 460, h: 215 } });
   assert.deepEqual([wide.portrait, wide.contain], [false, true]);
+});
+
+test("the old /media address leads to the same year as the menu", () => {
+  const lines = readFileSync(new URL("../../public/_redirects", import.meta.url), "utf8").split("\n");
+  for (const from of ["/media", "/media/"]) assert.ok(lines.includes(`${from} ${RANKED_URL} 302`), from);
 });

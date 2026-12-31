@@ -1,4 +1,5 @@
 ---
+import { RANKED_URL } from "../lib/ranked/card";
 import { Icon } from "astro-icon/components";
 import Layout from "../layouts/Layout.astro";
 import Globe from "../components/Globe";
@@ -125,8 +126,8 @@ const skills = [
             <h2 class="section-title" id="world-title">Off the clock</h2>
             <p class="world__count"><b>{visitedCountries.length}</b> countries visited so far</p>
             <p class="world__note">The globe turns on its own; the lit-up countries are the ones I've been to.</p>
-            <a class="btn btn--primary" href="/media">
-              Media I have enjoyed
+            <a class="btn btn--primary" href={RANKED_URL}>
+              What I played, watched and read
               <Icon name="ri:arrow-right-line" aria-hidden="true" />
             </a>
           </div>

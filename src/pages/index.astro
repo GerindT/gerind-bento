@@ -6,11 +6,17 @@ import CallingCard from "../components/CallingCard.astro";
 import { projectCard } from "../lib/cards";
 import { LINKS } from "../lib/constants";
 import { allProjects, featuredProjects, liveCount, projectsByGroup } from "../lib/projects";
-import { mediaCount, shelves } from "../lib/media";
+import { RANKED_URL } from "../lib/ranked/card";
+import { loadRanked } from "../lib/ranked/load";
+import { everyItem } from "../lib/ranked/publish-view";
 import { jobs } from "../lib/career";
 import { photos, hasPhotos } from "../lib/photos";
 
 const now = jobs[0];
+const ranked = loadRanked();
+const rankedCount = ranked?.view.categories.reduce((n, c) => n + everyItem(c).length, 0) ?? 0;
+// the number one of three categories
+const rankedCovers = (ranked?.view.categories ?? []).flatMap((c) => c.items[0]?.cover?.small ?? []).slice(0, 3).map((f) => ranked!.coverBase + f);
 const selected = featuredProjects.slice(0, 6);
 
 // The home page is Gerind's profile page: tell search engines who it is about.
@@ -30,7 +36,7 @@ type MenuItem = { href: string; title: string; desc: string; meta: string; thumb
 const menu: MenuItem[] = [
   { href: "/projects", title: "Projects", desc: "Products, games and client platforms, grouped by where I built them.", meta: `${allProjects.length} builds · ${liveCount} live`, thumb: featuredProjects[0]?.img },
   { href: "/about", title: "About", desc: `${now.role} at ${now.org}. Career, education, tools and the countries I've been to.`, meta: "5+ years", thumb: "/Gerind_Tershana.webp", thumbPos: "50% 22%" },
-  { href: "/media", title: "Media", desc: "The books, movies and manga I keep coming back to.", meta: `${mediaCount} favourites`, covers: shelves.map((s) => s.items[0].img) },
+  { href: RANKED_URL, title: "Media", desc: "What I played, watched and read this year, ranked in tiers.", meta: `${rankedCount} titles`, covers: rankedCovers },
   ...(hasPhotos ? [{ href: "/photos", title: "Photos", desc: "Photography is my newest hobby. Frames from walks, trips and rides.", meta: `${photos.length} ${photos.length === 1 ? "photo" : "photos"}`, icon: "ri:camera-3-line" }] : []),
   { href: "/Gerind_Tershana_EN.pdf", title: "CV", desc: "Downloads my CV as a PDF, in English. There's an Albanian version too.", meta: "PDF · EN / SQ", icon: "ri:file-download-line", download: true, alt: { href: "/Gerind_Tershana_AL.pdf", label: "CV · Shqip" } },
   { href: "#contact", title: "Contact", desc: `Open to freelance and part-time work. Write to ${LINKS.email}.`, meta: "Freelance · Part-time", icon: "ri:mail-send-line" },

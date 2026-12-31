@@ -44,8 +44,10 @@ const rows = [
 </dialog>
 
 <script>
+  import { RANKED_URL } from "../lib/ranked/card";
+
   const dialog = document.getElementById("keys") as HTMLDialogElement | null;
-  const routes: Record<string, string> = { h: "/", p: "/projects", a: "/about", m: "/media", f: "/photos", c: "/#contact" };
+  const routes: Record<string, string> = { h: "/", p: "/projects", a: "/about", m: RANKED_URL, f: "/photos", c: "/#contact" };
   let armed = false;
   let timer: number | undefined;
 

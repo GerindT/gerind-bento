@@ -2,6 +2,7 @@ import type { CardItem } from "../cards";
 import type { PublishedItem } from "./publish-view.ts";
 import { CATEGORIES, type CategoryId, type Kind, type Label } from "./types.ts";
 
+/** The year every Media link opens. For a new year, change the /media lines in public/_redirects too. */
 export const RANKED_URL = "/media/2026";
 export const categoryUrl = (id: CategoryId) => `${RANKED_URL}/${CATEGORIES.find((c) => c.id === id)!.slug}`;
 export const LABELS: Record<Label, string> = { dropped: "Dropped", playing: "Ongoing", replayed: "Replayed" };

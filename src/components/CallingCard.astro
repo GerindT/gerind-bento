@@ -241,7 +241,7 @@ const { items } = Astro.props;
       }
     });
 
-    // Deep links: /media?p=id opens that card. Old /projects?p=slug links go to the project's page.
+    // Deep links: /media/2026?p=id opens that card. Old /projects?p=slug links go to the project's page.
     const deep = new URLSearchParams(location.search).get("p");
     const tpl = deep ? templates.get(deep) : undefined;
     if (deep && tpl) {

@@ -43,6 +43,8 @@ export default function ranked() {
             console.log(`\n  On your other computer: http://${(await homeAddress()) ?? "this computer's address"}:${port}/ranked-board\n  Anyone on this Wi-Fi can open it. Press Ctrl+C here when you are done.\n`);
           });
         }
+        // public/_redirects does this on the live site
+        server.middlewares.use((req, res, next) => (/^\/media\/?(\?|$)/.test(req.url ?? "") ? res.writeHead(302, { location: "/media/2026" }).end() : next()));
         const read = (p) => (has(p) ? parseEnv(readFileSync(join(root, p), "utf8")) : {});
         const env = { ...read(".env"), ...read(".env.local"), ...process.env };
         server.middlewares.use(

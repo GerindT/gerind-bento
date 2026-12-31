@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import ThemePicker from "./ThemePicker.astro";
 import { hasPhotos } from "../lib/photos";
+import { RANKED_URL } from "../lib/ranked/card";
 
 export type PageId = "home" | "projects" | "about" | "media" | "photos";
 
@@ -14,7 +15,7 @@ const { current } = Astro.props;
 const sheet = [
   { href: "/projects", title: "Projects", id: "projects", icon: "ri:arrow-right-up-line" },
   { href: "/about", title: "About", id: "about", icon: "ri:arrow-right-up-line" },
-  { href: "/media", title: "Media", id: "media", icon: "ri:arrow-right-up-line" },
+  { href: RANKED_URL, title: "Media", id: "media", icon: "ri:arrow-right-up-line" },
   ...(hasPhotos ? [{ href: "/photos", title: "Photos", id: "photos", icon: "ri:arrow-right-up-line" }] : []),
   { href: "/Gerind_Tershana_EN.pdf", title: "CV", id: "cv", icon: "ri:download-2-line", download: true, note: "PDF" },
   { href: "/#contact", title: "Contact", id: "contact", icon: "ri:mail-send-line" },
@@ -34,7 +35,7 @@ const sheet = [
     <a class="nav-pro" href="/projects" aria-current={current === "projects" ? "page" : undefined}>Projects</a>
     <a class="nav-mid" href="/about" aria-current={current === "about" ? "page" : undefined}>About</a>
     {hasPhotos && <a class="nav-extra" href="/photos" aria-current={current === "photos" ? "page" : undefined}>Photos</a>}
-    <a class="nav-extra" href="/media" aria-current={current === "media" ? "page" : undefined}>Media</a>
+    <a class="nav-extra" href={RANKED_URL} aria-current={current === "media" ? "page" : undefined}>Media</a>
     <a href="/#contact">Contact</a>
     <a class="nav-cv" href="/Gerind_Tershana_EN.pdf" download>
       <Icon name="ri:download-2-line" aria-hidden="true" />

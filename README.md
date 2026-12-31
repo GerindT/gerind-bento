@@ -12,8 +12,7 @@ Live at https://gerind.dev
 - **Home:** a calling-card hero, a ticker, the keyboard-driven "Where to?" menu with a live preview, selected work and a contact card.
 - **Projects:** pause-menu tabs for Personal & freelance, Innovation4Albania, Detag, Friends' sites and Early days (switch with ←/→ or Q/E). Pictured work gets a poster, the rest a compact row.
 - **About:** profile, tools, career plates, education and a spinning globe of visited countries.
-- **Media:** books, movies and manga I keep coming back to.
-- **2026 Ranked:** the games, films, shows, books and manga of 2026, in tiers. It appears once I publish it.
+- **Media:** 2026 Ranked, the games, films, shows, books and manga of the year, in tiers. `/media` always leads to the current year (`RANKED_URL` in `src/lib/ranked/card.ts` and the `/media` lines in `public/_redirects`).
 - **Photos:** a photography gallery. It only appears once there are photos in `src/assets/photos/`.
 - **Extras:** accent colour picker, dark and light mode, optional menu sound, keyboard shortcuts (press `?`, can be switched off in Style), a mascot swap on the hero, scroll reveals and cross-document view transitions. Everything respects reduced motion.
 
@@ -44,7 +43,6 @@ pnpm test       # tests for the ranking tools
 | --- | --- |
 | Projects | `src/lib/projects.ts` (each one has a `group`, a one-line `blurb`, an optional `role` and the live `site`; screenshots go in `public/illustrations/projects/` as 1280×800 WebP, with a `.webp.json` note of where each came from) |
 | Career, education, languages | `src/lib/career.ts` |
-| Books, movies, manga | `src/lib/media.ts` |
 | 2026 Ranked | the ranking board, see below |
 | Countries on the globe | `src/lib/places.ts` |
 | Links, name and site URL | `src/lib/constants.ts` |

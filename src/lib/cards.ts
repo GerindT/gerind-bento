@@ -1,12 +1,11 @@
 import { groups, statusLabels, statusHelp, type Project, type TechStack } from "./projects";
 import { LINKS } from "./constants";
-import type { MediaItem } from "./media";
 import { slugify } from "./slug";
 
 /** One "calling card": the detail overlay for a project or a media item. */
 export type CardItem = {
   id: string;
-  /** The card's own URL: a project's page, or /media?p=id. */
+  /** The card's own URL: a project's page, or /media/2026?p=id. */
   href: string;
   /** Items in the same set are stepped through with ←/→ inside the card. */
   set: string;
@@ -19,7 +18,7 @@ export type CardItem = {
   artBg?: string;
   /** Book/film covers are tall; the card lays out around them. */
   portrait?: boolean;
-  /** Group or shelf, then year. */
+  /** Group or kind, then year. */
   meta: string[];
   role?: string;
   chips: { label: string; hot?: boolean; help?: string }[];
@@ -30,8 +29,6 @@ export type CardItem = {
   ask?: string;
   /** A related xkcd strip, linked from the card. */
   aside?: { href: string; label: string };
-  /** Licence credit shown under the links (xkcd). */
-  credit?: string;
   stacks: TechStack[];
   links: { href: string; label: string; primary?: boolean; icon: string; srLabel: string }[];
   /** Share and Copy link buttons for this address. The page must run initShare(). */
@@ -72,28 +69,3 @@ export const projectCard = (p: Project, set: string = p.group, setLabel?: string
     ask: links.length ? undefined : `mailto:${LINKS.email}?subject=${encodeURIComponent(`Walkthrough: ${p.title}`)}&body=${encodeURIComponent(`Hi Gerind,\n\nI saw ${p.title} on gerind.dev and would like a short walkthrough.\n\n`)}`,
   };
 };
-
-export const mediaCard = (item: MediaItem, shelf: { id: string; title: string; cta: string }): CardItem => {
-  const kind = { books: "Book", movies: "Film", manga: "Manga", xkcd: "Comic" }[shelf.id] ?? shelf.title;
-  const where = shelf.cta.replace(/^on /, "");
-  const c = item.comic;
-  return {
-    id: slugify(item.title),
-    href: `/media?p=${slugify(item.title)}`,
-    set: shelf.id,
-    setLabel: shelf.title,
-    title: item.title,
-    images: [{ src: item.img, alt: c ? `xkcd ${c.num}: ${item.title}` : `Cover of ${item.title}` }],
-    portrait: !c,
-    contain: Boolean(c),
-    artBg: c ? "#ffffff" : undefined,
-    meta: [c ? `${kind} #${c.num}` : kind, item.year],
-    role: `By ${item.by}`,
-    chips: [],
-    lines: [],
-    stacks: [],
-    links: [{ href: item.link, label: `Open on ${where}`, primary: true, icon: "ri:arrow-right-up-line", srLabel: `${item.title} (opens in new tab)` }],
-    credit: c ? "xkcd by Randall Munroe, CC BY-NC 2.5" : undefined,
-  };
-};
-

@@ -1,6 +1,7 @@
 ---
 import { LINKS } from "../lib/constants";
 import { hasPhotos } from "../lib/photos";
+import { RANKED_URL } from "../lib/ranked/card";
 
 const year = new Date().getFullYear();
 ---
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
       <a href="/projects">Projects</a>
       <a href="/about">About</a>
       {hasPhotos && <a href="/photos">Photos</a>}
-      <a href="/media">Media</a>
+      <a href={RANKED_URL}>Media</a>
       <button type="button" class="linkbtn" data-open-keys>Shortcuts (?)</button>
       <a href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
